@@ -47,4 +47,230 @@ footer p{margin:0}footer a{color:#a8a29b}
 <footer><p>© Dawn Studio · OpenRent</p><p><a href="https://dawnstudio.app/">Dawn Studio</a> · <a href="#top">Back to top ↑</a></p></footer>
 </div><script>const I={"en": {"promise": "The platform people trust for renting: authenticated and original.", "status": "Founding — initialized, first release in preparation", "sections": "<section class=\"card\"><h2>What it is</h2><p>The trusted rental watch and platform. You put in a postal code or area and it shows what’s around — beginning as a rental watch on the HuntSteals pattern: area/postal code plus criteria (basement, legal suite, price line, pet policy), with new matching listings surfaced as a checkable page. The trust layer is the product: rentals are a scam-dense market, so every listing is labelled with its source, verification status, and duplicate or suspected-fake flags — the Dawn truth-label discipline pointed at rent.</p></section><section class=\"card\"><h2>END GOAL</h2><p>To be the platform people trust for renting: authenticated and original. Built by reusing Dawn assets that already exist — the watch pattern (HuntSteals), the labels (DawnCanon), the gates (DawnGateWatch), the languages (DawnI18n). Founding market fact (Livingston, Calgary, 2026-11-21): legal basement suites cluster at $950–$1,350/month.</p></section><section class=\"card\"><h2>ROADMAP</h2><ul><li>Watch first — dogfood #1 is the founder’s own move: his personal Livingston watch goes live first, on his Jan-2027 move timeline.</li><li>Sources: RentFaster, Zumper, Kijiji, Rentals.ca, REW.</li><li>The trust layer: verified / original / authenticated labelling on every listing.</li><li>Platform grilling follows — fee model, verification depth, which market first. The founding fee speculation (1% light-touch; 3–10% only where Dawn does real work) is unvalidated and must be earned by work actually done.</li></ul><p style=\"color:#a8a29b\">Roadmap drawn from the founding brief’s formalisation and next step (2026-11-21; grilling not yet done, as recorded).</p></section>"}, "zh": {"promise": "人們信任嘅租屋平台：經核實、原創真盤。", "status": "創建中 — 已初始化，首個版本準備中", "sections": "<section class=\"card\"><h2>這是甚麼</h2><p>可信嘅租屋 watch 同平台。你輸入郵政編碼或地區，佢就顯示附近有咩——先以 HuntSteals 模式嘅 rental watch 起步：地區／郵政編碼加條件（basement、合法套房、價格線、寵物政策），新嘅合適盤源會出現喺一個可查閱頁面。信任層就係產品本身：租屋係騙案密集嘅市場，所以每個盤源都標明來源、核實狀態、同重複／疑似假盤標記——將 Dawn 嘅真理標籤紀律指向租務。</p></section><section class=\"card\"><h2>END GOAL 終極目標</h2><p>成為人們信任嘅租屋平台：經核實、原創真盤。以 Dawn 已有資產重用建成——watch 模式（HuntSteals）、標籤（DawnCanon）、閘門（DawnGateWatch）、語言（DawnI18n）。立派市場事實（Calgary Livingston，2026-11-21）：合法 basement 套房集中喺每月 $950–$1,350。</p></section><section class=\"card\"><h2>ROADMAP 路線圖</h2><ul><li>Watch 行先——dogfood #1 係創辦人自己搬屋：佢個人嘅 Livingston watch 先上線，跟佢 2027 年 1 月搬屋時間表。</li><li>來源：RentFaster、Zumper、Kijiji、Rentals.ca、REW。</li><li>信任層：每個盤源都有已核實／原創／經認證標籤。</li><li>平台 grilling 隨後進行——收費模型、核實深度、先做邊個市場。立派時嘅收費推測（輕觸 1%；只有 Dawn 真做工先收 3–10%）未經驗證，必須以實際工作賺取。</li></ul><p style=\"color:#a8a29b\">路線圖取自立派文件嘅 formalisation 同 next step（2026-11-21；grilling 按紀錄尚未完成）。</p></section>"}};
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l?'true':'false'));document.getElementById('promise').textContent=I[l].promise;document.getElementById('status').textContent=I[l].status;document.getElementById('sections').innerHTML=I[l].sections;document.documentElement.lang=l==='zh'?'zh-Hant':'en';}));
-</script></body></html>
+</script><!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
+<script>
+/* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
+ * Standard: ~/workspace/dawn-game-analytics-standard.md (v1)
+ * Design: hand-rolled PostHog capture-API client. No autocapture, no session
+ * recording, no person profiles, no cookies. Anonymous UUID only.
+ * If PH_KEY is empty the module is a silent no-op (games must never break
+ * because analytics is unconfigured or blocked).
+ *
+ * Usage per product (inline this file, then):
+ *   DA.init({ game: 'nighthunt', version: 'nighthunt-v6-...' });
+ *   DA.track('milestone', { milestone_id: 'first_kill' });
+ * The `game` property is the fleet-wide PRODUCT SLUG carrier (historical name,
+ * kept so games/apps/sites share one field — do not rename). Apps and sites
+ * pass type: DA.init({ game: 'openmusic', type: 'app', version: '...' });
+ * type is 'game' (default) | 'app' | 'site', emitted as `product_type`.
+ * Settings opt-out toggle must call DA.setOptOut(true/false).
+ */
+(function () {
+  'use strict';
+
+  /* ===== CONFIG — the ONLY lines that change per rollout ===== */
+  var PH_KEY = 'phc_Dn2EebGR8eVrLKfQwArtfwxE4cUKQq2NPhwMRph4LqUf'; // PostHog project API key (public client key, phc_...). Empty = inert. Filled 2026-11-30 (Default project 657661, US cloud).
+  var PH_HOST = 'https://us.i.posthog.com'; // Confirm region at key pickup: US cloud = us.i.posthog.com, EU cloud = eu.i.posthog.com.
+  /* ============================================================ */
+
+  var LS_ANON = 'dawn-anon-id';
+  var LS_OFF = 'dawn-analytics-off';
+  var LS_LAST = 'dawn-last-visit';
+
+  var state = {
+    inited: false,
+    enabled: false,
+    game: '',
+    type: 'game',
+    version: '',
+    sessionId: '',
+    startedAt: 0,
+    anonId: '',
+    isReturning: false,
+    queue: [],
+    timer: null
+  };
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0, v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function optedOut() {
+    if (lsGet(LS_OFF) === '1') return true;
+    try { if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return true; } catch (e) {}
+    return false;
+  }
+
+  function platform() {
+    var w = window.innerWidth || 0;
+    if (w <= 640) return 'mobile';
+    if (w <= 1024) return 'tablet';
+    return 'desktop';
+  }
+
+  function bucket(sec) {
+    if (sec < 60) return '<60';
+    if (sec < 300) return '60-300';
+    if (sec < 900) return '300-900';
+    return '>900';
+  }
+
+  function baseProps() {
+    return {
+      game: state.game,
+      product_type: state.type,
+      game_version: state.version,
+      lang: (document.documentElement && document.documentElement.lang) || '',
+      session_id: state.sessionId,
+      is_returning: state.isReturning,
+      platform: platform(),
+      $lib: 'dawn-analytics',
+      $lib_version: '1.1.0'
+    };
+  }
+
+  function send(events) {
+    if (!events.length) return;
+    var payload = JSON.stringify({
+      api_key: PH_KEY,
+      batch: events.map(function (e) {
+        return {
+          event: e.event,
+          distinct_id: state.anonId,
+          properties: e.properties,
+          timestamp: e.timestamp
+        };
+      })
+    });
+    var url = PH_HOST + '/batch/';
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+    } catch (e) {}
+    try {
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function flush() {
+    if (!state.enabled || !state.queue.length) return;
+    var evts = state.queue.slice();
+    state.queue.length = 0;
+    send(evts);
+  }
+
+  function track(event, props) {
+    if (!state.inited) return;
+    if (optedOut()) { state.enabled = false; return; }
+    if (!state.enabled) return;
+    var p = baseProps();
+    if (props) for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k)) p[k] = props[k];
+    state.queue.push({ event: event, properties: p, timestamp: new Date().toISOString() });
+    if (state.queue.length >= 10) flush();
+  }
+
+  function init(opts) {
+    if (state.inited) return;
+    state.inited = true;
+    opts = opts || {};
+    state.game = opts.game || '';
+    state.type = opts.type || 'game';
+    state.version = opts.version || '';
+    if (!PH_KEY) return; // inert until key is configured
+    if (optedOut()) return;
+
+    var prev = lsGet(LS_ANON);
+    state.isReturning = !!prev;
+    state.anonId = prev || uuid();
+    if (!prev) lsSet(LS_ANON, state.anonId);
+
+    var last = parseInt(lsGet(LS_LAST) || '0', 10);
+    var now = Date.now();
+    lsSet(LS_LAST, String(now));
+
+    state.sessionId = uuid();
+    state.startedAt = now;
+    state.enabled = true;
+
+    track('session_start', {});
+    if (state.isReturning && last) {
+      var days = Math.floor((now - last) / 86400000);
+      track('return_visit', { days_since_last: days });
+    }
+
+    state.timer = setInterval(flush, 5000);
+
+    function endSession() {
+      if (!state.enabled) return;
+      state.enabled = false;
+      var dur = Math.round((Date.now() - state.startedAt) / 1000);
+      var p = baseProps();
+      p.duration_bucket = bucket(dur);
+      state.queue.push({ event: 'session_end', properties: p, timestamp: new Date().toISOString() });
+      flush();
+    }
+    window.addEventListener('pagehide', endSession);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') flush();
+    });
+  }
+
+  function setOptOut(off) {
+    if (off) {
+      track('analytics_optout', {}); // last event before shutdown, if enabled
+      flush();
+      state.enabled = false;
+      lsSet(LS_OFF, '1');
+      lsDel(LS_ANON);
+      if (state.timer) clearInterval(state.timer);
+    } else {
+      lsDel(LS_OFF);
+      // Takes effect next session start (init already ran); flag for games to re-init on reload.
+    }
+  }
+
+  window.DA = {
+    init: init,
+    track: track,
+    setOptOut: setOptOut,
+    flush: flush,
+    _state: state // exposed for probes/tests only
+  };
+})();
+
+/* Dawn Analytics — landing/site minimal set: pageview + cta_click + outbound */
+(function () {
+  if (!window.DA) return;
+  DA.init({ game: 'openrent', type: 'site', version: 'analytics-v1' });
+  DA.track('pageview', { page: location.pathname });
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute('data-cta')) {
+        DA.track('cta_click', { cta_id: el.getAttribute('data-cta') });
+        break;
+      }
+      el = el.parentNode;
+    }
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a) {
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.host && u.host !== location.host) DA.track('outbound', { dest: u.host });
+      } catch (e) {}
+    }
+  }, true);
+})();
+</script>
+
+</body></html>
