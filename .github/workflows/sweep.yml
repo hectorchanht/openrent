@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch: {}
+  # Re-sweep when the adapters or this workflow change (bot pushes via GITHUB_TOKEN do not retrigger).
+  push:
+    branches: [main]
+    paths: ['watch/sources.js', 'watch/sweep.js', '.github/workflows/sweep.yml']
 permissions:
   contents: write
 concurrency:
