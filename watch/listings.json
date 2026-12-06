@@ -8,40 +8,40 @@
    "high": 1350
   }
  },
- "sweptAt": "2026-12-06T18:42:57.665Z",
+ "sweptAt": "2026-12-06T18:44:31.228Z",
  "sources": {
   "rentfaster": {
    "state": "ok",
    "scanned": 63,
    "matched": 63,
-   "checkedAt": "2026-12-06T18:42:57.665Z",
-   "okAt": "2026-12-06T18:42:57.665Z"
+   "checkedAt": "2026-12-06T18:44:31.228Z",
+   "okAt": "2026-12-06T18:44:31.228Z"
   },
   "kijiji": {
    "state": "ok",
    "scanned": 13,
    "matched": 8,
-   "checkedAt": "2026-12-06T18:42:57.665Z",
-   "okAt": "2026-12-06T18:42:57.665Z"
+   "checkedAt": "2026-12-06T18:44:31.228Z",
+   "okAt": "2026-12-06T18:44:31.228Z"
   },
   "rew": {
-   "state": "ok",
-   "scanned": 24,
-   "matched": 1,
-   "checkedAt": "2026-12-06T18:42:57.665Z",
-   "okAt": "2026-12-06T18:42:57.665Z"
+   "state": "stale",
+   "note": "The source answers automated requests with a bot challenge (HTTP 403 bot challenge). Check it directly. Showing 1 listing(s) from the last good sweep (2026-12-06T18:42:57.665Z).",
+   "checkedAt": "2026-12-06T18:44:31.228Z",
+   "okAt": "2026-12-06T18:42:57.665Z",
+   "matched": 1
   },
   "zumper": {
    "state": "blocked",
    "note": "The source answers automated requests with a bot challenge (HTTP 200 bot challenge). Check it directly.",
-   "checkedAt": "2026-12-06T18:42:57.665Z",
+   "checkedAt": "2026-12-06T18:44:31.228Z",
    "okAt": null,
    "matched": 0
   },
   "rentalsca": {
-   "state": "error",
-   "note": "Reachable, but OpenRent has no parser for it yet. Check it directly.",
-   "checkedAt": "2026-12-06T18:42:57.665Z",
+   "state": "blocked",
+   "note": "The source answers automated requests with a bot challenge (HTTP 403 bot challenge). Check it directly.",
+   "checkedAt": "2026-12-06T18:44:31.228Z",
    "okAt": null,
    "matched": 0
   }
