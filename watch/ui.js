@@ -14,7 +14,9 @@
       scanned: 'scanned', matched: 'matched', open: 'Open on', also: 'Also on', newTag: 'New', band: 'in the founding market band ($950–$1,350)',
       st: { ok: 'Swept', blocked: 'Blocked', error: 'Failed', stale: 'Stale' }, check: 'Check it directly',
       bd: 'bd', ba: 'ba', priceNA: 'Price on source', failed: 'The watch feed could not be loaded. Reload the page; if it persists, the sources are listed below.',
-      legend: 'Verified poster = the source itself checked who posted it (or it carries an MLS number). Unverified = no such check. Suspect = a scam pattern was found. None of these mean OpenRent saw the unit.'
+      legend: 'OpenRent checked = the source attests the poster AND OpenRent’s own check passed this sweep: its photos are not reused by another poster or at another price, and its price is not far below this feed. Verified poster = only the source checked who posted it (or it carries an MLS number). Unverified = no such check. Suspect = a scam pattern, a reused photo or an outlier price was found. None of these mean OpenRent saw the unit.',
+      checks: function (c) { return 'OpenRent check: photos of ' + c.hashedListings + ' of ' + c.listings + ' listings fingerprinted' + (c.failed ? ' (' + c.failed + ' photo(s) could not be fetched)' : '') + '; ' + c.passed + ' passed.'; },
+      checkTip: 'Photos fingerprinted and not reused elsewhere; price normal for this feed; poster attested by '
     },
     zh: {
       title: 'Livingston watch', criteria: 'Calgary Livingston 區 basement 套房——每數小時從五個來源 sweep 一次。每個盤源只掛一個信任標籤；OpenRent 未有實地睇過任何單位。',
@@ -23,7 +25,9 @@
       scanned: '已掃', matched: '符合', open: '前往', also: '亦見於', newTag: '新', band: '屬立派市場價位（$950–$1,350）',
       st: { ok: '已 sweep', blocked: '被擋', error: '失敗', stale: '過時' }, check: '請直接查看',
       bd: '房', ba: '浴', priceNA: '價錢見來源', failed: 'Watch 資料載入失敗。請重新載入頁面；若持續，下面列有各來源。',
-      legend: '來源已核實 = 來源網站自己核實過刊登者身份（或附 MLS 編號）。未核實 = 無此核實。可疑 = 發現騙案模式。以上均不代表 OpenRent 睇過單位。'
+      legend: 'OpenRent 已查 = 來源已核實刊登者，且 OpenRent 本次 sweep 自行查核通過：相片未被其他刊登者或以其他價錢重用，價錢亦非遠低於本區其他盤。來源已核實 = 僅來源網站核實刊登者身份（或附 MLS 編號）。未核實 = 無此核實。可疑 = 發現騙案字眼、重用相片或異常低價。以上均不代表 OpenRent 已實地查看單位。',
+      checks: function (c) { return 'OpenRent 查核：' + c.listings + ' 個盤源中 ' + c.hashedListings + ' 個已做相片指紋' + (c.failed ? '（' + c.failed + ' 張相片未能下載）' : '') + '；' + c.passed + ' 個通過。'; },
+      checkTip: '相片已做指紋且未被他處重用；價錢屬正常；刊登者由以下來源核實：'
     }
   };
 
@@ -90,7 +94,7 @@
       '<div class="w-price' + (inBand ? ' in-band' : '') + '"' + (inBand ? ' title="' + esc(t.band) + '"' : '') + '>' + (typeof l.price === 'number' ? money(l.price) : '<span class="muted">' + esc(t.priceNA) + '</span>') + '</div>' +
       '<div class="w-body"><a class="w-title" href="' + esc(l.url) + '" rel="noopener" target="_blank">' + esc(l.title) + '</a>' +
       '<div class="w-meta">' + meta.join(' · ') + '</div>' +
-      '<div class="w-tags"><span class="lbl ' + L.cls + '" title="' + esc(l.verifiedBy || '') + '">' + esc(L[lang]) + '</span>' +
+      '<div class="w-tags"><span class="lbl ' + L.cls + '" title="' + esc(l.label === 'checked' ? t.checkTip + (l.verifiedBy || '') : (l.verifiedBy || '')) + '">' + esc(L[lang]) + '</span>' +
       (W.isFresh(l, now) ? '<span class="new-tag">' + esc(t.newTag) + '</span>' : '') + flags + '</div>' +
       '<div class="w-src">' + esc(t.open) + ' <a href="' + esc(l.url) + '" rel="noopener" target="_blank">' + esc(W.SOURCES[l.source].name) + ' ↗</a>' + (also ? ' · ' + esc(t.also) + ' ' + also : '') + '</div>' +
       '</div></li>';
@@ -108,6 +112,7 @@
       '<p class="w-count" aria-live="polite">' + esc(t.showing(shown.length, feed.listings.length)) + '</p>' +
       (shown.length ? '<ul class="w-list">' + shown.map(function (l) { return row(l, now); }).join('') + '</ul>'
         : '<div class="w-empty"><p>' + esc(t.none) + '</p><button type="button" class="w-clear">' + esc(t.clear) + '</button></div>') +
+      (feed.checks ? '<p class="w-legend">' + esc(t.checks(feed.checks)) + '</p>' : '') +
       '<p class="w-legend">' + esc(t.legend) + '</p>';
   }
 

@@ -1,0 +1,4 @@
+{
+ "note": "OpenRent alert outbox. delivered=null means no delivery path is wired yet.",
+ "alerts": []
+}

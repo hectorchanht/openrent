@@ -6,7 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const C = require('./watch/core.js');
 const S = require('./watch/sources.js');
-const { buildFeed } = require('./watch/sweep.js');
+const P = require('./watch/photos.js');
+const { buildFeed, writeAlerts } = require('./watch/sweep.js');
 
 let failed = 0, passed = 0;
 function ok(cond, name) { if (cond) passed++; else { failed++; console.error('FAIL ' + name); } }
@@ -58,6 +59,59 @@ ok(f1.sources.kijiji.state === 'stale' && f1.listings.filter(l => l.source === '
 ok(f1.listings.filter(l => l.source === 'rentfaster').every(l => l.firstSeen === new Date(t0).toISOString()), 'firstSeen survives across sweeps');
 ok(C.feedProblems(Object.assign({}, f0, { sources: Object.assign({}, f0.sources, { rew: undefined }) })).some(p => /rew has no status/.test(p)), 'a missing source status fails validation');
 
+// --- step 1: stale expiry (72 h) -----------------------------------------------------
+const t4 = t0 + 4 * 24 * 3600 * 1000;
+const f4 = buildFeed(f0, Object.assign({}, okAll, { kijiji: { error: 'HTTP 403 bot challenge', blocked: true } }), t4);
+ok(f4.listings.filter(l => l.source === 'kijiji').length === 0, 'stale source older than 72 h: its listings are dropped');
+ok(f4.sources.kijiji.state === 'blocked' && /older than 72 h/.test(f4.sources.kijiji.note) && /dropped/.test(f4.sources.kijiji.note), 'stale expiry says so on the source note');
+ok(C.feedProblems(f4).length === 0, 'feed after stale expiry is valid');
+const staleBad = JSON.parse(JSON.stringify(f1)); staleBad.sweptAt = new Date(t4).toISOString();
+ok(C.feedProblems(staleBad).some(p => /stale beyond 72 h/.test(p)), 'a feed still showing >72 h stale listings fails validation');
+
+// --- step 2: OpenRent's own check (photos + price) -------------------------------------
+ok(rf.every(l => l.posterId && l.photoUrls.length === 1) && kj.every(l => /^kijiji:/.test(l.posterId) && l.photoUrls.length > 0), 'parsers carry posterId + photoUrls for the photo check');
+const H1 = '00003c3c34300000', H1b = '00003c3c3c300000', H2 = 'fffcfcfc3c3c7fff';
+ok(C.hamming(H1, H1b) <= C.PHOTO_SAME && C.hamming(H1, H2) > C.PHOTO_SAME, 'hamming separates same vs different photo');
+const now2 = Date.parse('2026-12-07T00:00:00Z');
+const mk = (o) => C.classify(Object.assign({}, base, o));
+const pool = [1000, 1100, 1150, 1200, 1250].map((p, i) => mk({ id: 'kijiji-p' + i, url: 'https://www.kijiji.ca/v/p' + i, price: p, address: '', posterId: 'kijiji:p' + i, photoHashes: [] }));
+const good = mk({ id: 'kijiji-g', url: 'https://www.kijiji.ca/v/g', posterVerified: true, posterId: 'kijiji:9', photoHashes: [{ url: 'u1', h: H1 }] });
+const thief = mk({ id: 'kijiji-t', url: 'https://www.kijiji.ca/v/t', posterVerified: true, posterId: 'kijiji:666', price: 900, address: '', photoHashes: [{ url: 'u2', h: H1b }] });
+const chk = C.applyChecks([good, thief].concat(pool), now2);
+ok(chk[0].label === 'suspect' && chk[0].flags.includes('photo-reused') && chk[1].label === 'suspect', 'same photo under two posters → both suspect (photo-reused)');
+const solo = C.applyChecks([mk({ id: 'kijiji-s', url: 'https://www.kijiji.ca/v/s', posterVerified: true, posterId: 'kijiji:9', photoHashes: [{ url: 'u1', h: H1 }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(solo[0].label === 'checked' && solo[0].check.photos === 'clear' && solo[0].check.price === 'normal', 'source-attested + photos clear + price normal → OpenRent checked');
+const unv = C.applyChecks([mk({ id: 'kijiji-u', url: 'https://www.kijiji.ca/v/u', posterId: 'kijiji:9', photoHashes: [{ url: 'u1', h: H1 }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(unv[0].label === 'unverified', 'OpenRent check alone never upgrades an unattested poster');
+const nophoto = C.applyChecks([mk({ id: 'kijiji-n', url: 'https://www.kijiji.ca/v/n', posterVerified: true, photoHashes: [] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(nophoto[0].label === 'verified' && nophoto[0].check.photos === 'unchecked', 'no photo fingerprint → stays "verified", never "checked"');
+const xsrc = C.applyChecks([mk({ id: 'kijiji-x', url: 'https://www.kijiji.ca/v/x', posterVerified: true, photoHashes: [{ url: 'a', h: H1 }] }),
+  mk({ source: 'rew', id: 'rew-x', url: 'https://www.rew.ca/rentals/1/x', posterVerified: true, price: 1110, photoHashes: [{ url: 'b', h: H1b }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(xsrc[0].label === 'checked' && xsrc[0].flags.includes('cross-posted') && !xsrc[0].flags.includes('photo-reused'), 'same photo, same price on another source = cross-post, not theft');
+const stock = C.applyChecks([0, 1, 2, 3, 4].map(i => mk({ id: 'kijiji-st' + i, url: 'https://www.kijiji.ca/v/st' + i, posterVerified: true, posterId: 'kijiji:st' + i, price: 1000 + i * 50, photoHashes: [{ url: 'ph', h: H2 }] })), now2);
+ok(stock.every(l => !l.flags.includes('photo-reused') && l.check.hashed === 0), 'a placeholder photo shared by many posters is ignored, not called theft');
+const low = C.applyChecks([mk({ id: 'kijiji-l', url: 'https://www.kijiji.ca/v/l', price: 700 })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(low[0].label === 'suspect' && low[0].flags.includes('price-outlier'), 'whole suite far below the feed median → suspect (price-outlier)');
+ok(C.listingProblems(Object.assign({}, solo[0], { check: { photos: 'unchecked', hashed: 0, price: 'normal', at: solo[0].check.at } })).includes('checked without a passed OpenRent check'), '"checked" without a passed check is rejected at the seam');
+const fChk = buildFeed(null, okAll, t0, { decoder: 'sharp', photos: 0, hashed: 0, failed: 0 });
+ok(fChk.checks && typeof fChk.checks.hashedListings === 'number' && fChk.checks.decoder === 'sharp', 'feed reports how much of the OpenRent check ran');
+
+// --- step 3: alerts only when something good appears ------------------------------------
+const legal = mk({ id: 'kijiji-new', url: 'https://www.kijiji.ca/v/new', title: 'Brand new LEGAL basement suite', price: 1300 });
+legal.check = { at: '2026-12-07T00:00:00Z' };
+ok(C.alertWorthy(legal), 'new legal suite at $1,300, not suspect → alert-worthy');
+ok(!C.alertWorthy(Object.assign({}, legal, { price: 1400 })), 'over the founder line → no alert');
+ok(!C.alertWorthy(Object.assign({}, legal, { label: 'suspect' })), 'suspect → no alert');
+ok(!C.alertWorthy(Object.assign({}, legal, { title: 'Basement suite (not legal)' })), 'not a legal suite → no alert');
+const prevFeed = { listings: [Object.assign({}, legal, { id: 'kijiji-old' })] };
+ok(C.newAlerts(prevFeed, { listings: [legal, prevFeed.listings[0]] }, []).length === 1, 'only listings absent from the previous sweep alert');
+ok(C.newAlerts(null, { listings: [legal] }, []).length === 0, 'first sweep: the backlog never alerts');
+ok(C.newAlerts(prevFeed, { listings: [legal] }, ['kijiji-new']).length === 0, 'a listing alerts at most once');
+const tmpA = path.join(require('os').tmpdir(), 'openrent-alerts-' + process.pid + '.json');
+writeAlerts(tmpA, prevFeed, { listings: [legal] }, now2); writeAlerts(tmpA, prevFeed, { listings: [legal] }, now2);
+const box = JSON.parse(fs.readFileSync(tmpA, 'utf8')); fs.unlinkSync(tmpA);
+ok(box.alerts.length === 1 && box.alerts[0].delivered === null && /\$1300/.test(box.alerts[0].text), 'outbox records one alert, delivery honestly null');
+
 // --- URL = state ----------------------------------------------------------------------
 const st = C.parseState('?max=1350&beds=2&label=verified&pets=1&new=1&lang=zh&junk=1');
 ok(st.max === 1350 && st.beds === 2 && st.label === 'verified' && st.pets && st.fresh && st.lang === 'zh', 'query string parses to state');
@@ -67,10 +121,15 @@ ok(C.parseState('?label=official').label === undefined, 'unknown label in URL is
 // --- shipped feed ---------------------------------------------------------------------
 const feed = JSON.parse(fs.readFileSync(path.join(__dirname, 'watch/listings.json'), 'utf8'));
 const fp = C.feedProblems(feed);
+const alertsBox = JSON.parse(fs.readFileSync(path.join(__dirname, 'watch/alerts.json'), 'utf8'));
+ok(Array.isArray(alertsBox.alerts) && alertsBox.alerts.every(a => a.id && a.text && 'delivered' in a), 'watch/alerts.json outbox is well-formed');
 ok(fp.length === 0, 'watch/listings.json valid: ' + fp.slice(0, 5).join(' | '));
 ok(Object.keys(C.SOURCES).length === 5 && ['RentFaster', 'Zumper', 'Kijiji', 'Rentals.ca', 'REW'].every(n => Object.values(C.SOURCES).some(s => s.name === n)), 'all five roadmap sources are watched');
 ok(Object.values(feed.sources).some(s => s.state === 'ok'), 'at least one source swept ok');
 ok(feed.listings.length > 0, 'shipped feed has listings');
+ok(feed.checks && feed.checks.decoder === 'sharp', 'shipped feed ran the photo check (decoder present)');
+ok(feed.listings.every(l => l.check && l.check.at === feed.sweptAt), 'every shipped listing carries this sweep\'s OpenRent check');
+ok(feed.checks.hashedListings > 0 || feed.checks.photos === 0, 'photo check is not silently empty: ' + JSON.stringify(feed.checks));
 
 // --- page -----------------------------------------------------------------------------
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
@@ -84,5 +143,19 @@ const ui = fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8');
 ok(!/Loading…|載入中/.test(ui) && /skeleton/.test(ui), 'loading uses a skeleton, not a text placeholder');
 ok(/listingProblems\(l\)\.length === 0/.test(ui), 'page drops invalid listings at the seam');
 
-console.log(passed + ' passed, ' + failed + ' failed');
-process.exit(failed ? 1 : 0);
+// --- photo fingerprints on real image bytes (async) ------------------------------------
+(async () => {
+  ok(P.available(), 'sharp decoder installed (cd watch && npm ci)');
+  if (P.available()) {
+    const [a, a2, b] = await Promise.all(['photo-a.jpg', 'photo-a-recompressed.jpg', 'photo-b.jpg'].map(f => P.dhash(fs.readFileSync(path.join(__dirname, 'test/fixtures', f)))));
+    ok(/^[0-9a-f]{16}$/.test(a), 'dhash is 16 hex chars');
+    ok(C.hamming(a, a2) <= C.PHOTO_SAME, 'recompressed + resized copy of a photo matches (' + C.hamming(a, a2) + ')');
+    ok(C.hamming(a, b) > C.PHOTO_SAME, 'a different photo does not match (' + C.hamming(a, b) + ')');
+    const ls = [{ photoUrls: ['x://ok', 'x://cached', 'x://bad'] }];
+    const sum = await P.hashAll(ls, { listings: [{ photoHashes: [{ url: 'x://cached', h: a }] }] },
+      { fetch: async u => { if (u === 'x://bad') throw new Error('HTTP 404'); return fs.readFileSync(path.join(__dirname, 'test/fixtures/photo-b.jpg')); } });
+    ok(sum.hashed === 2 && sum.cached === 1 && sum.failed === 1 && ls[0].photoHashes.length === 2, 'hashAll: cache reused, failure counted not hidden ' + JSON.stringify(sum));
+  }
+  console.log(passed + ' passed, ' + failed + ' failed');
+  process.exit(failed ? 1 : 0);
+})();

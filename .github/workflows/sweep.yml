@@ -1,5 +1,5 @@
 name: sweep
-# The Livingston watch: sweep every 3 hours, gate on the seam tests, commit only a valid feed.
+# The Livingston watch (fallback runner; the residential runner watch/run-local.sh also sweeps REW): sweep every 3 hours, gate on the seam tests, commit only a valid feed.
 # A push to main redeploys openrent.dawnstudio.app (Cloudflare Pages, git-connected).
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
   # Re-sweep when the adapters or this workflow change (bot pushes via GITHUB_TOKEN do not retrigger).
   push:
     branches: [main]
-    paths: ['watch/sources.js', 'watch/sweep.js', '.github/workflows/sweep.yml']
+    paths: ['watch/sources.js', 'watch/sweep.js', 'watch/core.js', 'watch/photos.js', '.github/workflows/sweep.yml']
 permissions:
   contents: write
 concurrency:
@@ -22,15 +22,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install sweep deps (sharp, for photo fingerprints)
+        run: cd watch && npm ci --no-audit --no-fund
       - name: Sweep sources
         run: node watch/sweep.js
       - name: Gate — seam tests on the new feed
         run: node test.js
       - name: Commit feed if it changed
         run: |
-          if git diff --quiet -- watch/listings.json; then echo "no change"; exit 0; fi
+          if git diff --quiet -- watch/listings.json watch/alerts.json; then echo "no change"; exit 0; fi
           git config user.name "openrent-sweep"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add watch/listings.json
+          git add watch/listings.json watch/alerts.json
           git commit -m "watch: sweep $(date -u +%Y-%m-%dT%H:%MZ)"
+          # The residential runner may have pushed meanwhile: its feed is the fuller one, so on a conflict keep it.
+          git pull --rebase -q origin main || { git rebase --abort; echo "conflict with the residential runner's newer feed; kept theirs, next run retries"; exit 0; }
           git push

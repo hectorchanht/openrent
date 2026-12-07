@@ -8,4 +8,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: cd watch && npm ci --no-audit --no-fund
       - run: node test.js

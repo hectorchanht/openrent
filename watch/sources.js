@@ -2,7 +2,8 @@
  * listings; each fetcher reports its state honestly (ok / blocked / error) so the page never
  * pretends a silent source is an empty one.
  * Normalised listing: { source, id, url, title, text, price, beds, baths, pets, address,
- *   community, area, areaBasis, basement, posterVerified, verifiedBy, photos, posted, available }
+ *   community, area, areaBasis, basement, posterVerified, verifiedBy, photos, posted, available,
+ *   posterId, photoUrls }  — posterId/photoUrls feed OpenRent's own photo check (never shown).
  */
 'use strict';
 const C = require('./core.js');
@@ -33,7 +34,8 @@ function parseRentFaster(json) {
       address: r.address_hidden ? '' : decode(r.address), community: community,
       area: C.AREA, areaBasis: 'tagged', basement: true,
       posterVerified: r.personaVerified === true, verifiedBy: r.personaVerified === true ? 'RentFaster identity check' : null,
-      photos: r.thumb ? null : 0, posted: day(r.date), available: r.avdate || r.availability || null
+      photos: r.thumb ? null : 0, posted: day(r.date), available: r.avdate || r.availability || null,
+      posterId: r.userId != null ? 'rentfaster:' + r.userId : null, photoUrls: r.thumb ? [r.thumb] : []
     });
   });
   return out;
@@ -71,7 +73,9 @@ function parseKijiji(html) {
       community: nb || '', area: C.AREA, areaBasis: areaBasis, basement: true,
       posterVerified: verified, verifiedBy: verified ? 'Kijiji verified poster' : null,
       photos: typeof r.imageCount === 'number' ? r.imageCount : null,
-      posted: day(r.activationDate), available: day(attrs.dateavailable)
+      posted: day(r.activationDate), available: day(attrs.dateavailable),
+      posterId: r.posterInfo && r.posterInfo.posterId ? 'kijiji:' + r.posterInfo.posterId : null,
+      photoUrls: (r.imageUrls || []).slice(0, 3)
     });
   });
   return out;
@@ -99,7 +103,8 @@ function parseRew(html) {
       price: num(priceTxt), beds: bd ? +bd[1] : null, baths: ba ? +ba[1] : null, pets: null,
       address: address, community: community, area: C.AREA, areaBasis: 'tagged', basement: true,
       posterVerified: !!mls, verifiedBy: mls ? 'MLS ' + mls + ' (licensed brokerage)' : null,
-      photos: /<img itemprop="image"/.test(a) ? null : 0, posted: null, available: null
+      photos: /<img itemprop="image"/.test(a) ? null : 0, posted: null, available: null,
+      posterId: null, photoUrls: ((/<img itemprop="image"[^>]*src="([^"]+)"/.exec(a) || [])[1] ? [decode(/<img itemprop="image"[^>]*src="([^"]+)"/.exec(a)[1])] : [])
     });
   });
   return { listings: out, scanned: cards.length };

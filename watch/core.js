@@ -3,6 +3,9 @@
  *  - Every listing wears exactly one trust label: verified / unverified / suspect.
  *  - "verified" only when the SOURCE itself attests the poster (RentFaster persona check,
  *    Kijiji verified poster, or an MLS number = licensed brokerage). OpenRent has not seen the unit.
+ *  - "checked" (stronger than verified) only when OpenRent's OWN checks ran this sweep and passed:
+ *    its photos were fingerprinted and are not reused by another poster or at another price, and
+ *    its price is not an outlier against the feed. A source's word alone never earns it.
  *  - Any red flag makes the listing "suspect", even if the source verified the poster.
  *  - Flags are shown next to the label; cross-posting is a flag, not a verdict.
  *  - The watch only shows Livingston basement listings; anything else is dropped at the seam.
@@ -13,6 +16,7 @@
   'use strict';
 
   var LABELS = {
+    checked:    { en: 'OpenRent checked', zh: 'OpenRent 已查', cls: 'lbl-checked' },
     verified:   { en: 'Verified poster', zh: '來源已核實', cls: 'lbl-verified' },
     unverified: { en: 'Unverified',      zh: '未核實',     cls: 'lbl-unverified' },
     suspect:    { en: 'Suspect',         zh: '可疑',       cls: 'lbl-suspect' }
@@ -25,9 +29,11 @@
     'no-address':      { en: 'No street number',      zh: '無門牌號碼' },
     'price-too-low':   { en: 'Price far below market', zh: '價錢遠低於市價' },
     'scam-phrase':     { en: 'Scam-pattern wording',  zh: '含騙案常見字眼' },
-    'no-photos':       { en: 'No photos',             zh: '無相片' }
+    'no-photos':       { en: 'No photos',             zh: '無相片' },
+    'photo-reused':    { en: 'Photo reused by another poster or price', zh: '相片被其他刊登者或價錢重用' },
+    'price-outlier':   { en: 'Price far below this feed', zh: '價錢遠低於本區其他盤' }
   };
-  var RED_FLAGS = ['price-too-low', 'scam-phrase'];
+  var RED_FLAGS = ['price-too-low', 'scam-phrase', 'photo-reused', 'price-outlier'];
 
   // The five sources the founding roadmap names. Order = display order.
   var SOURCES = {
@@ -38,6 +44,15 @@
     rentalsca:  { name: 'Rentals.ca', search: 'https://rentals.ca/calgary/livingston' }
   };
   var SOURCE_STATES = ['ok', 'blocked', 'error', 'stale'];
+  // A stale source's last-good listings are dropped after this long, and the source says so.
+  var STALE_MAX_MS = 72 * 3600 * 1000;
+  // Photo fingerprints (64-bit dHash, hex) at or under this Hamming distance are the same photo.
+  var PHOTO_SAME = 6;
+  var PLACEHOLDER_N = 4;
+  // A whole suite priced under this share of the feed's median is an outlier (needs >= 5 prices).
+  var OUTLIER_SHARE = 0.7, OUTLIER_MIN_N = 5;
+  // Founder's line (founding brief): alert only for a new legal suite at or under this, not suspect.
+  var ALERT_LINE = 1350;
 
   // Founding market fact (Livingston, 2026-11-21): legal basement suites $950–$1,350/month.
   var MARKET_BAND = { low: 950, high: 1350 };
@@ -67,10 +82,95 @@
     return f;
   }
 
+  // OpenRent's own check passed: photos fingerprinted and clear, price normal.
+  function checkPassed(l) {
+    var c = l.check;
+    return !!(c && c.photos === 'clear' && c.hashed > 0 && c.price === 'normal' && validDate(c.at));
+  }
+
   function labelFor(l) {
     var f = l.flags || [];
     for (var i = 0; i < RED_FLAGS.length; i++) if (f.indexOf(RED_FLAGS[i]) !== -1) return 'suspect';
+    if (l.posterVerified && checkPassed(l)) return 'checked';
     return l.posterVerified ? 'verified' : 'unverified';
+  }
+
+  // ---- OpenRent's own check (step 2): photos + price, across every swept source ----------
+  function hamming(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return 99;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) {
+      var x = parseInt(a[i], 16) ^ parseInt(b[i], 16);
+      while (x) { d += x & 1; x >>= 1; }
+    }
+    return d;
+  }
+  function median(ns) {
+    var a = ns.slice().sort(function (x, y) { return x - y; }), m = a.length >> 1;
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  // Two listings showing the same photo are innocent only if they are the same ad: same poster on
+  // one source, or (across sources) a price within 10% and no conflicting street address.
+  function sameAd(a, b) {
+    if (a.source === b.source) return !!(a.posterId && a.posterId === b.posterId);
+    if (typeof a.price === 'number' && typeof b.price === 'number' && Math.abs(a.price - b.price) > 0.1 * Math.max(a.price, b.price)) return false;
+    var ka = streetKey(a.address), kb = streetKey(b.address);
+    return !(ka && kb && ka !== kb);
+  }
+  // Runs over the whole classified list; adds red flags, a check record and the final label.
+  function applyChecks(list, now) {
+    var at = new Date(now).toISOString();
+    var prices = list.filter(function (l) { return typeof l.price === 'number' && l.price > 0 && l.flags.indexOf('room-only') === -1; }).map(function (l) { return l.price; });
+    var med = prices.length >= OUTLIER_MIN_N ? median(prices) : null;
+    list.forEach(function (l) {
+      // A photo shared by PLACEHOLDER_N+ listings is a site placeholder or stock image, not evidence.
+      var hs = (l.photoHashes || []).map(function (p) { return p.h; }).filter(function (h) {
+        return h && list.filter(function (o) { return o !== l && (o.photoHashes || []).some(function (p) { return hamming(h, p.h) <= PHOTO_SAME; }); }).length < PLACEHOLDER_N;
+      });
+      var reusedBy = [];
+      if (hs.length) list.forEach(function (o) {
+        if (o === l || !(o.photoHashes || []).length) return;
+        var hit = o.photoHashes.some(function (p) { return hs.some(function (h) { return hamming(h, p.h) <= PHOTO_SAME; }); });
+        if (!hit) return;
+        if (sameAd(l, o)) {
+          if (o.source !== l.source) {
+            if (l.flags.indexOf('cross-posted') === -1) l.flags.push('cross-posted');
+            l.crossLinks = l.crossLinks || [];
+            if (!l.crossLinks.some(function (c) { return c.url === o.url; })) l.crossLinks.push({ source: o.source, url: o.url, price: o.price });
+          }
+        } else reusedBy.push({ source: o.source, url: o.url, price: o.price });
+      });
+      var price = typeof l.price !== 'number' || l.price <= 0 ? 'unknown'
+        : (med && l.flags.indexOf('room-only') === -1 && l.price < OUTLIER_SHARE * med) ? 'outlier' : med ? 'normal' : 'unknown';
+      if (reusedBy.length && l.flags.indexOf('photo-reused') === -1) l.flags.push('photo-reused');
+      if (price === 'outlier' && l.flags.indexOf('price-outlier') === -1) l.flags.push('price-outlier');
+      l.check = { at: at, hashed: hs.length, photos: !hs.length ? 'unchecked' : reusedBy.length ? 'reused' : 'clear', price: price, median: med };
+      if (reusedBy.length) l.check.reusedBy = reusedBy;
+      l.label = labelFor(l);
+    });
+    return list;
+  }
+
+  // ---- alerts (step 3): only when something good appears ----------------------------------
+  var LEGAL_RE = /\blegal\b/i, NOT_LEGAL_RE = /\b(il-?legal|not (a )?legal|non-?legal)\b/i;
+  function isLegalSuite(l) {
+    var t = (l.title || '') + ' ' + (l.text || '');
+    return LEGAL_RE.test(t) && !NOT_LEGAL_RE.test(t);
+  }
+  function alertWorthy(l) {
+    return typeof l.price === 'number' && l.price > 0 && l.price <= ALERT_LINE && l.label !== 'suspect' &&
+      l.flags.indexOf('room-only') === -1 && isLegalSuite(l);
+  }
+  // New = not in the previous feed. No previous feed (first sweep) = no alerts: the backlog is not news.
+  function newAlerts(prev, next, alreadyAlerted) {
+    if (!prev || !Array.isArray(prev.listings)) return [];
+    var seen = {}; prev.listings.forEach(function (l) { seen[l.id] = 1; });
+    var done = {}; (alreadyAlerted || []).forEach(function (id) { done[id] = 1; });
+    return next.listings.filter(function (l) { return !seen[l.id] && !done[l.id] && alertWorthy(l); });
+  }
+  function alertText(l) {
+    return 'OpenRent: new legal suite in Livingston, $' + l.price + (l.beds ? ', ' + l.beds + ' bd' : '') +
+      ' (' + LABELS[l.label].en + ') on ' + SOURCES[l.source].name + ': ' + l.url;
   }
 
   // Street key for cross-post matching: "112 lucas way".
@@ -137,7 +237,8 @@
     if (!(l.price === null || (typeof l.price === 'number' && l.price >= 0))) p.push('price must be number or null');
     if (!LABELS.hasOwnProperty(l.label)) p.push('label must be verified, unverified or suspect');
     if (!Array.isArray(l.flags) || l.flags.some(function (f) { return !FLAGS.hasOwnProperty(f); })) p.push('flags invalid');
-    if (l.label === 'verified' && !l.posterVerified) p.push('verified without source attestation');
+    if ((l.label === 'verified' || l.label === 'checked') && !l.posterVerified) p.push('verified without source attestation');
+    if (l.label === 'checked' && !checkPassed(l)) p.push('checked without a passed OpenRent check');
     if (l.label !== 'suspect' && (l.flags || []).some(function (f) { return RED_FLAGS.indexOf(f) !== -1; })) p.push('red flag but not suspect');
     if (l.area !== AREA) p.push('area must be ' + AREA);
     if (!l.basement) p.push('not a basement listing');
@@ -157,6 +258,8 @@
       if (!st) { p.push('source ' + s + ' has no status'); return; }
       if (SOURCE_STATES.indexOf(st.state) === -1) p.push('source ' + s + ' state invalid');
       if (st.state !== 'ok' && !st.note) p.push('source ' + s + ' is ' + st.state + ' without a note');
+      if (st.state === 'stale' && validDate(feed.sweptAt) && st.okAt && Date.parse(feed.sweptAt) - Date.parse(st.okAt) > STALE_MAX_MS)
+        p.push('source ' + s + ' stale beyond 72 h but still showing listings');
     });
     (feed.listings || []).forEach(function (l, i) {
       var lp = listingProblems(l);
@@ -221,7 +324,9 @@
 
   var api = {
     LABELS: LABELS, FLAGS: FLAGS, RED_FLAGS: RED_FLAGS, SOURCES: SOURCES, SOURCE_STATES: SOURCE_STATES,
-    MARKET_BAND: MARKET_BAND, TOO_LOW: TOO_LOW, AREA: AREA,
+    MARKET_BAND: MARKET_BAND, TOO_LOW: TOO_LOW, AREA: AREA, STALE_MAX_MS: STALE_MAX_MS, PHOTO_SAME: PHOTO_SAME, ALERT_LINE: ALERT_LINE,
+    hamming: hamming, applyChecks: applyChecks, checkPassed: checkPassed, isLegalSuite: isLegalSuite,
+    alertWorthy: alertWorthy, newAlerts: newAlerts, alertText: alertText,
     isBasement: isBasement, flagsFor: flagsFor, labelFor: labelFor, classify: classify,
     streetKey: streetKey, markCrossPosts: markCrossPosts, redact: redact,
     listingProblems: listingProblems, feedProblems: feedProblems, validDate: validDate,

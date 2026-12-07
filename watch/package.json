@@ -1,0 +1,15 @@
+{
+  "name": "openrent",
+  "private": true,
+  "description": "OpenRent — the Livingston watch. The page is plain static files; this package serves only the sweep (photo fingerprints via sharp).",
+  "scripts": {
+    "test": "node ../test.js",
+    "sweep": "node sweep.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
