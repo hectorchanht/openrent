@@ -8,40 +8,40 @@
    "high": 1350
   }
  },
- "sweptAt": "2026-12-07T07:40:38.440Z",
+ "sweptAt": "2026-12-07T07:41:29.401Z",
  "sources": {
   "rentfaster": {
    "state": "ok",
    "scanned": 64,
    "matched": 64,
-   "checkedAt": "2026-12-07T07:40:38.440Z",
-   "okAt": "2026-12-07T07:40:38.440Z"
+   "checkedAt": "2026-12-07T07:41:29.401Z",
+   "okAt": "2026-12-07T07:41:29.401Z"
   },
   "kijiji": {
    "state": "ok",
    "scanned": 13,
    "matched": 8,
-   "checkedAt": "2026-12-07T07:40:38.440Z",
-   "okAt": "2026-12-07T07:40:38.440Z"
+   "checkedAt": "2026-12-07T07:41:29.401Z",
+   "okAt": "2026-12-07T07:41:29.401Z"
   },
   "rew": {
-   "state": "ok",
-   "scanned": 24,
-   "matched": 1,
-   "checkedAt": "2026-12-07T07:40:38.440Z",
-   "okAt": "2026-12-07T07:40:38.440Z"
+   "state": "stale",
+   "note": "The source answers automated requests with a bot challenge (HTTP 403 bot challenge). Check it directly. Showing 1 listing(s) from the last good sweep (2026-12-07T07:40:38.440Z).",
+   "checkedAt": "2026-12-07T07:41:29.401Z",
+   "okAt": "2026-12-07T07:40:38.440Z",
+   "matched": 1
   },
   "zumper": {
    "state": "blocked",
    "note": "The source answers automated requests with a bot challenge (HTTP 200 bot challenge). Check it directly.",
-   "checkedAt": "2026-12-07T07:40:38.440Z",
+   "checkedAt": "2026-12-07T07:41:29.401Z",
    "okAt": null,
    "matched": 0
   },
   "rentalsca": {
    "state": "blocked",
    "note": "The source answers automated requests with a bot challenge (HTTP 403 bot challenge). Check it directly.",
-   "checkedAt": "2026-12-07T07:40:38.440Z",
+   "checkedAt": "2026-12-07T07:41:29.401Z",
    "okAt": null,
    "matched": 0
   }
@@ -51,9 +51,9 @@
   "hashedListings": 73,
   "passed": 33,
   "decoder": "sharp",
-  "photos": 89,
-  "hashed": 89,
-  "cached": 89,
+  "photos": 88,
+  "hashed": 88,
+  "cached": 88,
   "failed": 0,
   "errors": []
  },
@@ -101,7 +101,7 @@
     }
    ],
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -144,7 +144,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -187,7 +187,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -228,7 +228,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -269,7 +269,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -310,7 +310,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -351,7 +351,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -394,7 +394,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -435,7 +435,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -476,7 +476,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -519,7 +519,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -560,7 +560,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -601,7 +601,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -644,7 +644,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -685,7 +685,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -728,7 +728,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -771,7 +771,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -814,7 +814,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -857,7 +857,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -898,7 +898,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -941,7 +941,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -984,7 +984,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1027,7 +1027,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1068,7 +1068,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1111,7 +1111,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1154,7 +1154,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1195,7 +1195,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1236,7 +1236,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1287,7 +1287,7 @@
     }
    ],
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1328,7 +1328,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1369,7 +1369,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1410,7 +1410,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1453,7 +1453,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1494,7 +1494,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1535,7 +1535,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1576,7 +1576,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1617,7 +1617,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1660,7 +1660,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1703,7 +1703,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1744,7 +1744,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1787,7 +1787,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1828,7 +1828,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1871,7 +1871,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1912,7 +1912,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1953,7 +1953,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -1996,7 +1996,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2037,7 +2037,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2078,7 +2078,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2121,7 +2121,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2162,7 +2162,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2203,7 +2203,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2246,7 +2246,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2289,7 +2289,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2332,7 +2332,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2373,7 +2373,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2414,7 +2414,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2457,7 +2457,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2500,7 +2500,7 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2541,7 +2541,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2582,7 +2582,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2623,7 +2623,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2666,7 +2666,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2707,7 +2707,7 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2748,7 +2748,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
@@ -2799,7 +2799,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -2852,7 +2852,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -2903,7 +2903,7 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -2964,7 +2964,7 @@
     }
    ],
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -3017,7 +3017,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -3070,7 +3070,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -3123,7 +3123,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -3176,7 +3176,7 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
@@ -3226,7 +3226,7 @@
     }
    ],
    "check": {
-    "at": "2026-12-07T07:40:38.440Z",
+    "at": "2026-12-07T07:41:29.401Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
