@@ -17,6 +17,7 @@ echo "== $(date -u +%Y-%m-%dT%H:%M:%SZ) openrent residential sweep (dry=$DRY)"
 [ -d "$DIR/.git" ] || git clone -q "$REMOTE" "$DIR"
 cd "$DIR"
 git config user.name "openrent-sweep (residential runner)"
+git config user.email "${OPENRENT_GIT_EMAIL:-f147259@gmail.com}"
 
 for attempt in 1 2 3; do
   git fetch -q origin main
