@@ -8,52 +8,52 @@
    "high": 1350
   }
  },
- "sweptAt": "2026-12-08T04:27:31.326Z",
+ "sweptAt": "2026-12-08T18:39:32.707Z",
  "sources": {
   "rentfaster": {
    "state": "ok",
-   "scanned": 63,
-   "matched": 63,
-   "checkedAt": "2026-12-08T04:27:31.326Z",
-   "okAt": "2026-12-08T04:27:31.326Z"
+   "scanned": 61,
+   "matched": 61,
+   "checkedAt": "2026-12-08T18:39:32.707Z",
+   "okAt": "2026-12-08T18:39:32.707Z"
   },
   "kijiji": {
    "state": "ok",
-   "scanned": 13,
-   "matched": 8,
-   "checkedAt": "2026-12-08T04:27:31.326Z",
-   "okAt": "2026-12-08T04:27:31.326Z"
+   "scanned": 12,
+   "matched": 7,
+   "checkedAt": "2026-12-08T18:39:32.707Z",
+   "okAt": "2026-12-08T18:39:32.707Z"
   },
   "rew": {
    "state": "stale",
    "note": "The source answers automated requests with a bot challenge (HTTP 403 bot challenge). Check it directly. Showing 1 listing(s) from the last good sweep (2026-12-07T07:42:36.538Z).",
-   "checkedAt": "2026-12-08T04:27:31.326Z",
+   "checkedAt": "2026-12-08T18:39:32.707Z",
    "okAt": "2026-12-07T07:42:36.538Z",
    "matched": 1
   },
   "zumper": {
    "state": "blocked",
    "note": "The source answers automated requests with a bot challenge (HTTP 200 bot challenge). Check it directly.",
-   "checkedAt": "2026-12-08T04:27:31.326Z",
+   "checkedAt": "2026-12-08T18:39:32.707Z",
    "okAt": null,
    "matched": 0
   },
   "rentalsca": {
    "state": "blocked",
    "note": "The source answers automated requests with a bot challenge (HTTP 403 bot challenge). Check it directly.",
-   "checkedAt": "2026-12-08T04:27:31.326Z",
+   "checkedAt": "2026-12-08T18:39:32.707Z",
    "okAt": null,
    "matched": 0
   }
  },
  "checks": {
-  "listings": 72,
-  "hashedListings": 72,
-  "passed": 32,
+  "listings": 69,
+  "hashedListings": 69,
+  "passed": 31,
   "decoder": "sharp",
-  "photos": 87,
-  "hashed": 87,
-  "cached": 87,
+  "photos": 82,
+  "hashed": 82,
+  "cached": 82,
   "failed": 0,
   "errors": []
  },
@@ -101,20 +101,479 @@
     }
    ],
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-633548",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-633548",
-   "title": "2 Bedroom Basement available immediately",
+   "id": "rentfaster-739904",
+   "url": "https://www.rentfaster.ca/properties/11-herron-walk-calgary-739904",
+   "title": "✨Luxury Park-Side Retreat | Brand-New 2-Bedroom Suite in Calgary| ZERO BILLS✨",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1650,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "11 Herron Walk",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-29",
+   "available": "Immediate",
+   "posterId": "rentfaster:2318906",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/739904/thumber_17108977.v.248ce4a6613d16269ed90aa1909259eb.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/739904/thumber_17108977.v.248ce4a6613d16269ed90aa1909259eb.jpg",
+     "h": "212891109294e4f3"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-437474",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-437474",
+   "title": "Basement Suite",
+   "text": "Microwave, Fridge, Laundry - In Suite, Walk-Out Basement",
+   "price": 1000,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-24",
+   "available": "Immediate",
+   "posterId": "rentfaster:1322563",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/437474/thumber_6501113.v.19dae81410f58cc8fa85b24598974a39.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/437474/thumber_6501113.v.19dae81410f58cc8fa85b24598974a39.jpg",
+     "h": "717172b68eeeaedf"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-587522",
+   "url": "https://www.rentfaster.ca/properties/herron-mews-ne-calgary-587522",
+   "title": "Legal Basement For Rent",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1200,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "Herron Mews NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-10",
+   "available": "Immediate",
+   "posterId": "rentfaster:2110256",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/587522/thumber_10835534.v.2877a984a7ea284884088a2a5fb16a90.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/587522/thumber_10835534.v.2877a984a7ea284884088a2a5fb16a90.jpg",
+     "h": "917179b0b0b17070"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-582256",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-582256",
+   "title": "All Inclusive New 1 bedroom LEGAL basement suite in Livingston NW",
+   "text": "Laundry - In Suite, Window Coverings, Dishwasher, Oven/Stove",
+   "price": 1150,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-15",
+   "available": "Immediate",
+   "posterId": "rentfaster:166055",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/582256/thumber_14688516.v.6b90da78ddbb3dd9864cd73847069d65.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/582256/thumber_14688516.v.6b90da78ddbb3dd9864cd73847069d65.jpg",
+     "h": "c090929394903333"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-465701",
+   "url": "https://www.rentfaster.ca/properties/8-howse-heights-ne-calgary-465701",
+   "title": "1 bedroom City of Calgary approved basement suite built August 2021.",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1100,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "8 Howse Heights NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-14",
+   "available": "Immediate",
+   "posterId": "rentfaster:1457262",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/465701/thumber_7391419.v.e0c07a49df3011f99aa8a3b2209f5eaa.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/465701/thumber_7391419.v.e0c07a49df3011f99aa8a3b2209f5eaa.jpg",
+     "h": "cab070ed4ff8e5b3"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-562208",
+   "url": "https://www.rentfaster.ca/properties/15021-1-street-northwest-calgary-562208",
+   "title": "1 bed and bathroom basement suite in Livingston NW",
+   "text": "Oven/Stove, Microwave, Walk-Out Basement, Window Coverings",
+   "price": 850,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "15021 1 Street Northwest",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-02",
+   "available": "Immediate",
+   "posterId": "rentfaster:1322563",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/562208/thumber_9820074.v.6d8357c74cecaa739638a77fb24a625b.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/562208/thumber_9820074.v.6d8357c74cecaa739638a77fb24a625b.jpg",
+     "h": "7b73767676767676"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-426105",
+   "url": "https://www.rentfaster.ca/properties/82-lucas-crescent-nw-calgary-426105",
+   "title": "Cozy I bedroom Basement",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1100,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "82 Lucas Crescent NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-13",
+   "available": "Immediate",
+   "posterId": "rentfaster:739673",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/426105/thumber_6235049.v.a5dbe738853f1fe2a7e7da0b95ffebdb.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/426105/thumber_6235049.v.a5dbe738853f1fe2a7e7da0b95ffebdb.jpg",
+     "h": "a38383998f878dcc"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-764707",
+   "url": "https://www.rentfaster.ca/properties/108-lucas-link-nw-calgary-764707",
+   "title": "2 bed 1 bath legal besment sweet",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1199,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "108 Lucas Link NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-10",
+   "available": "Immediate",
+   "posterId": "rentfaster:2396627",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/764707/thumber_17967149.v.5a19a6380f44e549e3fb7ba834bbf2be.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/764707/thumber_17967149.v.5a19a6380f44e549e3fb7ba834bbf2be.jpg",
+     "h": "bcbc785898606858"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-534392",
+   "url": "https://www.rentfaster.ca/properties/328-livingston-view-northwest-calgary-534392",
+   "title": "Cozy, upgraded and luxurious basement with side entrance",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1000,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "328 Livingston View Northwest",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-02",
+   "available": "Immediate",
+   "posterId": "rentfaster:1322563",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/534392/thumber_9099011.v.66a301a9868177981fc8ce03dcad483a.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/534392/thumber_9099011.v.66a301a9868177981fc8ce03dcad483a.jpg",
+     "h": "a7a76f2b23326840"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-712128",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-712128",
+   "title": "1 Bedroom Plus Den Basement For Rent In Livinston, Calgary NW",
    "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
    "price": 1150,
+   "beds": 1,
+   "baths": 1,
+   "pets": true,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-14",
+   "available": "Immediate",
+   "posterId": "rentfaster:491367",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/712128/thumber_16261041.v.d20503733897448377c075595411ad09.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/712128/thumber_16261041.v.d20503733897448377c075595411ad09.jpg",
+     "h": "69e18dd7c14dcdcf"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-737943",
+   "url": "https://www.rentfaster.ca/properties/199-lewiston-dr-ne-calgary-737943",
+   "title": "Basement Unit – 199 Lewiston Dr NE",
+   "text": "Laundry - In Suite, Air Conditioning, Laminate Floors",
+   "price": 1200,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "199 Lewiston Dr NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-09",
+   "available": "Immediate",
+   "posterId": "rentfaster:2056310",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/737943/thumber_19041169.v.763cbf55c451ccdbb76df0789aabd747.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/737943/thumber_19041169.v.763cbf55c451ccdbb76df0789aabd747.jpg",
+     "h": "3624e4c2d6f387c6"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-807827",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-807827",
+   "title": "Bright 2 Bedroom Basement Suite in Livingston NW | Utilities Included",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1500,
    "beds": 2,
    "baths": 1,
    "pets": false,
@@ -126,16 +585,16 @@
    "posterVerified": false,
    "verifiedBy": null,
    "photos": null,
-   "posted": "2026-10-26",
+   "posted": "2026-11-30",
    "available": "Immediate",
-   "posterId": "rentfaster:2217260",
+   "posterId": "rentfaster:2458245",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/633548/thumber_13253972.v.94732c4d187251c91bdc33056d9e15ad.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/807827/thumber_19652675.v.5e48b0413a38fdca3ea0d1553c1d2b07.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/633548/thumber_13253972.v.94732c4d187251c91bdc33056d9e15ad.jpg",
-     "h": "8c08093e39e90303"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/807827/thumber_19652675.v.5e48b0413a38fdca3ea0d1553c1d2b07.jpg",
+     "h": "838f8b8f8cd88490"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
@@ -144,11 +603,95 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-806665",
+   "url": "https://www.rentfaster.ca/properties/35-calhoun-vw-ne-calgary-806665",
+   "title": "2 bedroom 1 full bathroom hidden walkout basement",
+   "text": "Laundry - In Suite, Oven/Stove, Microwave, Fridge",
+   "price": 1400,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "35 Calhoun Vw NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-24",
+   "available": "Immediate",
+   "posterId": "rentfaster:1673526",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/806665/thumber_19607304.v.bdba2739a0f0c61d31f3797ddc65b54f.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/806665/thumber_19607304.v.bdba2739a0f0c61d31f3797ddc65b54f.jpg",
+     "h": "d3d0d1d1f1ccdecc"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-792579",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-792579",
+   "title": "Furnished Legal Basement Suite- Utilities Included",
+   "text": "Laundry - In Suite, Private Entry, Internet Access, Dishwasher",
+   "price": 1200,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-13",
+   "available": "Immediate",
+   "posterId": "rentfaster:1677863",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/792579/thumber_19052228.v.ed44917ce48c50087742ba6fec246da4.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/792579/thumber_19052228.v.ed44917ce48c50087742ba6fec246da4.jpg",
+     "h": "4dcd0f1fdc8b0f1c"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
    }
   },
   {
@@ -187,24 +730,108 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-795296",
-   "url": "https://www.rentfaster.ca/properties/225-livingston-boulevard-nw-calgary-795296",
-   "title": "Modern 2-Bedroom Basement Suite in Livingston NW",
-   "text": "Laundry - In Suite, Window Coverings, Central Vac, Dishwasher",
-   "price": 1250,
+   "id": "rentfaster-759444",
+   "url": "https://www.rentfaster.ca/properties/284-livingston-boulevard-nw-calgary-759444",
+   "title": "Brand-New Basement Suite – Livingston, 50% off deposit",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1000,
+   "beds": 2,
+   "baths": 1,
+   "pets": true,
+   "address": "284 Livingston Boulevard NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-11",
+   "available": "Immediate",
+   "posterId": "rentfaster:328699",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/759444/thumber_17815355.v.ed7336da200919524e53dff30d58c56d.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/759444/thumber_17815355.v.ed7336da200919524e53dff30d58c56d.jpg",
+     "h": "63405c41b5ed4691"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-486916",
+   "url": "https://www.rentfaster.ca/properties/lucas-street-nw-calgary-486916",
+   "title": "Legal 2 Bedroom Basement in Livingston - Utilities included",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1350,
    "beds": 2,
    "baths": 1,
    "pets": false,
-   "address": "225 Livingston Boulevard NW",
+   "address": "Lucas Street NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-30",
+   "available": "Immediate",
+   "posterId": "rentfaster:1528207",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/486916/thumber_11001571.v.641e4637c01726ad1faa668941c6993a.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/486916/thumber_11001571.v.641e4637c01726ad1faa668941c6993a.jpg",
+     "h": "1e3474f4f8f8f868"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-802540",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-802540",
+   "title": "Furnished 1-Bed Basement Suite in Livingston Calgary",
+   "text": "Laundry - In Suite, Fridge, Microwave, Oven/Stove",
+   "price": 1200,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
    "community": "Livingston",
    "area": "Livingston",
    "areaBasis": "tagged",
@@ -212,27 +839,29 @@
    "posterVerified": false,
    "verifiedBy": null,
    "photos": null,
-   "posted": "2026-10-19",
+   "posted": "2026-11-10",
    "available": "Immediate",
-   "posterId": "rentfaster:1897990",
+   "posterId": "rentfaster:500975",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/795296/thumber_19126565.v.962b4540fa1e73d489db887165a50875.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/802540/thumber_19437647.v.6f0f3ac600be25c573ae1c06b99da3dc.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/795296/thumber_19126565.v.962b4540fa1e73d489db887165a50875.jpg",
-     "h": "e0f8d8d9d978794f"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/802540/thumber_19437647.v.6f0f3ac600be25c573ae1c06b99da3dc.jpg",
+     "h": "c0701717ccde9686"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
+   "flags": [
+    "no-address"
+   ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -269,24 +898,65 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-764707",
-   "url": "https://www.rentfaster.ca/properties/108-lucas-link-nw-calgary-764707",
-   "title": "2 bed 1 bath legal besment sweet",
+   "id": "rentfaster-769018",
+   "url": "https://www.rentfaster.ca/properties/58-lucas-he-nw-calgary-769018",
+   "title": "Brand New Basement",
    "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1199,
+   "price": 1100,
    "beds": 2,
    "baths": 1,
    "pets": false,
-   "address": "108 Lucas Link NW",
+   "address": "58 Lucas He NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-12-06",
+   "available": "Immediate",
+   "posterId": "rentfaster:124349",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/769018/thumber_18204745.v.06d1a36a21af746cc46e5c246c241597.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/769018/thumber_18204745.v.06d1a36a21af746cc46e5c246c241597.jpg",
+     "h": "9f8fe1ece86c6ccd"
+    }
+   ],
+   "firstSeen": "2026-12-07T02:36:57.406Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-792116",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-792116",
+   "title": "Private 1-Bedroom Basement Suite in Livingston Calgary",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1000,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
    "community": "Livingston",
    "area": "Livingston",
    "areaBasis": "tagged",
@@ -294,27 +964,238 @@
    "posterVerified": true,
    "verifiedBy": "RentFaster identity check",
    "photos": null,
-   "posted": "2026-10-10",
+   "posted": "2026-10-15",
    "available": "Immediate",
-   "posterId": "rentfaster:2396627",
+   "posterId": "rentfaster:1114701",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/764707/thumber_17967149.v.5a19a6380f44e549e3fb7ba834bbf2be.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/792116/thumber_19109374.v.6b252b5f1b34ddeb7e1bfbdcda6e76d8.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/764707/thumber_17967149.v.5a19a6380f44e549e3fb7ba834bbf2be.jpg",
-     "h": "bcbc785898606858"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/792116/thumber_19109374.v.6b252b5f1b34ddeb7e1bfbdcda6e76d8.jpg",
+     "h": "326e6e6266262119"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-804695",
+   "url": "https://www.rentfaster.ca/properties/1456-livingston-way-ne-calgary-804695",
+   "title": "Brand New Walk-out Basement Suite for Rent in Livingston",
+   "text": "Laundry - In Suite, In-suite Storage, Fridge, City views",
+   "price": 1200,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "1456 Livingston Way NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-17",
+   "available": "Immediate",
+   "posterId": "rentfaster:1399354",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/804695/thumber_19520726.v.b641ed21fccaf648ec485bd9752443e4.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/804695/thumber_19520726.v.b641ed21fccaf648ec485bd9752443e4.jpg",
+     "h": "2c4c4948ca5bee0b"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-655324",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-655324",
+   "title": "Beautiful 1 Bedroom Walkout Basement Suite",
+   "text": "Laundry - In Suite, Walk-Out Basement, Dishwasher, Oven/Stove",
+   "price": 1050,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-12-02",
+   "available": "Immediate",
+   "posterId": "rentfaster:469985",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/655324/thumber_14002035.v.402c4c6da7e43f01ccfc414582ff172d.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/655324/thumber_14002035.v.402c4c6da7e43f01ccfc414582ff172d.jpg",
+     "h": "44444c4c4c6ca41b"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-676180",
+   "url": "https://www.rentfaster.ca/properties/435-livingston-boulevard-northwest-calgary-676180",
+   "title": "Newly Built 2 Bedroom 2 Bath Legal Basement Suite",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1500,
+   "beds": 2,
+   "baths": 2,
+   "pets": false,
+   "address": "435 Livingston Boulevard Northwest",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-17",
+   "available": "Immediate",
+   "posterId": "rentfaster:114677",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/676180/thumber_15049028.v.48aaf6b5330a4f5478fb11a6d605ee76.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/676180/thumber_15049028.v.48aaf6b5330a4f5478fb11a6d605ee76.jpg",
+     "h": "89d99bdd9d9b2309"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-747456",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-747456",
+   "title": "Furnished 1 bedroom basement suite",
+   "text": "Laundry - In Suite, Dishwasher, Fridge, Microwave",
+   "price": 1000,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-14",
+   "available": "Immediate",
+   "posterId": "rentfaster:1385312",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/747456/thumber_19053742.v.d1b2b9e085a06f88b5f269b7db6e0d30.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/747456/thumber_19053742.v.d1b2b9e085a06f88b5f269b7db6e0d30.jpg",
+     "h": "655b9b1b6d3c141f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-582697",
+   "url": "https://www.rentfaster.ca/properties/47-herron-rise-northeast-calgary-582697",
+   "title": "Modern 2-Bedroom, 1-Bathroom Legal Basement Suite for Rent in Livingston",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Fridge",
+   "price": 1200,
+   "beds": 2,
+   "baths": 1,
+   "pets": true,
+   "address": "47 Herron Rise Northeast",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-11",
+   "available": "Immediate",
+   "posterId": "rentfaster:1961088",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/582697/thumber_10546504.v.401b118d9dc0c2a57ba3c209c8555d25.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/582697/thumber_10546504.v.401b118d9dc0c2a57ba3c209c8555d25.jpg",
+     "h": "143395b633b7070f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
    }
   },
   {
@@ -351,11 +1232,261 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-780998",
+   "url": "https://www.rentfaster.ca/properties/14649-1-st-ne-calgary-780998",
+   "title": "Tastefully Furnished One bed basement suite in Livingston",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1800,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "14649 1 St NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-12-04",
+   "available": "Immediate",
+   "posterId": "rentfaster:188994",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/780998/thumber_18596973.v.dc6ae36c57fa0b1ecd8dbdb8bc10c1f9.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/780998/thumber_18596973.v.dc6ae36c57fa0b1ecd8dbdb8bc10c1f9.jpg",
+     "h": "1b1369333bd2030f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-561083",
+   "url": "https://www.rentfaster.ca/properties/10-lucas-terrace-northwest-calgary-561083",
+   "title": "Basement Unit with lot of natural light.",
+   "text": "Laundry - In Suite, Oven/Stove, Fridge, In-suite Storage",
+   "price": 1199,
+   "beds": 2,
+   "baths": 1,
+   "pets": true,
+   "address": "10 Lucas Terrace Northwest",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-09",
+   "available": "Immediate",
+   "posterId": "rentfaster:1371697",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/561083/thumber_10042654.v.5f651173e99ec5d489d9a9f0b23e5f30.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/561083/thumber_10042654.v.5f651173e99ec5d489d9a9f0b23e5f30.jpg",
+     "h": "00200c141c94946f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-588413",
+   "url": "https://www.rentfaster.ca/properties/howse-common-ne-calgary-588413",
+   "title": "Modern 1-Bedroom & 1-Bathroom Legal Suite with Private Entrance in Livingston",
+   "text": "Laundry - In Suite, Oven/Stove, Microwave, Fridge",
+   "price": 1100,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "Howse Common NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-30",
+   "available": "Immediate",
+   "posterId": "rentfaster:2116006",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/588413/thumber_10920461.v.78677b10e6bce3a9e46a8549bf0ff5de.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/588413/thumber_10920461.v.78677b10e6bce3a9e46a8549bf0ff5de.jpg",
+     "h": "44353fa4a4958127"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-809229",
+   "url": "https://www.rentfaster.ca/properties/36-lucas-gdns-nw-calgary-809229",
+   "title": "Never Lived in two bedrooms bedrooms basement available Immediately",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1250,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "36 Lucas Gdns NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-12-03",
+   "available": "Immediate",
+   "posterId": "rentfaster:160348",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/809229/thumber_19725077.v.0dcf19f824cd2418a141492a7b0649f3.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/809229/thumber_19725077.v.0dcf19f824cd2418a141492a7b0649f3.jpg",
+     "h": "070f8f8f9f9dddfb"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-801599",
+   "url": "https://www.rentfaster.ca/properties/392-herron-landing-ne-calgary-801599",
+   "title": "Brand-new 2 bed 2 Bathroom walkout Basement Suite in Livingston",
+   "text": "Laundry - In Suite, Oven/Stove, Dishwasher, Microwave",
+   "price": 1500,
+   "beds": 2,
+   "baths": 2,
+   "pets": false,
+   "address": "392 Herron Landing NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-06",
+   "available": "Immediate",
+   "posterId": "rentfaster:188994",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/801599/thumber_19396101.v.7e9a7aaa9be9411f06c434ced112cbac.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/801599/thumber_19396101.v.7e9a7aaa9be9411f06c434ced112cbac.jpg",
+     "h": "0fcc4767672327b3"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-606499",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-606499",
+   "title": "FURNISHED 2-BEDROOM, 2-BATHROOM BASEMENT SUITE FOR RENT – LIVINGSTON NW, CALGARY",
+   "text": "Luxury Vinyl Plank Flooring, Private Entry, Internet Access, Window Coverings",
+   "price": 1600,
+   "beds": 2,
+   "baths": 2,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-04",
+   "available": "Immediate",
+   "posterId": "rentfaster:2170602",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/606499/thumber_19295196.v.f4c22641f7699381d8bb4659247c0527.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/606499/thumber_19295196.v.f4c22641f7699381d8bb4659247c0527.jpg",
+     "h": "98181d2d0f32322c"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
    }
   },
   {
@@ -402,153 +1533,24 @@
     }
    ],
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-641696",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-641696",
-   "title": "Luxury 2 Bed | 2 Full Bath Legal Basement Suite in Livingston!",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1290,
-   "beds": 2,
-   "baths": 2,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-30",
-   "available": "Immediate",
-   "posterId": "rentfaster:2231380",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/641696/thumber_17405097.v.87b58d88cb86ed3cbc091a8cc0da81ce.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/641696/thumber_17405097.v.87b58d88cb86ed3cbc091a8cc0da81ce.jpg",
-     "h": "b79796b28ab2b2b2"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-800804",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-800804",
-   "title": "Newly Built aesthetic 2 Bedrooms + Bath with large windows",
-   "text": "Laundry - In Suite, Oven/Stove, Fridge, Luxury Vinyl Plank Flooring",
-   "price": 1150,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-04",
-   "available": "Immediate",
-   "posterId": "rentfaster:2393627",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/800804/thumber_19363604.v.150e4e0c53838d6ea79496cc82c2fc30.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/800804/thumber_19363604.v.150e4e0c53838d6ea79496cc82c2fc30.jpg",
-     "h": "ce6e2e2626cee266"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-795446",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-795446",
-   "title": "Brand-New 1-Bedroom Legal Basement With Bonus room",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1150,
+   "id": "rentfaster-605426",
+   "url": "https://www.rentfaster.ca/properties/804-livingston-way-northeast-calgary-605426",
+   "title": "One bed room basement",
+   "text": "Hardwood Floors, Alarm, Luxury Vinyl Plank Flooring",
+   "price": 900,
    "beds": 1,
    "baths": 1,
    "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-20",
-   "available": "Immediate",
-   "posterId": "rentfaster:2048366",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/795446/thumber_19137278.v.922038dfe9e034f72feb61e6be2b979e.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/795446/thumber_19137278.v.922038dfe9e034f72feb61e6be2b979e.jpg",
-     "h": "93e8b6b4bcf6ee8b"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-655324",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-655324",
-   "title": "Beautiful 1 Bedroom Walkout Basement Suite",
-   "text": "Laundry - In Suite, Walk-Out Basement, Dishwasher, Oven/Stove",
-   "price": 1050,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
+   "address": "804 Livingston Way Northeast",
    "community": "Livingston",
    "area": "Livingston",
    "areaBasis": "tagged",
@@ -556,279 +1558,27 @@
    "posterVerified": true,
    "verifiedBy": "RentFaster identity check",
    "photos": null,
-   "posted": "2026-12-02",
+   "posted": "2026-11-21",
    "available": "Immediate",
-   "posterId": "rentfaster:469985",
+   "posterId": "rentfaster:2149534",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/655324/thumber_14002035.v.402c4c6da7e43f01ccfc414582ff172d.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/605426/thumber_12150388.v.e145757af5b54ba396e35ae14b0e87b6.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/655324/thumber_14002035.v.402c4c6da7e43f01ccfc414582ff172d.jpg",
-     "h": "44444c4c4c6ca41b"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-676180",
-   "url": "https://www.rentfaster.ca/properties/435-livingston-boulevard-northwest-calgary-676180",
-   "title": "Newly Built 2 Bedroom 2 Bath Legal Basement Suite",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1500,
-   "beds": 2,
-   "baths": 2,
-   "pets": false,
-   "address": "435 Livingston Boulevard Northwest",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-17",
-   "available": "Immediate",
-   "posterId": "rentfaster:114677",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/676180/thumber_15049028.v.48aaf6b5330a4f5478fb11a6d605ee76.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/676180/thumber_15049028.v.48aaf6b5330a4f5478fb11a6d605ee76.jpg",
-     "h": "89d99bdd9d9b2309"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-791551",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-791551",
-   "title": "Newly Built 2 Bedroom Legal Basement Suite in Livingston NW",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1300,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-07",
-   "available": "Immediate",
-   "posterId": "rentfaster:376422",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/791551/thumber_19015796.v.93c2162445f10888c9a3edbd1d845903.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/791551/thumber_19015796.v.93c2162445f10888c9a3edbd1d845903.jpg",
-     "h": "3f71333361311e1b"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-739904",
-   "url": "https://www.rentfaster.ca/properties/11-herron-walk-calgary-739904",
-   "title": "✨Luxury Park-Side Retreat | Brand-New 2-Bedroom Suite in Calgary| ZERO BILLS✨",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1650,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "11 Herron Walk",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-29",
-   "available": "Immediate",
-   "posterId": "rentfaster:2318906",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/739904/thumber_17108977.v.248ce4a6613d16269ed90aa1909259eb.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/739904/thumber_17108977.v.248ce4a6613d16269ed90aa1909259eb.jpg",
-     "h": "212891109294e4f3"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-759745",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-759745",
-   "title": "Bright & Spacious 1-Bedroom Legal Suite | Livingston NW | $1,300 All-In",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1150,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-16",
-   "available": "Immediate",
-   "posterId": "rentfaster:2378461",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/759745/thumber_19111729.v.db296e48fb4b4cec846d25c90dfdd7ff.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/759745/thumber_19111729.v.db296e48fb4b4cec846d25c90dfdd7ff.jpg",
-     "h": "c214cf786ceade15"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-780998",
-   "url": "https://www.rentfaster.ca/properties/14649-1-st-ne-calgary-780998",
-   "title": "Tastefully Furnished One bed basement suite in Livingston",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1800,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "14649 1 St NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-12-04",
-   "available": "Immediate",
-   "posterId": "rentfaster:188994",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/780998/thumber_18596973.v.dc6ae36c57fa0b1ecd8dbdb8bc10c1f9.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/780998/thumber_18596973.v.dc6ae36c57fa0b1ecd8dbdb8bc10c1f9.jpg",
-     "h": "1b1369333bd2030f"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/605426/thumber_12150388.v.e145757af5b54ba396e35ae14b0e87b6.jpg",
+     "h": "1e1e1e1c14341339"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-539813",
-   "url": "https://www.rentfaster.ca/properties/74-lucas-way-northwest-calgary-539813",
-   "title": "Fully Furnished One Bedroom Apartment , Utilities and cable included",
-   "text": "Laundry - In Suite, Dishwasher, Disposal, Oven/Stove",
-   "price": 1200,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "74 Lucas Way Northwest",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-12-01",
-   "available": "Immediate",
-   "posterId": "rentfaster:1895020",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/539813/thumber_9202968.v.b7a7c7896f953d42bf3f6b814d6830f4.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/539813/thumber_9202968.v.b7a7c7896f953d42bf3f6b814d6830f4.jpg",
-     "h": "8c34145452868ec6"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -867,597 +1617,11 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-465701",
-   "url": "https://www.rentfaster.ca/properties/8-howse-heights-ne-calgary-465701",
-   "title": "1 bedroom City of Calgary approved basement suite built August 2021.",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1100,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "8 Howse Heights NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-14",
-   "available": "Immediate",
-   "posterId": "rentfaster:1457262",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/465701/thumber_7391419.v.e0c07a49df3011f99aa8a3b2209f5eaa.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/465701/thumber_7391419.v.e0c07a49df3011f99aa8a3b2209f5eaa.jpg",
-     "h": "cab070ed4ff8e5b3"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-791620",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-791620",
-   "title": "Executive Furnished 2-Bedroom Legal Suite | Livingston NW |",
-   "text": "Laundry - In Suite, Window Coverings, Alarm, In-suite Storage",
-   "price": 1400,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-07",
-   "available": "Immediate",
-   "posterId": "rentfaster:1521295",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/791620/thumber_19017929.v.323cf813dda15ad8b80787d3e8afd51a.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/791620/thumber_19017929.v.323cf813dda15ad8b80787d3e8afd51a.jpg",
-     "h": "0384868088c064e0"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-662014",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-662014",
-   "title": "2 Bed Room Basement Suite",
-   "text": "Laundry - In Suite, Oven/Stove, Luxury Vinyl Plank Flooring, In-suite Storage",
-   "price": 1150,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-29",
-   "available": "Immediate",
-   "posterId": "rentfaster:2258297",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/662014/thumber_14262484.v.09bc515264c168dbf23796685ee87621.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/662014/thumber_14262484.v.09bc515264c168dbf23796685ee87621.jpg",
-     "h": "2425253130cf8f87"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-774585",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-774585",
-   "title": "Brand New Legal 2-Bedroom Basement Suite for Rent – Livingston (Lucas Blvd NW)",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1250,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-01",
-   "available": "Immediate",
-   "posterId": "rentfaster:1623613",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/774585/thumber_18337846.v.a1696a565ec4411395bd9a2f87d7b5c6.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/774585/thumber_18337846.v.a1696a565ec4411395bd9a2f87d7b5c6.jpg",
-     "h": "0f0f0f0f06070f0d"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-809229",
-   "url": "https://www.rentfaster.ca/properties/36-lucas-gdns-nw-calgary-809229",
-   "title": "Never Lived in two bedrooms bedrooms basement available Immediately",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1250,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "36 Lucas Gdns NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-12-03",
-   "available": "Immediate",
-   "posterId": "rentfaster:160348",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/809229/thumber_19725077.v.0dcf19f824cd2418a141492a7b0649f3.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/809229/thumber_19725077.v.0dcf19f824cd2418a141492a7b0649f3.jpg",
-     "h": "070f8f8f9f9dddfb"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-794845",
-   "url": "https://www.rentfaster.ca/properties/167-howse-ln-ne-calgary-794845",
-   "title": "1 Bedroom Suite Available in Livingston",
-   "text": "Laundry - In Suite, Luxury Vinyl Plank Flooring, Private Entry, Oven/Stove",
-   "price": 1200,
-   "beds": 1,
-   "baths": 1,
-   "pets": true,
-   "address": "167 Howse Ln NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-17",
-   "available": "Immediate",
-   "posterId": "rentfaster:2145285",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/794845/thumber_19136208.v.dc6f7937569bd6a9766df101e9e96e22.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/794845/thumber_19136208.v.dc6f7937569bd6a9766df101e9e96e22.jpg",
-     "h": "93a645c54d4c5030"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-605426",
-   "url": "https://www.rentfaster.ca/properties/804-livingston-way-northeast-calgary-605426",
-   "title": "One bed room basement",
-   "text": "Hardwood Floors, Alarm, Luxury Vinyl Plank Flooring",
-   "price": 900,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "804 Livingston Way Northeast",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-21",
-   "available": "Immediate",
-   "posterId": "rentfaster:2149534",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/605426/thumber_12150388.v.e145757af5b54ba396e35ae14b0e87b6.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/605426/thumber_12150388.v.e145757af5b54ba396e35ae14b0e87b6.jpg",
-     "h": "1e1e1e1c14341339"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-587522",
-   "url": "https://www.rentfaster.ca/properties/herron-mews-ne-calgary-587522",
-   "title": "Legal Basement For Rent",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1200,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "Herron Mews NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-10",
-   "available": "Immediate",
-   "posterId": "rentfaster:2110256",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/587522/thumber_10835534.v.2877a984a7ea284884088a2a5fb16a90.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/587522/thumber_10835534.v.2877a984a7ea284884088a2a5fb16a90.jpg",
-     "h": "917179b0b0b17070"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-582697",
-   "url": "https://www.rentfaster.ca/properties/47-herron-rise-northeast-calgary-582697",
-   "title": "Modern 2-Bedroom, 1-Bathroom Legal Basement Suite for Rent in Livingston",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Fridge",
-   "price": 1200,
-   "beds": 2,
-   "baths": 1,
-   "pets": true,
-   "address": "47 Herron Rise Northeast",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-11",
-   "available": "Immediate",
-   "posterId": "rentfaster:1961088",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/582697/thumber_10546504.v.401b118d9dc0c2a57ba3c209c8555d25.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/582697/thumber_10546504.v.401b118d9dc0c2a57ba3c209c8555d25.jpg",
-     "h": "143395b633b7070f"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-561083",
-   "url": "https://www.rentfaster.ca/properties/10-lucas-terrace-northwest-calgary-561083",
-   "title": "Basement Unit with lot of natural light.",
-   "text": "Laundry - In Suite, Oven/Stove, Fridge, In-suite Storage",
-   "price": 1199,
-   "beds": 2,
-   "baths": 1,
-   "pets": true,
-   "address": "10 Lucas Terrace Northwest",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-09",
-   "available": "Immediate",
-   "posterId": "rentfaster:1371697",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/561083/thumber_10042654.v.5f651173e99ec5d489d9a9f0b23e5f30.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/561083/thumber_10042654.v.5f651173e99ec5d489d9a9f0b23e5f30.jpg",
-     "h": "00200c141c94946f"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-737930",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-737930",
-   "title": "Pet friendly 1 bed basement near airport",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 999,
-   "beds": 1,
-   "baths": 1,
-   "pets": true,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-09",
-   "available": "Immediate",
-   "posterId": "rentfaster:2150971",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/737930/thumber_17294202.v.49ade270eb2d4232157c20ba9b06f6a3.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/737930/thumber_17294202.v.49ade270eb2d4232157c20ba9b06f6a3.jpg",
-     "h": "f4735bd048484c0f"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-806665",
-   "url": "https://www.rentfaster.ca/properties/35-calhoun-vw-ne-calgary-806665",
-   "title": "2 bedroom 1 full bathroom hidden walkout basement",
-   "text": "Laundry - In Suite, Oven/Stove, Microwave, Fridge",
-   "price": 1400,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "35 Calhoun Vw NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-24",
-   "available": "Immediate",
-   "posterId": "rentfaster:1673526",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/806665/thumber_19607304.v.bdba2739a0f0c61d31f3797ddc65b54f.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/806665/thumber_19607304.v.bdba2739a0f0c61d31f3797ddc65b54f.jpg",
-     "h": "d3d0d1d1f1ccdecc"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-704468",
-   "url": "https://www.rentfaster.ca/properties/934-livingston-view-northeast-calgary-704468",
-   "title": "2 Bed and 1 Bath",
-   "text": "Air Conditioning, Dishwasher, Oven/Stove, Microwave",
-   "price": 1000,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "934 Livingston View Northeast",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-26",
-   "available": "Immediate",
-   "posterId": "rentfaster:2245357",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/704468/thumber_16045277.v.ba1b70b878dd1e509010ef02de507f4f.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/704468/thumber_16045277.v.ba1b70b878dd1e509010ef02de507f4f.jpg",
-     "h": "daeab7143c244e26"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-747456",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-747456",
-   "title": "Furnished 1 bedroom basement suite",
-   "text": "Laundry - In Suite, Dishwasher, Fridge, Microwave",
-   "price": 1000,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-14",
-   "available": "Immediate",
-   "posterId": "rentfaster:1385312",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/747456/thumber_19053742.v.d1b2b9e085a06f88b5f269b7db6e0d30.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/747456/thumber_19053742.v.d1b2b9e085a06f88b5f269b7db6e0d30.jpg",
-     "h": "655b9b1b6d3c141f"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -1494,475 +1658,20 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-804695",
-   "url": "https://www.rentfaster.ca/properties/1456-livingston-way-ne-calgary-804695",
-   "title": "Brand New Walk-out Basement Suite for Rent in Livingston",
-   "text": "Laundry - In Suite, In-suite Storage, Fridge, City views",
-   "price": 1200,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "1456 Livingston Way NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-17",
-   "available": "Immediate",
-   "posterId": "rentfaster:1399354",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/804695/thumber_19520726.v.b641ed21fccaf648ec485bd9752443e4.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/804695/thumber_19520726.v.b641ed21fccaf648ec485bd9752443e4.jpg",
-     "h": "2c4c4948ca5bee0b"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-600119",
-   "url": "https://www.rentfaster.ca/properties/32-herron-walk-calgary-600119",
-   "title": "Basement Suite",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1000,
-   "beds": 1,
-   "baths": 1,
-   "pets": true,
-   "address": "32 Herron Walk",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-11",
-   "available": "Immediate",
-   "posterId": "rentfaster:351956",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/600119/thumber_15449869.v.26d44ae4287d39f429bce8288cfb6234.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/600119/thumber_15449869.v.26d44ae4287d39f429bce8288cfb6234.jpg",
-     "h": "ff0fa3c845801c14"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-712128",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-712128",
-   "title": "1 Bedroom Plus Den Basement For Rent In Livinston, Calgary NW",
+   "id": "rentfaster-633548",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-633548",
+   "title": "2 Bedroom Basement available immediately",
    "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
    "price": 1150,
-   "beds": 1,
-   "baths": 1,
-   "pets": true,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-14",
-   "available": "Immediate",
-   "posterId": "rentfaster:491367",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/712128/thumber_16261041.v.d20503733897448377c075595411ad09.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/712128/thumber_16261041.v.d20503733897448377c075595411ad09.jpg",
-     "h": "69e18dd7c14dcdcf"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-426105",
-   "url": "https://www.rentfaster.ca/properties/82-lucas-crescent-nw-calgary-426105",
-   "title": "Cozy I bedroom Basement",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1100,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "82 Lucas Crescent NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-13",
-   "available": "Immediate",
-   "posterId": "rentfaster:739673",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/426105/thumber_6235049.v.a5dbe738853f1fe2a7e7da0b95ffebdb.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/426105/thumber_6235049.v.a5dbe738853f1fe2a7e7da0b95ffebdb.jpg",
-     "h": "a38383998f878dcc"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-769018",
-   "url": "https://www.rentfaster.ca/properties/58-lucas-he-nw-calgary-769018",
-   "title": "Brand New Basement",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1100,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "58 Lucas He NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-12-06",
-   "available": "Immediate",
-   "posterId": "rentfaster:124349",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/769018/thumber_18204745.v.06d1a36a21af746cc46e5c246c241597.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/769018/thumber_18204745.v.06d1a36a21af746cc46e5c246c241597.jpg",
-     "h": "9f8fe1ece86c6ccd"
-    }
-   ],
-   "firstSeen": "2026-12-07T02:36:57.406Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-807667",
-   "url": "https://www.rentfaster.ca/properties/415-lucas-blvd-nw-calgary-807667",
-   "title": "Walk Out Legal Basement Suit on Lucas Blvd. with 01 parking on Garage Pad",
-   "text": "Laundry - In Suite, Walk-Out Basement, Dishwasher, Oven/Stove",
-   "price": 1100,
-   "beds": 1,
-   "baths": 1,
-   "pets": true,
-   "address": "415 Lucas Blvd NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-27",
-   "available": "Immediate",
-   "posterId": "rentfaster:694975",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/807667/thumber_19648319.v.3b5d0b985141f4ba1412e269736b7a5b.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/807667/thumber_19648319.v.3b5d0b985141f4ba1412e269736b7a5b.jpg",
-     "h": "531353535a591838"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-802540",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-802540",
-   "title": "Furnished 1-Bed Basement Suite in Livingston Calgary",
-   "text": "Laundry - In Suite, Fridge, Microwave, Oven/Stove",
-   "price": 1200,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-10",
-   "available": "Immediate",
-   "posterId": "rentfaster:500975",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/802540/thumber_19437647.v.6f0f3ac600be25c573ae1c06b99da3dc.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/802540/thumber_19437647.v.6f0f3ac600be25c573ae1c06b99da3dc.jpg",
-     "h": "c0701717ccde9686"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-737943",
-   "url": "https://www.rentfaster.ca/properties/199-lewiston-dr-ne-calgary-737943",
-   "title": "Basement Unit – 199 Lewiston Dr NE",
-   "text": "Laundry - In Suite, Air Conditioning, Laminate Floors",
-   "price": 1200,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "199 Lewiston Dr NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-09",
-   "available": "Immediate",
-   "posterId": "rentfaster:2056310",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/737943/thumber_19041169.v.763cbf55c451ccdbb76df0789aabd747.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/737943/thumber_19041169.v.763cbf55c451ccdbb76df0789aabd747.jpg",
-     "h": "3624e4c2d6f387c6"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-534392",
-   "url": "https://www.rentfaster.ca/properties/328-livingston-view-northwest-calgary-534392",
-   "title": "Cozy, upgraded and luxurious basement with side entrance",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1000,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "328 Livingston View Northwest",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-02",
-   "available": "Immediate",
-   "posterId": "rentfaster:1322563",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/534392/thumber_9099011.v.66a301a9868177981fc8ce03dcad483a.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/534392/thumber_9099011.v.66a301a9868177981fc8ce03dcad483a.jpg",
-     "h": "a7a76f2b23326840"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-601025",
-   "url": "https://www.rentfaster.ca/properties/207-lucas-heights-northwest-calgary-601025",
-   "title": "2 bed 2 bath walk out basement facing west",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1400,
-   "beds": 2,
-   "baths": 2,
-   "pets": false,
-   "address": "207 Lucas Heights Northwest",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-16",
-   "available": "Immediate",
-   "posterId": "rentfaster:1502632",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/601025/thumber_11762803.v.41afbe3833163b6a430966e50e3fdb39.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/601025/thumber_11762803.v.41afbe3833163b6a430966e50e3fdb39.jpg",
-     "h": "82b3321666648686"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-759444",
-   "url": "https://www.rentfaster.ca/properties/284-livingston-boulevard-nw-calgary-759444",
-   "title": "Brand-New Basement Suite – Livingston, 50% off deposit",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1000,
-   "beds": 2,
-   "baths": 1,
-   "pets": true,
-   "address": "284 Livingston Boulevard NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-11",
-   "available": "Immediate",
-   "posterId": "rentfaster:328699",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/759444/thumber_17815355.v.ed7336da200919524e53dff30d58c56d.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/759444/thumber_17815355.v.ed7336da200919524e53dff30d58c56d.jpg",
-     "h": "63405c41b5ed4691"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-807827",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-807827",
-   "title": "Bright 2 Bedroom Basement Suite in Livingston NW | Utilities Included",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1500,
    "beds": 2,
    "baths": 1,
    "pets": false,
@@ -1974,16 +1683,16 @@
    "posterVerified": false,
    "verifiedBy": null,
    "photos": null,
-   "posted": "2026-11-30",
+   "posted": "2026-10-26",
    "available": "Immediate",
-   "posterId": "rentfaster:2458245",
+   "posterId": "rentfaster:2217260",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/807827/thumber_19652675.v.5e48b0413a38fdca3ea0d1553c1d2b07.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/633548/thumber_13253972.v.94732c4d187251c91bdc33056d9e15ad.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/807827/thumber_19652675.v.5e48b0413a38fdca3ea0d1553c1d2b07.jpg",
-     "h": "838f8b8f8cd88490"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/633548/thumber_13253972.v.94732c4d187251c91bdc33056d9e15ad.jpg",
+     "h": "8c08093e39e90303"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
@@ -1992,431 +1701,11 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-792579",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-792579",
-   "title": "Furnished Legal Basement Suite- Utilities Included",
-   "text": "Laundry - In Suite, Private Entry, Internet Access, Dishwasher",
-   "price": 1200,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-13",
-   "available": "Immediate",
-   "posterId": "rentfaster:1677863",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/792579/thumber_19052228.v.ed44917ce48c50087742ba6fec246da4.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/792579/thumber_19052228.v.ed44917ce48c50087742ba6fec246da4.jpg",
-     "h": "4dcd0f1fdc8b0f1c"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-606499",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-606499",
-   "title": "FURNISHED 2-BEDROOM, 2-BATHROOM BASEMENT SUITE FOR RENT – LIVINGSTON NW, CALGARY",
-   "text": "Luxury Vinyl Plank Flooring, Private Entry, Internet Access, Window Coverings",
-   "price": 1600,
-   "beds": 2,
-   "baths": 2,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-04",
-   "available": "Immediate",
-   "posterId": "rentfaster:2170602",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/606499/thumber_19295196.v.f4c22641f7699381d8bb4659247c0527.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/606499/thumber_19295196.v.f4c22641f7699381d8bb4659247c0527.jpg",
-     "h": "98181d2d0f32322c"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-582256",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-582256",
-   "title": "All Inclusive New 1 bedroom LEGAL basement suite in Livingston NW",
-   "text": "Laundry - In Suite, Window Coverings, Dishwasher, Oven/Stove",
-   "price": 1150,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-15",
-   "available": "Immediate",
-   "posterId": "rentfaster:166055",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/582256/thumber_14688516.v.6b90da78ddbb3dd9864cd73847069d65.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/582256/thumber_14688516.v.6b90da78ddbb3dd9864cd73847069d65.jpg",
-     "h": "c090929394903333"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-583254",
-   "url": "https://www.rentfaster.ca/properties/443b-livingston-blvd-nw-calgary-583254",
-   "title": "Cozy 1 bedroom basement suite built August 2024",
-   "text": "Laundry - In Suite, Dishwasher, Disposal, Oven/Stove",
-   "price": 1150,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "443B Livingston Blvd NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-15",
-   "available": "Immediate",
-   "posterId": "rentfaster:1457262",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/583254/thumber_18528121.v.204c5da1a1eb3421720e8d6061476a3c.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/583254/thumber_18528121.v.204c5da1a1eb3421720e8d6061476a3c.jpg",
-     "h": "333b6a7686c6cc18"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-656905",
-   "url": "https://www.rentfaster.ca/properties/772-livingston-hill-northeast-calgary-656905",
-   "title": "2 bedroom legal basement suite",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1125,
-   "beds": 2,
-   "baths": 1,
-   "pets": true,
-   "address": "772 Livingston Hill Northeast",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-16",
-   "available": "Immediate",
-   "posterId": "rentfaster:1817174",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/656905/thumber_14072598.v.f03d4c9f0d3677d3742984a7523b9cdf.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/656905/thumber_14072598.v.f03d4c9f0d3677d3742984a7523b9cdf.jpg",
-     "h": "242c2c46cb0b4910"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-801599",
-   "url": "https://www.rentfaster.ca/properties/392-herron-landing-ne-calgary-801599",
-   "title": "Brand-new 2 bed 2 Bathroom walkout Basement Suite in Livingston",
-   "text": "Laundry - In Suite, Oven/Stove, Dishwasher, Microwave",
-   "price": 1500,
-   "beds": 2,
-   "baths": 2,
-   "pets": false,
-   "address": "392 Herron Landing NE",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-06",
-   "available": "Immediate",
-   "posterId": "rentfaster:188994",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/801599/thumber_19396101.v.7e9a7aaa9be9411f06c434ced112cbac.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/801599/thumber_19396101.v.7e9a7aaa9be9411f06c434ced112cbac.jpg",
-     "h": "0fcc4767672327b3"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-805629",
-   "url": "https://www.rentfaster.ca/properties/731-lucas-blvd-nw-calgary-805629",
-   "title": "BRAND NEW 2-BEDROOM BASEMENT SUITE FOR RENT",
-   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1000,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "731 Lucas Blvd NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-11-20",
-   "available": "Immediate",
-   "posterId": "rentfaster:2455153",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/805629/thumber_19555511.v.e0653e3260e16c7c77d214f4b0b14006.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/805629/thumber_19555511.v.e0653e3260e16c7c77d214f4b0b14006.jpg",
-     "h": "777e3cb0b0b48c9e"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-562208",
-   "url": "https://www.rentfaster.ca/properties/15021-1-street-northwest-calgary-562208",
-   "title": "1 bed and bathroom basement suite in Livingston NW",
-   "text": "Oven/Stove, Microwave, Walk-Out Basement, Window Coverings",
-   "price": 850,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "15021 1 Street Northwest",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-11-02",
-   "available": "Immediate",
-   "posterId": "rentfaster:1322563",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/562208/thumber_9820074.v.6d8357c74cecaa739638a77fb24a625b.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/562208/thumber_9820074.v.6d8357c74cecaa739638a77fb24a625b.jpg",
-     "h": "7b73767676767676"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-437474",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-437474",
-   "title": "Basement Suite",
-   "text": "Microwave, Fridge, Laundry - In Suite, Walk-Out Basement",
-   "price": 1000,
-   "beds": 1,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": null,
-   "posted": "2026-10-24",
-   "available": "Immediate",
-   "posterId": "rentfaster:1322563",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/437474/thumber_6501113.v.19dae81410f58cc8fa85b24598974a39.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/437474/thumber_6501113.v.19dae81410f58cc8fa85b24598974a39.jpg",
-     "h": "717172b68eeeaedf"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "rentfaster",
-   "id": "rentfaster-486916",
-   "url": "https://www.rentfaster.ca/properties/lucas-street-nw-calgary-486916",
-   "title": "Legal 2 Bedroom Basement in Livingston - Utilities included",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1350,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "Lucas Street NW",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": true,
-   "verifiedBy": "RentFaster identity check",
-   "photos": null,
-   "posted": "2026-10-30",
-   "available": "Immediate",
-   "posterId": "rentfaster:1528207",
-   "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/486916/thumber_11001571.v.641e4637c01726ad1faa668941c6993a.jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/486916/thumber_11001571.v.641e4637c01726ad1faa668941c6993a.jpg",
-     "h": "1e3474f4f8f8f868"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "checked",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 1,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2455,24 +1744,24 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-588413",
-   "url": "https://www.rentfaster.ca/properties/howse-common-ne-calgary-588413",
-   "title": "Modern 1-Bedroom & 1-Bathroom Legal Suite with Private Entrance in Livingston",
-   "text": "Laundry - In Suite, Oven/Stove, Microwave, Fridge",
-   "price": 1100,
+   "id": "rentfaster-600119",
+   "url": "https://www.rentfaster.ca/properties/32-herron-walk-calgary-600119",
+   "title": "Basement Suite",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1000,
    "beds": 1,
    "baths": 1,
-   "pets": false,
-   "address": "Howse Common NE",
+   "pets": true,
+   "address": "32 Herron Walk",
    "community": "Livingston",
    "area": "Livingston",
    "areaBasis": "tagged",
@@ -2480,38 +1769,77 @@
    "posterVerified": true,
    "verifiedBy": "RentFaster identity check",
    "photos": null,
-   "posted": "2026-10-30",
+   "posted": "2026-11-11",
    "available": "Immediate",
-   "posterId": "rentfaster:2116006",
+   "posterId": "rentfaster:351956",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/588413/thumber_10920461.v.78677b10e6bce3a9e46a8549bf0ff5de.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/600119/thumber_15449869.v.26d44ae4287d39f429bce8288cfb6234.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/588413/thumber_10920461.v.78677b10e6bce3a9e46a8549bf0ff5de.jpg",
-     "h": "44353fa4a4958127"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/600119/thumber_15449869.v.26d44ae4287d39f429bce8288cfb6234.jpg",
+     "h": "ff0fa3c845801c14"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
+   "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-792116",
-   "url": "https://www.rentfaster.ca/properties/rentals-calgary-792116",
-   "title": "Private 1-Bedroom Basement Suite in Livingston Calgary",
+   "id": "rentfaster-795296",
+   "url": "https://www.rentfaster.ca/properties/225-livingston-boulevard-nw-calgary-795296",
+   "title": "Modern 2-Bedroom Basement Suite in Livingston NW",
+   "text": "Laundry - In Suite, Window Coverings, Central Vac, Dishwasher",
+   "price": 1250,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "225 Livingston Boulevard NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-19",
+   "available": "Immediate",
+   "posterId": "rentfaster:1897990",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/795296/thumber_19126565.v.962b4540fa1e73d489db887165a50875.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/795296/thumber_19126565.v.962b4540fa1e73d489db887165a50875.jpg",
+     "h": "e0f8d8d9d978794f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-759745",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-759745",
+   "title": "Bright & Spacious 1-Bedroom Legal Suite | Livingston NW | $1,300 All-In",
    "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
-   "price": 1000,
+   "price": 1150,
    "beds": 1,
    "baths": 1,
    "pets": false,
@@ -2523,16 +1851,16 @@
    "posterVerified": true,
    "verifiedBy": "RentFaster identity check",
    "photos": null,
-   "posted": "2026-10-15",
+   "posted": "2026-10-16",
    "available": "Immediate",
-   "posterId": "rentfaster:1114701",
+   "posterId": "rentfaster:2378461",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/792116/thumber_19109374.v.6b252b5f1b34ddeb7e1bfbdcda6e76d8.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/759745/thumber_19111729.v.db296e48fb4b4cec846d25c90dfdd7ff.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/792116/thumber_19109374.v.6b252b5f1b34ddeb7e1bfbdcda6e76d8.jpg",
-     "h": "326e6e6266262119"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/759745/thumber_19111729.v.db296e48fb4b4cec846d25c90dfdd7ff.jpg",
+     "h": "c214cf786ceade15"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
@@ -2541,24 +1869,24 @@
    ],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
    "source": "rentfaster",
-   "id": "rentfaster-456107",
-   "url": "https://www.rentfaster.ca/properties/170-livingston-avenue-northeast-calgary-456107",
-   "title": "1 BEDROOM LEGAL BASEMENT SUITE",
-   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
-   "price": 1000,
-   "beds": 1,
+   "id": "rentfaster-774585",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-774585",
+   "title": "Brand New Legal 2-Bedroom Basement Suite for Rent – Livingston (Lucas Blvd NW)",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1250,
+   "beds": 2,
    "baths": 1,
-   "pets": true,
-   "address": "170 Livingston Avenue Northeast",
+   "pets": false,
+   "address": "",
    "community": "Livingston",
    "area": "Livingston",
    "areaBasis": "tagged",
@@ -2566,27 +1894,572 @@
    "posterVerified": true,
    "verifiedBy": "RentFaster identity check",
    "photos": null,
-   "posted": "2026-10-27",
-   "available": "December 15",
-   "posterId": "rentfaster:1409994",
+   "posted": "2026-11-01",
+   "available": "Immediate",
+   "posterId": "rentfaster:1623613",
    "photoUrls": [
-    "https://rf-images-prod-bcdn.rentfaster.ca/456107/thumber_7233710.v.4e1d4325427c0b3df855591f1b600f25.jpg"
+    "https://rf-images-prod-bcdn.rentfaster.ca/774585/thumber_18337846.v.a1696a565ec4411395bd9a2f87d7b5c6.jpg"
    ],
    "photoHashes": [
     {
-     "url": "https://rf-images-prod-bcdn.rentfaster.ca/456107/thumber_7233710.v.4e1d4325427c0b3df855591f1b600f25.jpg",
-     "h": "0f1d1d1d9c1f1f9f"
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/774585/thumber_18337846.v.a1696a565ec4411395bd9a2f87d7b5c6.jpg",
+     "h": "0f0f0f0f06070f0d"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-583254",
+   "url": "https://www.rentfaster.ca/properties/443b-livingston-blvd-nw-calgary-583254",
+   "title": "Cozy 1 bedroom basement suite built August 2024",
+   "text": "Laundry - In Suite, Dishwasher, Disposal, Oven/Stove",
+   "price": 1150,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "443B Livingston Blvd NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-15",
+   "available": "Immediate",
+   "posterId": "rentfaster:1457262",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/583254/thumber_18528121.v.204c5da1a1eb3421720e8d6061476a3c.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/583254/thumber_18528121.v.204c5da1a1eb3421720e8d6061476a3c.jpg",
+     "h": "333b6a7686c6cc18"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-805629",
+   "url": "https://www.rentfaster.ca/properties/731-lucas-blvd-nw-calgary-805629",
+   "title": "BRAND NEW 2-BEDROOM BASEMENT SUITE FOR RENT",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1000,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "731 Lucas Blvd NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-20",
+   "available": "Immediate",
+   "posterId": "rentfaster:2455153",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/805629/thumber_19555511.v.e0653e3260e16c7c77d214f4b0b14006.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/805629/thumber_19555511.v.e0653e3260e16c7c77d214f4b0b14006.jpg",
+     "h": "777e3cb0b0b48c9e"
     }
    ],
    "firstSeen": "2026-12-06T18:34:49.883Z",
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-795446",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-795446",
+   "title": "Brand-New 1-Bedroom Legal Basement With Bonus room",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1150,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-20",
+   "available": "Immediate",
+   "posterId": "rentfaster:2048366",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/795446/thumber_19137278.v.922038dfe9e034f72feb61e6be2b979e.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/795446/thumber_19137278.v.922038dfe9e034f72feb61e6be2b979e.jpg",
+     "h": "93e8b6b4bcf6ee8b"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-656905",
+   "url": "https://www.rentfaster.ca/properties/772-livingston-hill-northeast-calgary-656905",
+   "title": "2 bedroom legal basement suite",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1125,
+   "beds": 2,
+   "baths": 1,
+   "pets": true,
+   "address": "772 Livingston Hill Northeast",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-16",
+   "available": "Immediate",
+   "posterId": "rentfaster:1817174",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/656905/thumber_14072598.v.f03d4c9f0d3677d3742984a7523b9cdf.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/656905/thumber_14072598.v.f03d4c9f0d3677d3742984a7523b9cdf.jpg",
+     "h": "242c2c46cb0b4910"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-539813",
+   "url": "https://www.rentfaster.ca/properties/74-lucas-way-northwest-calgary-539813",
+   "title": "Fully Furnished One Bedroom Apartment , Utilities and cable included",
+   "text": "Laundry - In Suite, Dishwasher, Disposal, Oven/Stove",
+   "price": 1200,
+   "beds": 1,
+   "baths": 1,
+   "pets": false,
+   "address": "74 Lucas Way Northwest",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-12-01",
+   "available": "Immediate",
+   "posterId": "rentfaster:1895020",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/539813/thumber_9202968.v.b7a7c7896f953d42bf3f6b814d6830f4.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/539813/thumber_9202968.v.b7a7c7896f953d42bf3f6b814d6830f4.jpg",
+     "h": "8c34145452868ec6"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-662014",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-662014",
+   "title": "2 Bed Room Basement Suite",
+   "text": "Laundry - In Suite, Oven/Stove, Luxury Vinyl Plank Flooring, In-suite Storage",
+   "price": 1150,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-29",
+   "available": "Immediate",
+   "posterId": "rentfaster:2258297",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/662014/thumber_14262484.v.09bc515264c168dbf23796685ee87621.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/662014/thumber_14262484.v.09bc515264c168dbf23796685ee87621.jpg",
+     "h": "2425253130cf8f87"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-737930",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-737930",
+   "title": "Pet friendly 1 bed basement near airport",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 999,
+   "beds": 1,
+   "baths": 1,
+   "pets": true,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-09",
+   "available": "Immediate",
+   "posterId": "rentfaster:2150971",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/737930/thumber_17294202.v.49ade270eb2d4232157c20ba9b06f6a3.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/737930/thumber_17294202.v.49ade270eb2d4232157c20ba9b06f6a3.jpg",
+     "h": "f4735bd048484c0f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-794845",
+   "url": "https://www.rentfaster.ca/properties/167-howse-ln-ne-calgary-794845",
+   "title": "1 Bedroom Suite Available in Livingston",
+   "text": "Laundry - In Suite, Luxury Vinyl Plank Flooring, Private Entry, Oven/Stove",
+   "price": 1200,
+   "beds": 1,
+   "baths": 1,
+   "pets": true,
+   "address": "167 Howse Ln NE",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-17",
+   "available": "Immediate",
+   "posterId": "rentfaster:2145285",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/794845/thumber_19136208.v.dc6f7937569bd6a9766df101e9e96e22.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/794845/thumber_19136208.v.dc6f7937569bd6a9766df101e9e96e22.jpg",
+     "h": "93a645c54d4c5030"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-704468",
+   "url": "https://www.rentfaster.ca/properties/934-livingston-view-northeast-calgary-704468",
+   "title": "2 Bed and 1 Bath",
+   "text": "Air Conditioning, Dishwasher, Oven/Stove, Microwave",
+   "price": 1000,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "934 Livingston View Northeast",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-10-26",
+   "available": "Immediate",
+   "posterId": "rentfaster:2245357",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/704468/thumber_16045277.v.ba1b70b878dd1e509010ef02de507f4f.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/704468/thumber_16045277.v.ba1b70b878dd1e509010ef02de507f4f.jpg",
+     "h": "daeab7143c244e26"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-601025",
+   "url": "https://www.rentfaster.ca/properties/207-lucas-heights-northwest-calgary-601025",
+   "title": "2 bed 2 bath walk out basement facing west",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1400,
+   "beds": 2,
+   "baths": 2,
+   "pets": false,
+   "address": "207 Lucas Heights Northwest",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-16",
+   "available": "Immediate",
+   "posterId": "rentfaster:1502632",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/601025/thumber_11762803.v.41afbe3833163b6a430966e50e3fdb39.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/601025/thumber_11762803.v.41afbe3833163b6a430966e50e3fdb39.jpg",
+     "h": "82b3321666648686"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-641696",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-641696",
+   "title": "Luxury 2 Bed | 2 Full Bath Legal Basement Suite in Livingston!",
+   "text": "Laundry - In Suite, Dishwasher, Oven/Stove, Microwave",
+   "price": 1290,
+   "beds": 2,
+   "baths": 2,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-30",
+   "available": "Immediate",
+   "posterId": "rentfaster:2231380",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/641696/thumber_17405097.v.87b58d88cb86ed3cbc091a8cc0da81ce.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/641696/thumber_17405097.v.87b58d88cb86ed3cbc091a8cc0da81ce.jpg",
+     "h": "b79796b28ab2b2b2"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-800804",
+   "url": "https://www.rentfaster.ca/properties/rentals-calgary-800804",
+   "title": "Newly Built aesthetic 2 Bedrooms + Bath with large windows",
+   "text": "Laundry - In Suite, Oven/Stove, Fridge, Luxury Vinyl Plank Flooring",
+   "price": 1150,
+   "beds": 2,
+   "baths": 1,
+   "pets": false,
+   "address": "",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-11-04",
+   "available": "Immediate",
+   "posterId": "rentfaster:2393627",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/800804/thumber_19363604.v.150e4e0c53838d6ea79496cc82c2fc30.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/800804/thumber_19363604.v.150e4e0c53838d6ea79496cc82c2fc30.jpg",
+     "h": "ce6e2e2626cee266"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [
+    "no-address"
+   ],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-807667",
+   "url": "https://www.rentfaster.ca/properties/415-lucas-blvd-nw-calgary-807667",
+   "title": "Walk Out Legal Basement Suit on Lucas Blvd. with 01 parking on Garage Pad",
+   "text": "Laundry - In Suite, Walk-Out Basement, Dishwasher, Oven/Stove",
+   "price": 1100,
+   "beds": 1,
+   "baths": 1,
+   "pets": true,
+   "address": "415 Lucas Blvd NW",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": false,
+   "verifiedBy": null,
+   "photos": null,
+   "posted": "2026-11-27",
+   "available": "Immediate",
+   "posterId": "rentfaster:694975",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/807667/thumber_19648319.v.3b5d0b985141f4ba1412e269736b7a5b.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/807667/thumber_19648319.v.3b5d0b985141f4ba1412e269736b7a5b.jpg",
+     "h": "531353535a591838"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "unverified",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
    }
   },
   {
@@ -2625,11 +2498,52 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
+   }
+  },
+  {
+   "source": "rentfaster",
+   "id": "rentfaster-456107",
+   "url": "https://www.rentfaster.ca/properties/170-livingston-avenue-northeast-calgary-456107",
+   "title": "1 BEDROOM LEGAL BASEMENT SUITE",
+   "text": "Dishwasher, Oven/Stove, Microwave, Fridge",
+   "price": 1000,
+   "beds": 1,
+   "baths": 1,
+   "pets": true,
+   "address": "170 Livingston Avenue Northeast",
+   "community": "Livingston",
+   "area": "Livingston",
+   "areaBasis": "tagged",
+   "basement": true,
+   "posterVerified": true,
+   "verifiedBy": "RentFaster identity check",
+   "photos": null,
+   "posted": "2026-10-27",
+   "available": "December 15",
+   "posterId": "rentfaster:1409994",
+   "photoUrls": [
+    "https://rf-images-prod-bcdn.rentfaster.ca/456107/thumber_7233710.v.4e1d4325427c0b3df855591f1b600f25.jpg"
+   ],
+   "photoHashes": [
+    {
+     "url": "https://rf-images-prod-bcdn.rentfaster.ca/456107/thumber_7233710.v.4e1d4325427c0b3df855591f1b600f25.jpg",
+     "h": "0f1d1d1d9c1f1f9f"
+    }
+   ],
+   "firstSeen": "2026-12-06T18:34:49.883Z",
+   "flags": [],
+   "label": "checked",
+   "check": {
+    "at": "2026-12-08T18:39:32.707Z",
+    "hashed": 1,
+    "photos": "clear",
+    "price": "normal",
+    "median": 1199
    }
   },
   {
@@ -2666,11 +2580,11 @@
    "flags": [],
    "label": "checked",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2707,11 +2621,11 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2758,11 +2672,11 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2811,11 +2725,11 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2862,11 +2776,11 @@
    "flags": [],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2923,11 +2837,11 @@
     }
    ],
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -2976,11 +2890,11 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -3029,11 +2943,11 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -3082,64 +2996,11 @@
    ],
    "label": "unverified",
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 3,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
-   }
-  },
-  {
-   "source": "kijiji",
-   "id": "kijiji-1744574173",
-   "url": "https://www.kijiji.ca/v-apartments-condos/calgary/newly-built-2-bedroom-1-bath-furnished-walkout-basement/1744574173",
-   "title": "Newly Built 2 Bedroom 1 Bath Furnished Walkout Basement.",
-   "text": "1) Beautiful Brand New House - Just built 2) Fully Furnished 2 bed room walkout Basement. 3) Walkout Basement with separate entrance. 4) The house is located at Livingston view NW, in Livingston ...",
-   "price": 1300,
-   "beds": 2,
-   "baths": 1,
-   "pets": false,
-   "address": "",
-   "community": "Livingston",
-   "area": "Livingston",
-   "areaBasis": "tagged",
-   "basement": true,
-   "posterVerified": false,
-   "verifiedBy": null,
-   "photos": 10,
-   "posted": "2026-10-09",
-   "available": "2026-11-01",
-   "posterId": "kijiji:1022443949",
-   "photoUrls": [
-    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/d8/d85def24-f052-4e9a-81c8-34717aec8673?rule=kijijica-200-jpg",
-    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/e4/e4c6ec60-e751-4857-9d48-2c4f1889902d?rule=kijijica-200-jpg",
-    "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/b0/b0ea7fea-8c95-46a0-b05b-47195237b3c9?rule=kijijica-200-jpg"
-   ],
-   "photoHashes": [
-    {
-     "url": "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/d8/d85def24-f052-4e9a-81c8-34717aec8673?rule=kijijica-200-jpg",
-     "h": "3a364d550f35ce0d"
-    },
-    {
-     "url": "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/e4/e4c6ec60-e751-4857-9d48-2c4f1889902d?rule=kijijica-200-jpg",
-     "h": "0f8be1e1f4160c89"
-    },
-    {
-     "url": "https://media.kijiji.ca/api/v1/ca-prod-fsbo-ads/images/b0/b0ea7fea-8c95-46a0-b05b-47195237b3c9?rule=kijijica-200-jpg",
-     "h": "0fe8e1e09e063c21"
-    }
-   ],
-   "firstSeen": "2026-12-06T18:34:49.883Z",
-   "flags": [
-    "no-address"
-   ],
-   "label": "unverified",
-   "check": {
-    "at": "2026-12-08T04:27:31.326Z",
-    "hashed": 3,
-    "photos": "clear",
-    "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   },
   {
@@ -3185,11 +3046,11 @@
     }
    ],
    "check": {
-    "at": "2026-12-08T04:27:31.326Z",
+    "at": "2026-12-08T18:39:32.707Z",
     "hashed": 1,
     "photos": "clear",
     "price": "normal",
-    "median": 1199.5
+    "median": 1199
    }
   }
  ]
