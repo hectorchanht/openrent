@@ -1,4 +1,14 @@
 {
  "note": "OpenRent alert outbox. delivered=null means no delivery path is wired yet.",
- "alerts": []
+ "alerts": [
+  {
+   "id": "rentfaster-509430",
+   "at": "2026-12-09T21:14:08.976Z",
+   "price": 1000,
+   "label": "unverified",
+   "url": "https://www.rentfaster.ca/properties/152-lucas-street-northwest-calgary-509430",
+   "text": "OpenRent: new legal suite in Livingston, $1000, 2 bd (Unverified) on RentFaster: https://www.rentfaster.ca/properties/152-lucas-street-northwest-calgary-509430",
+   "delivered": null
+  }
+ ]
 }
