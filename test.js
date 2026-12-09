@@ -233,9 +233,140 @@ const fetchCases = (async () => {
   global.fetch = realFetch;
 })();
 
+// --- coverage burn 2026-12-09: parser edges, seam validation, check edges, sweep entrypoint --
+// parsers: field mapping a silent change would corrupt
+ok(S.decode(' a&amp;b &#39;c&#39; &quot;d&quot; &lt;e&gt;\n\t f ') === 'a&b \'c\' "d" <e> f', 'decode: HTML entities + whitespace collapse');
+const rfRaw = JSON.parse(fx('rentfaster.json'));
+const rfOne = o => S.parseRentFaster({ listings: [Object.assign({}, rfRaw.listings[1], o)] })[0];
+ok(rfOne({ address_hidden: true }).address === '', 'rentfaster: hidden address is never shown');
+ok(rfOne({ cats: false, dogs: false }).pets === false && rfOne({ cats: false, dogs: true }).pets === true && rfOne({ cats: undefined, dogs: undefined }).pets === null, 'rentfaster: pets yes / no / unknown');
+ok(rfOne({ date: 'not a date' }).posted === null && rfOne({ date: '2026-12-02' }).posted === '2026-12-02', 'rentfaster: bad posted date → null, never Invalid Date');
+ok(rfOne({ thumb: '' }).photos === 0 && rfOne({ thumb: '' }).photoUrls.length === 0 && C.classify(rfOne({ thumb: '' })).flags.includes('no-photos'), 'rentfaster: no thumbnail → no-photos flag');
+ok(rfOne({ personaVerified: 'true' }).posterVerified === false, 'rentfaster: only a real boolean true counts as identity-verified');
+ok(rfOne({ community: 'LIVINGSTON' }) && S.parseRentFaster({ listings: [Object.assign({}, rfRaw.listings[1], { community: '', location: 'Livingston' })] }).length === 1, 'rentfaster: area match is case-insensitive and falls back to location');
+ok(S.parseRentFaster(null).length === 0 && S.parseRentFaster({}).length === 0, 'rentfaster: empty / missing response → no listings, no throw');
+const kjPage = (listings, extra) => {
+  const ap = Object.assign({ 'Neighbourhood:1': { name: 'Livingston' }, 'Neighbourhood:2': { name: 'Evanston' } }, extra || {});
+  listings.forEach((l, i) => { ap['RealEstateListing:' + (100 + i)] = Object.assign({ id: String(100 + i), url: 'https://www.kijiji.ca/v/' + (100 + i), title: 'Basement suite', description: '', location: { address: '12 Lucas Way NW' } }, l); });
+  return '<script id="__NEXT_DATA__" type="application/json">' + JSON.stringify({ props: { pageProps: { __APOLLO_STATE__: ap } } }) + '</script>';
+};
+const kjS = S.parseKijiji(kjPage([
+  { title: 'Basement suite in Livingston', location: { address: 'Calgary, AB' }, price: { amount: 125000 } },
+  { location: { address: '5 Evan Way', neighbourhoodInfo: { __ref: 'Neighbourhood:2' } } },
+  { title: 'Basement suite', location: { address: 'Calgary' } },
+  { title: 'Lovely house', location: { address: '9 Lucas Way', neighbourhoodInfo: { __ref: 'Neighbourhood:1' } }, attributes: { all: [{ canonicalName: 'unittype', canonicalValues: ['basement-apartment'] }, { canonicalName: 'numberbathrooms', canonicalValues: ['15'] }, { canonicalName: 'petsallowed', canonicalValues: ['0'] }] } }
+]));
+ok(kjS.length === 2, 'kijiji: other-neighbourhood and no-area listings dropped (' + kjS.length + ')');
+ok(kjS[0].areaBasis === 'keyword' && kjS[0].price === 1250 && kjS[0].address === '' && C.classify(kjS[0]).flags.includes('area-by-keyword'), 'kijiji: untagged listing matched by text is marked area-by-keyword, address without a number dropped');
+ok(kjS[1].areaBasis === 'tagged' && kjS[1].baths === 1.5 && kjS[1].pets === false && kjS[1].price === null, 'kijiji: unit type from attributes, baths in tenths, pets=0 → false, no price → null');
+ok(S.parseKijiji(kjPage([{ title: 'Basement', location: { address: '12 Lucas Way', neighbourhoodInfo: { __ref: 'Neighbourhood:1' } } }], { 'StandardListing:7': { id: '7', url: 'https://www.kijiji.ca/v/7', title: 'Basement for rent', location: { address: 'Livingston' } } })).length === 2, 'kijiji: StandardListing entries are read too');
+const rewCard = (id, community, address, extra) => "<article class='displaycard'><a href=\"https://www.rew.ca/rentals/" + id + "/x\"></a><div class='displaycard-title'>$1,250</div><div class='displaycard-wrap'>" + address + "</div><div class='displaycard-wrap'>Suite</div><ul class='inlinelist'><li>" + community + "</li><li>2 bd</li><li>1.5 ba</li></ul>" + (extra || '') + '</article>';
+const rwS = S.parseRew(rewCard(1, 'Livingston', 'Basement, 5 Lucas Way NE', 'MLS A2123456') + rewCard(2, 'Livingston', '5 Lucas Way NE') + rewCard(3, 'Evanston', 'Basement, 9 Evan Way') + "<article class='displaycard'>no link</article>");
+ok(rwS.scanned === 4 && rwS.listings.length === 1, 'rew: non-basement, other community and link-less cards dropped');
+ok(rwS.listings[0].price === 1250 && rwS.listings[0].beds === 2 && rwS.listings[0].baths === 1.5 && rwS.listings[0].posterVerified && /MLS A2123456/.test(rwS.listings[0].verifiedBy) && rwS.listings[0].photos === 0, 'rew: price/beds/baths parsed; MLS number = brokerage attestation; no image → photos 0');
+ok(S.parseRew('').scanned === 0 && S.parseRew(null).listings.length === 0, 'rew: empty page → scanned 0, no throw');
+
+// seam validation: every rule that keeps a bad listing or feed off the page
+const goodL = Object.assign(C.classify(base), {});
+const lp = o => C.listingProblems(Object.assign({}, goodL, o));
+ok(C.listingProblems(goodL).length === 0, 'a classified fixture listing passes the seam: ' + C.listingProblems(goodL).join('; '));
+ok(C.listingProblems(null)[0] === 'not an object' && lp({ source: 'craigslist' }).includes('unknown source') && lp({ id: '' }).includes('id missing') && lp({ title: '' }).includes('title missing'), 'seam: non-object, unknown source, empty id/title rejected');
+ok(lp({ price: -1 }).includes('price must be number or null') && lp({ price: '1200' }).includes('price must be number or null') && lp({ price: null }).length === 0, 'seam: price must be a non-negative number or null');
+ok(lp({ label: 'official' }).length > 0 && lp({ flags: ['made-up'] }).includes('flags invalid') && lp({ flags: undefined }).includes('flags invalid'), 'seam: unknown label or flag rejected');
+ok(lp({ basement: false }).includes('not a basement listing') && lp({ firstSeen: 'yesterday' }).includes('firstSeen missing'), 'seam: non-basement and undated listings rejected');
+ok(C.feedProblems(null)[0] === 'feed not an object' && C.feedProblems({ sweptAt: 'x', listings: {} }).includes('sweptAt missing') && C.feedProblems({ sweptAt: 'x', listings: {} }).includes('listings must be an array') && C.feedProblems({ sweptAt: 'x', listings: {} }).includes('sources missing'), 'feed seam: not-an-object, bad sweptAt, non-array listings, no sources');
+const fBad = JSON.parse(JSON.stringify(f0)); fBad.sources.rew.state = 'sleeping'; fBad.sources.kijiji = { state: 'error' };
+ok(C.feedProblems(fBad).includes('source rew state invalid') && C.feedProblems(fBad).includes('source kijiji is error without a note'), 'feed seam: unknown source state, or a failure without a note, rejected');
+ok(C.validDate('2026-12-07') && !C.validDate('12/07/2026') && !C.validDate('2026-13-45') && !C.validDate(null), 'validDate: ISO dates only');
+
+// OpenRent check edges
+const few = C.applyChecks([mk({ id: 'kijiji-f1', url: 'https://www.kijiji.ca/v/f1', price: 300 })], now2);
+ok(few[0].check.price === 'unknown' && few[0].check.median === null && !few[0].flags.includes('price-outlier'), 'under 5 prices: no median, no outlier call (price-too-low still applies)');
+ok(few[0].label === 'suspect' && few[0].flags.includes('price-too-low'), 'a lone $300 suite is still suspect by the fixed floor');
+const rooms = [600, 650, 700, 750, 800].map((p, i) => mk({ id: 'kijiji-r' + i, url: 'https://www.kijiji.ca/v/r' + i, title: 'Private room for rent in basement', price: p }));
+const rmChk = C.applyChecks(rooms.concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(rmChk.slice(0, 5).every(l => !l.flags.includes('price-outlier')) && rmChk[5].check.median === 1150, 'room ads are excluded from the median and never called price outliers');
+const samePoster = C.applyChecks([mk({ id: 'kijiji-sp1', url: 'https://www.kijiji.ca/v/sp1', posterVerified: true, posterId: 'kijiji:5', photoHashes: [{ url: 'a', h: H1 }] }),
+  mk({ id: 'kijiji-sp2', url: 'https://www.kijiji.ca/v/sp2', posterVerified: true, posterId: 'kijiji:5', price: 1200, photoHashes: [{ url: 'b', h: H1b }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(samePoster.slice(0, 2).every(l => !l.flags.includes('photo-reused') && l.label === 'checked'), 'same poster re-listing on one source is not photo theft');
+const noPoster = C.applyChecks([mk({ id: 'kijiji-np1', url: 'https://www.kijiji.ca/v/np1', photoHashes: [{ url: 'a', h: H1 }] }),
+  mk({ id: 'kijiji-np2', url: 'https://www.kijiji.ca/v/np2', photoHashes: [{ url: 'b', h: H1b }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(noPoster.slice(0, 2).every(l => l.flags.includes('photo-reused')), 'same photo, same source, unknown posters → photo-reused (no benefit of the doubt)');
+const xPrice = C.applyChecks([mk({ id: 'kijiji-xp', url: 'https://www.kijiji.ca/v/xp', photoHashes: [{ url: 'a', h: H1 }] }),
+  mk({ source: 'rew', id: 'rew-xp', url: 'https://www.rew.ca/rentals/3/xp', price: 1500, photoHashes: [{ url: 'b', h: H1b }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(xPrice[0].flags.includes('photo-reused') && xPrice[0].check.reusedBy[0].price === 1500, 'same photo on another source at a >10% different price → photo-reused, with the other price recorded');
+const xAddr = C.applyChecks([mk({ id: 'kijiji-xa', url: 'https://www.kijiji.ca/v/xa', address: '12 Lucas Way NW', photoHashes: [{ url: 'a', h: H1 }] }),
+  mk({ source: 'rew', id: 'rew-xa', url: 'https://www.rew.ca/rentals/4/xa', address: '88 Livingston Common NE', photoHashes: [{ url: 'b', h: H1b }] })].concat(pool.map(l => Object.assign({}, l, { flags: [] }))), now2);
+ok(xAddr[0].flags.includes('photo-reused') && xAddr[1].flags.includes('photo-reused'), 'same photo across sources at two different street addresses → photo-reused');
+ok(!C.checkPassed({ check: { photos: 'clear', hashed: 1, price: 'normal', at: 'bad' } }) && !C.checkPassed({}) && C.checkPassed({ check: { photos: 'clear', hashed: 1, price: 'normal', at: '2026-12-07T00:00:00Z' } }), 'checkPassed needs clear photos, a normal price and a real date');
+ok(C.labelFor({ flags: ['no-address', 'no-photos', 'room-only', 'area-by-keyword', 'cross-posted'] }) === 'unverified', 'soft flags alone never make a listing suspect');
+
+// alert edges
+ok(C.alertWorthy(Object.assign({}, legal, { price: 1350 })) && !C.alertWorthy(Object.assign({}, legal, { price: 0 })) && !C.alertWorthy(Object.assign({}, legal, { price: null })), 'alert line is inclusive at $1,350; unpriced or $0 never alerts');
+ok(C.alertText(Object.assign({}, legal, { beds: null, label: 'unverified' })) === 'OpenRent: new legal suite in Livingston, $1300 (Unverified) on Kijiji: https://www.kijiji.ca/v/new', 'alert text omits beds when unknown');
+knownBug(C.isLegalSuite({ title: 'Basement suite, not yet legal' }), '"not yet legal" is read as a legal suite → would alert');
+// A source down past 72 h has its listings dropped; when it recovers, every old alert-worthy listing is "new" again.
+const tA = Date.parse('2026-12-01T00:00:00Z');
+const oldLegal = Object.assign({}, kj[0], { id: 'kijiji-oldlegal', url: 'https://www.kijiji.ca/v/oldlegal', title: 'Legal basement suite', price: 1200, address: '7 Lucas Way NW' });
+const fA = buildFeed(null, Object.assign({}, okAll, { kijiji: { listings: [oldLegal], scanned: 1 } }), tA);
+const fB = buildFeed(fA, Object.assign({}, okAll, { kijiji: { error: 'HTTP 403 bot challenge', blocked: true } }), tA + 4 * 86400000);
+const fC = buildFeed(fB, Object.assign({}, okAll, { kijiji: { listings: [oldLegal], scanned: 1 } }), tA + 5 * 86400000);
+ok(fB.listings.every(l => l.id !== 'kijiji-oldlegal'), 'outage > 72 h drops the listing (setup)');
+const refire = C.newAlerts(fB, fC, []).some(l => l.id === 'kijiji-oldlegal');
+knownBug(refire, 'a source back from a >72 h outage re-alerts its whole backlog (old listing seen 2026-12-01 alerts as "new"; firstSeen also resets)');
+
+// sweep entrypoint (main): run the real script with fetch stubbed in a preload, no network
+const { spawnSync } = require('child_process');
+const os = require('os');
+const sweepDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-sweep-'));
+const stubFile = path.join(sweepDir, 'stub.js');
+fs.writeFileSync(stubFile, "const fs=require('fs');const rf=process.env.RF_FIXTURE;global.fetch=async u=>{if(rf&&/rentfaster\\.ca\\/api/.test(u))return{status:200,ok:true,text:async()=>fs.readFileSync(rf,'utf8')};throw new Error('offline');};");
+const runSweep = (out, env) => spawnSync(process.execPath, ['-r', stubFile, path.join(__dirname, 'watch/sweep.js'), '--out', out, '--alerts', path.join(sweepDir, 'alerts.json')], { encoding: 'utf8', env: Object.assign({}, process.env, env || {}) });
+const outA = path.join(sweepDir, 'feed-a.json');
+const prevText = JSON.stringify(f0);
+fs.writeFileSync(outA, prevText);
+const rA = runSweep(outA);
+ok(rA.status === 2 && fs.readFileSync(outA, 'utf8') === prevText && /no source succeeded/.test(rA.stderr), 'sweep: every source down → exit 2, previous feed left untouched (' + rA.status + ')');
+const outB = path.join(sweepDir, 'feed-b.json');
+const rB = runSweep(outB, { RF_FIXTURE: path.join(__dirname, 'test/fixtures/rentfaster.json') });
+let feedB = null; try { feedB = JSON.parse(fs.readFileSync(outB, 'utf8')); } catch (e) { /* reported below */ }
+ok(rB.status === 0 && feedB && C.feedProblems(feedB).length === 0 && feedB.sources.rentfaster.state === 'ok' && feedB.sources.kijiji.state === 'error' && feedB.listings.length === rf.length, 'sweep: one source up → valid feed written, the others reported as errors (' + rB.status + ' ' + (rB.stderr || '').slice(0, 200) + ')');
+ok(feedB && feedB.checks.photos > 0 && feedB.checks.failed === feedB.checks.photos && feedB.listings.every(l => l.label !== 'checked'), 'sweep: photos that cannot be fetched are counted as failed, and nothing earns "checked"');
+let alertsB = null; try { alertsB = JSON.parse(fs.readFileSync(path.join(sweepDir, 'alerts.json'), 'utf8')); } catch (e) { /* reported below */ }
+ok(alertsB && Array.isArray(alertsB.alerts) && alertsB.alerts.length === 0, 'sweep: first sweep writes the outbox and alerts nothing');
+fs.rmSync(sweepDir, { recursive: true, force: true });
+
+// fetchers, part 2 (after part 1 releases global.fetch)
+const fetchCases2 = (async () => {
+  await fetchCases;
+  const run = async k => { try { return await S.SWEEPERS[k](); } catch (e) { return e; } };
+  global.fetch = async () => ({ status: 429, ok: false, text: async () => 'slow down' });
+  ok((await run('rentalsca')).blocked, 'HTTP 429 → blocked');
+  global.fetch = async () => ({ status: 200, ok: true, text: async () => '<html><script src="/_fs-ch-abc/script.js"></script></html>' });
+  ok((await run('zumper')).blocked, 'bot-check script marker with 200 → blocked');
+  global.fetch = async () => ({ status: 200, ok: true, text: async () => fx('kijiji.html') });
+  const k = await run('kijiji');
+  ok(k.listings && k.listings.length === kj.length && k.scanned >= k.listings.length, 'kijiji sweep: parses the page and counts what it scanned (' + k.scanned + ')');
+  global.fetch = async () => ({ status: 200, ok: true, text: async () => '<html>no next data</html>' });
+  const kErr = await run('kijiji');
+  ok(kErr instanceof Error && !kErr.blocked && /__NEXT_DATA__/.test(kErr.message), 'kijiji sweep: changed page shape → error with a reason, not empty');
+  const urls = [];
+  global.fetch = async u => { urls.push(u); const p = urls.length; return { status: 200, ok: true, text: async () => rewCard(p, 'Livingston', 'Basement, ' + p + ' Lucas Way NE') + (p < 9 ? '<a href="https://www.rew.ca/rentals/areas/livingston-calgary-ab/page/' + (p + 1) + '">next</a>' : '') }; };
+  const rr = await run('rew');
+  ok(urls.length === 5 && rr.listings.length === 5 && /\/page\/5$/.test(urls[4]), 'rew sweep: follows next-page links, caps at 5 pages (' + urls.length + ')');
+  urls.length = 0;
+  global.fetch = async u => { urls.push(u); return { status: 200, ok: true, text: async () => rewCard(1, 'Livingston', 'Basement, 1 Lucas Way NE') }; };
+  const rr1 = await run('rew');
+  ok(urls.length === 1 && rr1.listings.length === 1, 'rew sweep: no next-page link → stops after page 1');
+  global.fetch = async () => ({ status: 200, ok: true, text: async () => 'not json' });
+  const rfBad = await run('rentfaster');
+  ok(rfBad instanceof Error && !rfBad.blocked, 'rentfaster sweep: a non-JSON answer is an error, never an empty ok');
+  global.fetch = realFetch;
+})();
+
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
-  await fetchCases;
+  await fetchCases2;
   ok(P.available(), 'sharp decoder installed (cd watch && npm ci)');
   if (P.available()) {
     const [a, a2, b] = await Promise.all(['photo-a.jpg', 'photo-a-recompressed.jpg', 'photo-b.jpg'].map(f => P.dhash(fs.readFileSync(path.join(__dirname, 'test/fixtures', f)))));
