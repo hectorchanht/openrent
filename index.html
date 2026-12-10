@@ -99,9 +99,20 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 </script><script src="watch/core.js"></script><script src="watch/ui.js"></script><!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
 <script>
 /* Dawn Game Analytics — shared fleet module (SINGLE SOURCE, do not fork per game).
- * Standard: ~/workspace/dawn-game-analytics-standard.md (v1)
+ * Canonical source: github.com/hectorchanht/dawn-analytics browser/dawn-analytics.js
+ * (inline THIS file byte-for-byte; `node scripts/check-inline.mjs <file>` proves a copy is current).
+ * Standard: ~/workspace/dawn-game-analytics-standard.md (v1.1)
  * Design: hand-rolled PostHog capture-API client. No autocapture, no session
  * recording, no person profiles, no cookies. Anonymous UUID only.
+ * Pseudonymous guardrails (Hector 2026-11-20 ruling, v1.2.0), pinned by
+ * test/browser-guardrails.test.ts in the canonical repo:
+ *   - the ID is a random UUID, never bound to an account: there is no
+ *     identify, every event sets $process_person_profile:false, and caller
+ *     props starting with '$' are dropped (no $set / $identify smuggling);
+ *   - no IP stored: every event carries $ip:'0.0.0.0' + $geoip_disable:true,
+ *     so PostHog ingestion never writes the request IP into the event;
+ *   - resettable: DA.resetId() swaps in a fresh random ID (a new person);
+ *   - opt-out (DA.setOptOut) and Do-Not-Track stop collection entirely.
  * If PH_KEY is empty the module is a silent no-op (games must never break
  * because analytics is unconfigured or blocked).
  *
@@ -182,8 +193,22 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
       is_returning: state.isReturning,
       platform: platform(),
       $lib: 'dawn-analytics',
-      $lib_version: '1.1.0'
+      $lib_version: '1.2.0',
+      // Guardrails — see header. A non-empty $ip is kept by PostHog ingestion
+      // instead of the request IP (null/'' would be overwritten).
+      $ip: '0.0.0.0',
+      $geoip_disable: true,
+      $process_person_profile: false
     };
+  }
+
+  // Caller props may never set PostHog reserved ($-prefixed) keys: that is how
+  // an IP, a person property or an identify could be smuggled in.
+  function mergeProps(p, props) {
+    if (props) for (var k in props) {
+      if (Object.prototype.hasOwnProperty.call(props, k) && k.charAt(0) !== '$') p[k] = props[k];
+    }
+    return p;
   }
 
   function send(events) {
@@ -222,8 +247,7 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
     if (!state.inited) return;
     if (optedOut()) { state.enabled = false; return; }
     if (!state.enabled) return;
-    var p = baseProps();
-    if (props) for (var k in props) if (Object.prototype.hasOwnProperty.call(props, k)) p[k] = props[k];
+    var p = mergeProps(baseProps(), props);
     state.queue.push({ event: event, properties: p, timestamp: new Date().toISOString() });
     if (state.queue.length >= 10) flush();
   }
@@ -261,12 +285,14 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 
     function endSession() {
       if (!state.enabled) return;
-      state.enabled = false;
       var dur = Math.round((Date.now() - state.startedAt) / 1000);
       var p = baseProps();
       p.duration_bucket = bucket(dur);
       state.queue.push({ event: 'session_end', properties: p, timestamp: new Date().toISOString() });
+      // v1.2.0: flush BEFORE disabling — v1.1.0 disabled first, so flush()
+      // returned early and session_end (plus anything queued) was never sent.
       flush();
+      state.enabled = false;
     }
     window.addEventListener('pagehide', endSession);
     document.addEventListener('visibilitychange', function () {
@@ -288,10 +314,26 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
     }
   }
 
+  // "Reset my anonymous ID": everything after this counts as a NEW person.
+  // Pending events still go out under the old ID first; the old ID is then
+  // never sent again (it was never linked to anything, so nothing to unlink).
+  // Returns the new ID, or '' when collection is off.
+  function resetId() {
+    flush();
+    if (!state.enabled) { lsDel(LS_ANON); return ''; }
+    state.anonId = uuid();
+    lsSet(LS_ANON, state.anonId);
+    state.isReturning = false;
+    state.sessionId = uuid();
+    state.startedAt = Date.now();
+    return state.anonId;
+  }
+
   window.DA = {
     init: init,
     track: track,
     setOptOut: setOptOut,
+    resetId: resetId,
     flush: flush,
     _state: state // exposed for probes/tests only
   };
