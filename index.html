@@ -22,9 +22,6 @@
 body{margin:0;background:#0a0a0b;color:#f5f2ee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Noto Sans CJK TC",sans-serif;line-height:1.55}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px;min-width:0}
 a{color:#ff8a3d;overflow-wrap:anywhere}
-header.utility{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #26262b}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;min-width:0}
-.brand img{width:40px;height:40px;flex:0 0 auto}
 .lang-switch{display:inline-flex;padding:3px;border:1px solid #26262b;border-radius:999px;background:#131315;flex:0 0 auto}
 .lang-switch button{min-width:48px;min-height:34px;padding:5px 12px;border:0;border-radius:999px;background:transparent;color:#a8a29b;cursor:pointer;font-weight:600}
 .lang-switch button[aria-pressed="true"]{background:#f5f2ee;color:#0a0a0b}
@@ -83,17 +80,54 @@ header.utility{min-height:64px;display:flex;align-items:center;justify-content:s
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
 ::selection{background:#ff8a3d;color:#0a0a0b}
 @media(max-width:640px){.w-row{grid-template-columns:1fr;gap:4px}}
-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0 34px;border-top:1px solid #26262b;color:#a8a29b;font-size:.875rem;margin-top:18px;flex-wrap:wrap}
-footer p{margin:0}footer a{color:#a8a29b}
-@media(max-width:640px){.card{padding:18px}header.utility{min-height:56px}footer{flex-direction:column;align-items:flex-start}}</style>  <link rel="canonical" href="https://openrent.dawnstudio.app/">
+@media(max-width:640px){.card{padding:18px}}</style>  <link rel="canonical" href="https://openrent.dawnstudio.app/">
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{width:32px;height:32px;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
 </head><body><div class="wrap" id="top">
-<header class="utility"><a class="brand" href="#top"><img src="/icon-192.png" alt="OpenRent logo" width="40" height="40"><span>OpenRent</span></a>
-<div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">繁中</button></div></header>
+<!--dawn-chrome:header-->
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-max:720px;--dawn-pad:0">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="OpenRent home"><img src="/icon-192.png" alt="" width="32" height="32"><span>OpenRent</span></a>
+    <div class="dawn-header__actions"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">繁中</button></div></div>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
 <div class="hero"><img class="mark" src="/icon-192.png" alt="OpenRent mark"><h1>OpenRent</h1><p class="promise" id="promise">The platform people trust for renting: authenticated and original.</p></div>
 <section class="card status"><h2>Status</h2><p><strong id="status">Live — dogfood #1: the Livingston basement-suite watch is up (RentFaster, Kijiji swept every 3 h; REW swept from a residential runner, its listings dropped if not refreshed within 72 h; Zumper and Rentals.ca not swept — bot walls, no parser — and the page says so per source). Trust layer step 2: OpenRent now runs its own check (photo fingerprints across sources, price outliers); only a listing that passes it earns “OpenRent checked”. New legal suites ≤ $1,350 are recorded as alerts, not yet delivered.</strong></p></section>
 <section class="card" id="watch" aria-label="Livingston watch"></section>
 <div id="sections"><section class="card"><h2>What it is</h2><p>The trusted rental watch and platform. You put in a postal code or area and it shows what’s around — beginning as a rental watch on the HuntSteals pattern: area/postal code plus criteria (basement, legal suite, price line, pet policy), with new matching listings surfaced as a checkable page. The trust layer is the product: rentals are a scam-dense market, so every listing is labelled with its source, verification status, and duplicate or suspected-fake flags — the Dawn truth-label discipline pointed at rent.</p></section><section class="card"><h2>END GOAL</h2><p>To be the platform people trust for renting: authenticated and original. Built by reusing Dawn assets that already exist — the watch pattern (HuntSteals), the labels (DawnCanon), the gates (DawnGateWatch), the languages (DawnI18n). Founding market fact (Livingston, Calgary, 2026-11-21): legal basement suites cluster at $950–$1,350/month.</p></section><section class="card"><h2>ROADMAP</h2><ul><li>Watch first — dogfood #1 is the founder’s own move: his personal Livingston watch goes live first, on his Jan-2027 move timeline.</li><li>Sources: RentFaster, Zumper, Kijiji, Rentals.ca, REW.</li><li>The trust layer: verified / original / authenticated labelling on every listing.</li><li>Platform grilling follows — fee model, verification depth, which market first. The founding fee speculation (1% light-touch; 3–10% only where Dawn does real work) is unvalidated and must be earned by work actually done.</li></ul><p style="color:#a8a29b">Roadmap drawn from the founding brief’s formalisation and next step (2026-11-21; grilling not yet done, as recorded).</p></section></div>
-<footer><p>© Dawn Studio · OpenRent</p><p><a href="https://dawnstudio.app/">Dawn Studio</a> · <a href="#top">Back to top ↑</a></p></footer>
+<!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-max:720px;--dawn-pad:0">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>OpenRent</strong> · a Dawn Studio product</p>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
+</footer>
+<!--/dawn-chrome:footer-->
 </div><script>const I={"en": {"promise": "The platform people trust for renting: authenticated and original.", "status": "Live — dogfood #1: the Livingston basement-suite watch is up (RentFaster, Kijiji swept every 3 h; REW swept from a residential runner, its listings dropped if not refreshed within 72 h; Zumper and Rentals.ca not swept — bot walls, no parser — and the page says so per source). Trust layer step 2: OpenRent now runs its own check (photo fingerprints across sources, price outliers); only a listing that passes it earns “OpenRent checked”. New legal suites ≤ $1,350 are recorded as alerts, not yet delivered.", "sections": "<section class=\"card\"><h2>What it is</h2><p>The trusted rental watch and platform. You put in a postal code or area and it shows what’s around — beginning as a rental watch on the HuntSteals pattern: area/postal code plus criteria (basement, legal suite, price line, pet policy), with new matching listings surfaced as a checkable page. The trust layer is the product: rentals are a scam-dense market, so every listing is labelled with its source, verification status, and duplicate or suspected-fake flags — the Dawn truth-label discipline pointed at rent.</p></section><section class=\"card\"><h2>END GOAL</h2><p>To be the platform people trust for renting: authenticated and original. Built by reusing Dawn assets that already exist — the watch pattern (HuntSteals), the labels (DawnCanon), the gates (DawnGateWatch), the languages (DawnI18n). Founding market fact (Livingston, Calgary, 2026-11-21): legal basement suites cluster at $950–$1,350/month.</p></section><section class=\"card\"><h2>ROADMAP</h2><ul><li>Watch first — dogfood #1 is the founder’s own move: his personal Livingston watch goes live first, on his Jan-2027 move timeline.</li><li>Sources: RentFaster, Zumper, Kijiji, Rentals.ca, REW.</li><li>The trust layer: verified / original / authenticated labelling on every listing.</li><li>Platform grilling follows — fee model, verification depth, which market first. The founding fee speculation (1% light-touch; 3–10% only where Dawn does real work) is unvalidated and must be earned by work actually done.</li></ul><p style=\"color:#a8a29b\">Roadmap drawn from the founding brief’s formalisation and next step (2026-11-21; grilling not yet done, as recorded).</p></section>"}, "zh": {"promise": "人們信任嘅租屋平台：經核實、原創真盤。", "status": "已上線 — dogfood #1：Livingston basement 套房 watch 已運作（RentFaster、Kijiji 每 3 小時 sweep；REW 由住宅網絡 runner sweep，72 小時未更新即移除其盤源；Zumper 及 Rentals.ca 未 sweep——有 bot wall、未有 parser——頁面逐個來源如實標示）。信任層第二步：OpenRent 自行查核（跨來源相片指紋、異常低價）；唯通過者方獲「OpenRent 已查」。≤ $1,350 新合法套房已記錄為 alert，尚未發送。", "sections": "<section class=\"card\"><h2>這是甚麼</h2><p>可信嘅租屋 watch 同平台。你輸入郵政編碼或地區，佢就顯示附近有咩——先以 HuntSteals 模式嘅 rental watch 起步：地區／郵政編碼加條件（basement、合法套房、價格線、寵物政策），新嘅合適盤源會出現喺一個可查閱頁面。信任層就係產品本身：租屋係騙案密集嘅市場，所以每個盤源都標明來源、核實狀態、同重複／疑似假盤標記——將 Dawn 嘅真理標籤紀律指向租務。</p></section><section class=\"card\"><h2>END GOAL 終極目標</h2><p>成為人們信任嘅租屋平台：經核實、原創真盤。以 Dawn 已有資產重用建成——watch 模式（HuntSteals）、標籤（DawnCanon）、閘門（DawnGateWatch）、語言（DawnI18n）。立派市場事實（Calgary Livingston，2026-11-21）：合法 basement 套房集中喺每月 $950–$1,350。</p></section><section class=\"card\"><h2>ROADMAP 路線圖</h2><ul><li>Watch 行先——dogfood #1 係創辦人自己搬屋：佢個人嘅 Livingston watch 先上線，跟佢 2027 年 1 月搬屋時間表。</li><li>來源：RentFaster、Zumper、Kijiji、Rentals.ca、REW。</li><li>信任層：每個盤源都有已核實／原創／經認證標籤。</li><li>平台 grilling 隨後進行——收費模型、核實深度、先做邊個市場。立派時嘅收費推測（輕觸 1%；只有 Dawn 真做工先收 3–10%）未經驗證，必須以實際工作賺取。</li></ul><p style=\"color:#a8a29b\">路線圖取自立派文件嘅 formalisation 同 next step（2026-11-21；grilling 按紀錄尚未完成）。</p></section>"}};
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l?'true':'false'));document.getElementById('promise').textContent=I[l].promise;document.getElementById('status').textContent=I[l].status;document.getElementById('sections').innerHTML=I[l].sections;document.documentElement.lang=l==='zh'?'zh-Hant':'en';}));
 </script><script src="watch/core.js"></script><script src="watch/ui.js"></script><!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->
