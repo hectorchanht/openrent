@@ -1,0 +1,24 @@
+# Dawn landing smoke check: fails if the landing is broken (repo tree + live site).
+# Vendored from hectorchanht/dawn-test-kit landing/smoke.yml; the script is
+# .smoke/check-site.py, a byte-identical copy of landing/check-site.py there.
+# Daily run catches a live site that breaks with no push.
+name: smoke
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: read
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the Pages deploy of this push
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: check-site (repo tree + live)
+        run: python3 .smoke/check-site.py
