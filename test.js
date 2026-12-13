@@ -144,6 +144,9 @@ ok(/\.clamp\{[^}]*max-height:calc\(1\.55em \* 12\)[^}]*overflow:hidden/.test(htm
 ok(/innerHTML=I\[l\]\.sections;[^}]*clampCards\(\)/.test(html), 'T17: clamp re-applied after the language swap rebuilds the cards');
 ok(/\nclampCards\(\);addEventListener\('resize',fitCards\)/.test(html), 'T17: clamp applied on load and refitted on resize');
 ok(/aria-expanded/.test(html) && /'Read more'/.test(html) && /'顯示全文'/.test(html), 'T17: full text behind a labelled, stateful toggle (EN / 繁中)');
+// T15 (conv-453): the first screen leads with a TL;DR, in both languages, kept on the language swap
+ok(/<div class="hero">[^]*?<p class="tldr" data-tldr><b id="tldr-k">TL;DR<\/b><span id="tldr">[^<]{20,}<\/span><\/p><\/div>/.test(html), 'T15: hero carries a TL;DR line');
+ok(/"tldrk": "TL;DR"/.test(html) && /"tldrk": "重點"/.test(html) && /getElementById\('tldr'\)\.textContent=I\[l\]\.tldr/.test(html), 'T15: TL;DR swaps with the language (EN / 繁中)');
 const ui = fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8');
 ok(!/Loading…|載入中/.test(ui) && /skeleton/.test(ui), 'loading uses a skeleton, not a text placeholder');
 ok(/listingProblems\(l\)\.length === 0/.test(ui), 'page drops invalid listings at the seam');
