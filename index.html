@@ -76,6 +76,7 @@ a{color:#ff8a3d;overflow-wrap:anywhere}
 .new-tag{padding:2px 8px;border-radius:6px;font-size:.74rem;font-weight:700;color:#0a0a0b;background:#ff8a3d}
 .w-src{font-size:.82rem;color:#a8a29b;margin-top:6px}.w-src a{color:#ff8a3d}
 .w-legend{margin:14px 0 0;color:#a8a29b;font-size:.82rem}
+.w-about{margin:16px 0 0}.w-about .w-legend{margin:10px 0 0;max-width:70ch;line-height:1.55}
 .w-error{color:#f08a7e}
 .w-empty{padding:18px 0;border-top:1px solid #26262b;color:#c9c2b9}
 .w-clear{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #33333a;background:#1d1d21;color:#f5f2ee;font:inherit;cursor:pointer}
@@ -137,7 +138,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l?'true':'false'));document.getElementById('promise').textContent=I[l].promise;document.getElementById('status').textContent=I[l].status;document.getElementById('sections').innerHTML=I[l].sections;document.documentElement.lang=l==='zh'?'zh-Hant':'en';clampCards();}));
 // T17 (conv-463): a founding card shows at most ~12 lines; the rest opens in place.
 function fitCards(){document.querySelectorAll('#sections .clamp').forEach(b=>{const t=b.nextElementSibling,over=b.classList.contains('open')||b.scrollHeight>b.clientHeight+1;b.classList.toggle('fits',!over);t.hidden=!over;});}
-function clampCards(){const zh=document.documentElement.lang==='zh-Hant',M=zh?['顯示全文','收起']:['Read more','Show less'];document.querySelectorAll('#sections > section.card').forEach((c,i)=>{const h=c.querySelector('h2'),b=document.createElement('div');b.className='clamp';b.id='clamp-'+i;[...c.children].filter(x=>x!==h).forEach(x=>b.appendChild(x));c.appendChild(b);const t=document.createElement('button');t.type='button';t.className='more';t.setAttribute('aria-expanded','false');t.setAttribute('aria-controls',b.id);t.textContent=M[0];t.addEventListener('click',()=>{const o=b.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=M[o?1:0];});c.appendChild(t);});fitCards();}
+function clampCards(){const zh=document.documentElement.lang==='zh-Hant',M=zh?['顯示全文','收起']:['Read more','Show less'];document.querySelectorAll('#sections > section.card').forEach((c,i)=>{const h=c.querySelector('h2'),b=document.createElement('div');b.className='clamp';b.id='clamp-'+i;b.dataset.designLint='content';[...c.children].filter(x=>x!==h).forEach(x=>b.appendChild(x));c.appendChild(b);const t=document.createElement('button');t.type='button';t.className='more';t.setAttribute('aria-expanded','false');t.setAttribute('aria-controls',b.id);t.textContent=M[0];t.addEventListener('click',()=>{const o=b.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');t.textContent=M[o?1:0];});c.appendChild(t);});fitCards();}
 clampCards();addEventListener('resize',fitCards);
 
 </script><script src="watch/core.js"></script><script src="watch/ui.js"></script><!-- Dawn Analytics (PostHog, anonymous, opt-out in footer/settings) -->

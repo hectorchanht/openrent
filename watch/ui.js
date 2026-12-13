@@ -8,7 +8,7 @@
 
   var T = {
     en: {
-      title: 'Livingston watch', criteria: 'Basement suites in Livingston, Calgary — swept from five sources every few hours. Each listing carries one trust label; OpenRent has not visited any unit.',
+      title: 'Livingston watch', lead: 'Basement suites in Livingston, Calgary · OpenRent has not visited any unit.', about: 'How the trust labels work', criteria: 'Basement suites in Livingston, Calgary — swept from five sources every few hours. Each listing carries one trust label; OpenRent has not visited any unit.',
       swept: 'Last sweep', sources: 'Sources', max: 'Max rent', beds: 'Bedrooms', label: 'Label', any: 'Any', pets: 'Pets allowed', fresh: 'New (48 h)',
       showing: function (n, t) { return n + ' of ' + t + ' listings'; }, none: 'No listing matches these filters.', clear: 'Clear filters',
       scanned: 'scanned', matched: 'matched', open: 'Open on', also: 'Also on', newTag: 'New', band: 'in the founding market band ($950–$1,350)',
@@ -19,7 +19,7 @@
       checkTip: 'Photos fingerprinted and not reused elsewhere; price normal for this feed; poster attested by '
     },
     zh: {
-      title: 'Livingston watch', criteria: 'Calgary Livingston 區 basement 套房——每數小時從五個來源 sweep 一次。每個盤源只掛一個信任標籤；OpenRent 未有實地睇過任何單位。',
+      title: 'Livingston watch', lead: 'Calgary Livingston 區 basement 套房 · OpenRent 未曾實地查看任何單位。', about: '信任標籤說明', criteria: 'Calgary Livingston 區 basement 套房——每數小時從五個來源 sweep 一次。每個盤源只掛一個信任標籤；OpenRent 未有實地睇過任何單位。',
       swept: '最近 sweep', sources: '來源', max: '租金上限', beds: '睡房', label: '標籤', any: '不限', pets: '可養寵物', fresh: '新盤（48 小時）',
       showing: function (n, t) { return '顯示 ' + n + ' / ' + t + ' 個盤源'; }, none: '無盤源符合篩選條件。', clear: '清除篩選',
       scanned: '已掃', matched: '符合', open: '前往', also: '亦見於', newTag: '新', band: '屬立派市場價位（$950–$1,350）',
@@ -108,12 +108,15 @@
     var shown = W.applyState(feed.listings, state, now);
     root.innerHTML =
       '<div class="w-head"><h2>' + esc(t.title) + '</h2><p class="w-swept">' + esc(t.swept) + ': <time datetime="' + esc(feed.sweptAt) + '">' + esc(when(feed.sweptAt)) + '</time></p></div>' +
-      '<p class="w-criteria">' + esc(t.criteria) + '</p>' + sourceList() + controls() +
+      '<p class="w-criteria">' + esc(t.lead) + '</p>' + sourceList() + controls() +
       '<p class="w-count" aria-live="polite">' + esc(t.showing(shown.length, feed.listings.length)) + '</p>' +
       (shown.length ? '<ul class="w-list">' + shown.map(function (l) { return row(l, now); }).join('') + '</ul>'
         : '<div class="w-empty"><p>' + esc(t.none) + '</p><button type="button" class="w-clear">' + esc(t.clear) + '</button></div>') +
+      // T7 (conv-427): the explanation lives behind a disclosure, not standing beside the filters
+      '<details class="w-sources w-about"><summary>' + esc(t.about) + '</summary>' +
+      '<p class="w-legend">' + esc(t.criteria) + '</p>' +
       (feed.checks ? '<p class="w-legend">' + esc(t.checks(feed.checks)) + '</p>' : '') +
-      '<p class="w-legend">' + esc(t.legend) + '</p>';
+      '<p class="w-legend">' + esc(t.legend) + '</p></details>';
   }
 
   root.addEventListener('change', function (e) {

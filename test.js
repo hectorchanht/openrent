@@ -143,6 +143,7 @@ ok(/END GOAL/.test(html) && /ROADMAP/.test(html), 'founding sections kept');
 ok(/\.clamp\{[^}]*max-height:calc\(1\.55em \* 12\)[^}]*overflow:hidden/.test(html), 'T17: card body clamps at 12 lines');
 ok(/innerHTML=I\[l\]\.sections;[^}]*clampCards\(\)/.test(html), 'T17: clamp re-applied after the language swap rebuilds the cards');
 ok(/\nclampCards\(\);addEventListener\('resize',fitCards\)/.test(html), 'T17: clamp applied on load and refitted on resize');
+ok(/b\.className='clamp';[^;]*;b\.dataset\.designLint='content'/.test(html), 'T7: founding card body is marked page content (its only control is its own Read more toggle)');
 ok(/aria-expanded/.test(html) && /'Read more'/.test(html) && /'顯示全文'/.test(html), 'T17: full text behind a labelled, stateful toggle (EN / 繁中)');
 // T3 (conv-411): installable icon — a separate maskable entry whose PNG exists at its stated size
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.webmanifest'), 'utf8'));
@@ -152,6 +153,11 @@ ok(mask.length > 0, 'T3: manifest has a purpose "maskable" icon');
 ok(mask.every(i => fs.existsSync(path.join(__dirname, i.src.replace(/^\//, ''))) && pngSize(i.src.replace(/^\//, '')) === i.sizes), 'T3: maskable icon file exists at its stated size');
 ok((manifest.icons || []).some(i => !i.purpose || /\bany\b/.test(i.purpose)), 'T3: a regular (any) icon is still listed');
 const ui = fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8');
+// T7 (conv-427): long explanation sits inside a <details>, only a short lead stands beside the filters
+const uiT = (function () { const m = ui.match(/var T = (\{[\s\S]*?\n  \});/); return m ? new Function('return ' + m[1])() : null; })();
+ok(uiT && ['en', 'zh'].every(l => [...uiT[l].lead].reduce((n, ch) => n + (/[　-鿿]/.test(ch) ? 2 : 1), 0) < 80), 'T7: visible watch lead is short (<80, CJK ×2) in EN and 繁中');
+ok(/<details class="w-sources w-about"><summary>' \+ esc\(t\.about\) \+ '<\/summary>' \+\s*'<p class="w-legend">' \+ esc\(t\.criteria\)[\s\S]*?esc\(t\.legend\) \+ '<\/p><\/details>'/.test(ui), 'T7: criteria, check summary and label legend render inside the disclosure');
+ok(!/<p class="w-criteria">' \+ esc\(t\.criteria\)/.test(ui), 'T7: the full criteria paragraph no longer stands on the surface');
 ok(!/Loading…|載入中/.test(ui) && /skeleton/.test(ui), 'loading uses a skeleton, not a text placeholder');
 ok(/listingProblems\(l\)\.length === 0/.test(ui), 'page drops invalid listings at the seam');
 
