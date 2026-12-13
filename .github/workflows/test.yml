@@ -10,3 +10,5 @@ jobs:
           node-version: 20
       - run: cd watch && npm ci --no-audit --no-fund
       - run: node test.js
+      - name: Dawn Chrome check (shared header/footer, fetched from dawnstudio.app)
+        run: node scripts/dawn-chrome.mjs check

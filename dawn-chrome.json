@@ -1,0 +1,17 @@
+{
+  "$schema-note": "Props for the ONE shared Dawn chrome (https://dawnstudio.app/lib/dawn-chrome/v1/dawn-chrome.mjs). Edit here, then `node scripts/dawn-chrome.mjs sync`; CI runs `check`.",
+  "brand": {
+    "name": "OpenRent",
+    "logo": "/icon-192.png",
+    "href": "/"
+  },
+  "maxWidth": "720px",
+  "inset": "0",
+  "header": {
+    "actions": "<div class=\"lang-switch\" role=\"group\" aria-label=\"Language\"><button type=\"button\" data-lang=\"en\" aria-pressed=\"true\">EN</button><button type=\"button\" data-lang=\"zh\" aria-pressed=\"false\">繁中</button></div>"
+  },
+  "footer": {},
+  "pages": [
+    "index.html"
+  ]
+}

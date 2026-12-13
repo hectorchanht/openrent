@@ -139,6 +139,11 @@ ok(/id="status">Live — dogfood #1/.test(html), 'STATUS matches reality (watch 
 ok(!/first release in preparation/.test(html), 'stale founding STATUS removed');
 ok(/og:image" content="https:\/\/openrent\.dawnstudio\.app\/og\.png"/.test(html), 'link media card present');
 ok(/END GOAL/.test(html) && /ROADMAP/.test(html), 'founding sections kept');
+// T17 (conv-463): founding cards clamp to ~12 lines with the full text one tap away, in both languages
+ok(/\.clamp\{[^}]*max-height:calc\(1\.55em \* 12\)[^}]*overflow:hidden/.test(html), 'T17: card body clamps at 12 lines');
+ok(/innerHTML=I\[l\]\.sections;[^}]*clampCards\(\)/.test(html), 'T17: clamp re-applied after the language swap rebuilds the cards');
+ok(/\nclampCards\(\);addEventListener\('resize',fitCards\)/.test(html), 'T17: clamp applied on load and refitted on resize');
+ok(/aria-expanded/.test(html) && /'Read more'/.test(html) && /'顯示全文'/.test(html), 'T17: full text behind a labelled, stateful toggle (EN / 繁中)');
 const ui = fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8');
 ok(!/Loading…|載入中/.test(ui) && /skeleton/.test(ui), 'loading uses a skeleton, not a text placeholder');
 ok(/listingProblems\(l\)\.length === 0/.test(ui), 'page drops invalid listings at the seam');
