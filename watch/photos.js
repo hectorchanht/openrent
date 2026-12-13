@@ -9,8 +9,11 @@
  */
 'use strict';
 
-let sharp = null;
-try { sharp = require('sharp'); } catch (e) { /* reported by hashAll as decoder missing */ }
+let sharp = null, loadError = null;
+// Why it failed (not installed vs a broken native binary) is kept for the test + sweep log.
+try { sharp = require('sharp'); } catch (e) { loadError = String(e && e.message || e).split('\n')[0]; }
+// The one fix for a missing/broken decoder: install watch/'s locked deps.
+const INSTALL = 'cd watch && npm ci';
 
 const MAX_PER_LISTING = 3, CONCURRENCY = 6, TIMEOUT_MS = 10000;
 
@@ -54,7 +57,7 @@ async function hashAll(listings, prevFeed, opts) {
   });
   if (!sharp) {
     summary.failed += jobs.length;
-    if (jobs.length) summary.errors.push('decoder missing: run npm ci (sharp)');
+    if (jobs.length) summary.errors.push('decoder missing: ' + missingReason());
     return summary;
   }
   let i = 0;
@@ -69,4 +72,9 @@ async function hashAll(listings, prevFeed, opts) {
   return summary;
 }
 
-module.exports = { dhash, hashAll, available: () => !!sharp };
+// '' when the decoder loaded; else names the dep, the install command and the load error.
+function missingReason() {
+  return sharp ? '' : 'dependency "sharp" (watch/package.json) failed to load — run: ' + INSTALL + ' — ' + loadError;
+}
+
+module.exports = { dhash, hashAll, available: () => !!sharp, missingReason, INSTALL };

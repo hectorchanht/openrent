@@ -388,7 +388,9 @@ const fetchCases2 = (async () => {
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
   await fetchCases2;
-  ok(P.available(), 'sharp decoder installed (cd watch && npm ci)');
+  ok(P.available(), 'sharp decoder installed' + (P.available() ? '' : ': ' + P.missingReason()));
+  ok(P.available() ? P.missingReason() === '' : /"sharp"/.test(P.missingReason()) && P.missingReason().includes('cd watch && npm ci'),
+    'a missing decoder is reported with the dep name and the install command');
   if (P.available()) {
     const [a, a2, b] = await Promise.all(['photo-a.jpg', 'photo-a-recompressed.jpg', 'photo-b.jpg'].map(f => P.dhash(fs.readFileSync(path.join(__dirname, 'test/fixtures', f)))));
     ok(/^[0-9a-f]{16}$/.test(a), 'dhash is 16 hex chars');
