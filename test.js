@@ -152,6 +152,9 @@ const mask = (manifest.icons || []).filter(i => /\bmaskable\b/.test(i.purpose ||
 ok(mask.length > 0, 'T3: manifest has a purpose "maskable" icon');
 ok(mask.every(i => fs.existsSync(path.join(__dirname, i.src.replace(/^\//, ''))) && pngSize(i.src.replace(/^\//, '')) === i.sizes), 'T3: maskable icon file exists at its stated size');
 ok((manifest.icons || []).some(i => !i.purpose || /\bany\b/.test(i.purpose)), 'T3: a regular (any) icon is still listed');
+// T15 (conv-453): the first screen leads with a TL;DR, in both languages, kept on the language swap
+ok(/<div class="hero">[^]*?<p class="tldr" data-tldr><b id="tldr-k">TL;DR<\/b><span id="tldr">[^<]{20,}<\/span><\/p><\/div>/.test(html), 'T15: hero carries a TL;DR line');
+ok(/"tldrk": "TL;DR"/.test(html) && /"tldrk": "重點"/.test(html) && /getElementById\('tldr'\)\.textContent=I\[l\]\.tldr/.test(html), 'T15: TL;DR swaps with the language (EN / 繁中)');
 const ui = fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8');
 // T7 (conv-427): long explanation sits inside a <details>, only a short lead stands beside the filters
 const uiT = (function () { const m = ui.match(/var T = (\{[\s\S]*?\n  \});/); return m ? new Function('return ' + m[1])() : null; })();
