@@ -144,6 +144,13 @@ ok(/\.clamp\{[^}]*max-height:calc\(1\.55em \* 12\)[^}]*overflow:hidden/.test(htm
 ok(/innerHTML=I\[l\]\.sections;[^}]*clampCards\(\)/.test(html), 'T17: clamp re-applied after the language swap rebuilds the cards');
 ok(/\nclampCards\(\);addEventListener\('resize',fitCards\)/.test(html), 'T17: clamp applied on load and refitted on resize');
 ok(/aria-expanded/.test(html) && /'Read more'/.test(html) && /'顯示全文'/.test(html), 'T17: full text behind a labelled, stateful toggle (EN / 繁中)');
+// T3 (conv-411): installable icon — a separate maskable entry whose PNG exists at its stated size
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.webmanifest'), 'utf8'));
+const pngSize = f => { const b = fs.readFileSync(path.join(__dirname, f)); return b.readUInt32BE(16) + 'x' + b.readUInt32BE(20); };
+const mask = (manifest.icons || []).filter(i => /\bmaskable\b/.test(i.purpose || ''));
+ok(mask.length > 0, 'T3: manifest has a purpose "maskable" icon');
+ok(mask.every(i => fs.existsSync(path.join(__dirname, i.src.replace(/^\//, ''))) && pngSize(i.src.replace(/^\//, '')) === i.sizes), 'T3: maskable icon file exists at its stated size');
+ok((manifest.icons || []).some(i => !i.purpose || /\bany\b/.test(i.purpose)), 'T3: a regular (any) icon is still listed');
 const ui = fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8');
 ok(!/Loading…|載入中/.test(ui) && /skeleton/.test(ui), 'loading uses a skeleton, not a text placeholder');
 ok(/listingProblems\(l\)\.length === 0/.test(ui), 'page drops invalid listings at the seam');
