@@ -385,9 +385,90 @@ const fetchCases2 = (async () => {
   global.fetch = realFetch;
 })();
 
+// --- coverage burn 2026-12-14: the page renderer (watch/ui.js) run for real -----------------
+// ui.js was only regex-checked; here it runs in a vm against a stub DOM + stub fetch.
+// more negations the legal-suite reader misses (each would alert on a suite that says it is NOT legal)
+knownBug(C.isLegalSuite({ title: "Basement suite, isn't legal" }), '"isn\'t legal" is read as a legal suite → would alert');
+knownBug(C.isLegalSuite({ title: 'Not-legal basement suite' }), '"not-legal" (hyphenated) is read as a legal suite → would alert');
+const vm = require('vm');
+function runUi(opts) {
+  const o = opts || {};
+  const listeners = {}, replaced = [];
+  const root = { innerHTML: '', addEventListener: (t, f) => { listeners[t] = f; } };
+  let resolveFetch;
+  const fetched = new Promise(r => { resolveFetch = r; });
+  const win = {
+    console: { warn() {}, error() {}, log() {} },
+    document: {
+      documentElement: { lang: o.htmlLang || 'en' },
+      getElementById: id => (id === 'watch' ? root : null),
+      querySelectorAll: () => [], querySelector: () => null
+    },
+    location: { search: o.search || '', pathname: '/', hash: '' },
+    history: { replaceState: (a, b, url) => replaced.push(url) },
+    fetch: () => { const p = o.fetchFail ? Promise.reject(new Error('offline')) : Promise.resolve({ ok: o.status ? false : true, status: o.status || 200, json: async () => JSON.parse(JSON.stringify(o.feed)) }); p.then(resolveFetch, resolveFetch); return p; },
+    Date, Number, String, JSON, Object, Array, Promise, Error, parseInt
+  };
+  win.window = win;
+  const ctx = vm.createContext(win);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'watch/core.js'), 'utf8'), ctx);
+  let threw = null;
+  try { vm.runInContext(fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8'), ctx); } catch (e) { threw = e; }
+  const firstHtml = root.innerHTML;
+  const settled = fetched.then(() => new Promise(r => setImmediate(r)));
+  return { root, listeners, replaced, firstHtml, settled, threw };
+}
+const uiFeedBase = buildFeed(null, okAll, Date.now() - 3600 * 1000);
+const uiCases = (async () => {
+  // load: skeleton first (shaped rows, aria-busy), then one row per valid listing
+  const u1 = runUi({ feed: uiFeedBase });
+  ok(!u1.threw && /aria-busy="true"/.test(u1.firstHtml) && (u1.firstHtml.match(/w-skel/g) || []).length === 5, 'ui: first paint is a 5-row skeleton, not text');
+  await u1.settled;
+  const n = uiFeedBase.listings.length;
+  ok((u1.root.innerHTML.match(/<li class="w-row" data-label=/g) || []).length === n && u1.root.innerHTML.includes(n + ' of ' + n + ' listings'), 'ui: renders one row per feed listing with the count (' + n + ')');
+  ok(Object.keys(C.SOURCES).every(k => u1.root.innerHTML.includes('>' + C.SOURCES[k].name + '<')), 'ui: every source appears in the source list');
+  ok(/st-blocked/.test(u1.root.innerHTML) && u1.root.innerHTML.includes('bot challenge'), 'ui: a blocked source shows its state and its reason');
+  ok(!/aria-busy/.test(u1.root.innerHTML), 'ui: skeleton is gone once the feed arrives');
+  // filters drive the URL and the list
+  u1.listeners.change({ target: { getAttribute: () => 'max', type: 'select-one', value: '1' } });
+  ok(u1.replaced[u1.replaced.length - 1] === '/?max=1' && /w-empty/.test(u1.root.innerHTML) && u1.root.innerHTML.includes('0 of ' + n), 'ui: a filter writes the URL and an empty result offers "Clear filters"');
+  u1.listeners.click({ target: { classList: { contains: c => c === 'w-clear' } } });
+  ok(u1.replaced[u1.replaced.length - 1] === '/' && u1.root.innerHTML.includes(n + ' of ' + n), 'ui: Clear filters resets the URL and the list');
+  u1.listeners.change({ target: { getAttribute: () => 'pets', type: 'checkbox', checked: true } });
+  ok(/[?&]pets=1/.test(u1.replaced[u1.replaced.length - 1]), 'ui: checkbox filter lands in the URL');
+  // the seam: an invalid listing is dropped, markup in a title is escaped
+  const bad = JSON.parse(JSON.stringify(uiFeedBase));
+  bad.listings[0].title = 'Call 403-555-1234 now';
+  bad.listings[1].title = '<img src=x onerror=alert(1)> suite';
+  const u2 = runUi({ feed: bad }); await u2.settled;
+  ok(!u2.root.innerHTML.includes('555-1234') && u2.root.innerHTML.includes((n - 1) + ' of ' + (n - 1)), 'ui: a listing that fails the seam (phone in title) is never shown');
+  ok(!u2.root.innerHTML.includes('<img src=x') && u2.root.innerHTML.includes('&lt;img src=x'), 'ui: listing text is HTML-escaped');
+  // URL state on load + language
+  const u3 = runUi({ feed: uiFeedBase, search: '?label=suspect&lang=zh' }); await u3.settled;
+  ok(/<option value="suspect" selected>/.test(u3.root.innerHTML) && u3.root.innerHTML.includes('來源') && !/data-label="(verified|unverified|checked)"/.test(u3.root.innerHTML), 'ui: URL filter + lang=zh applied on load');
+  const u4 = runUi({ feed: uiFeedBase, htmlLang: 'zh-Hant' }); await u4.settled;
+  ok(u4.root.innerHTML.includes('個盤源'), 'ui: zh-Hant page without ?lang renders 繁中');
+  // failure paths never look like an empty feed
+  const u5 = runUi({ fetchFail: true }); await u5.settled;
+  ok(/role="alert"/.test(u5.root.innerHTML) && !/0 of 0/.test(u5.root.innerHTML), 'ui: feed fetch failure shows an error, not an empty list');
+  const u6 = runUi({ status: 404 }); await u6.settled;
+  ok(/role="alert"/.test(u6.root.innerHTML), 'ui: HTTP 404 on the feed shows an error');
+  // checked label tooltip names who attested the poster
+  const chk = JSON.parse(JSON.stringify(uiFeedBase));
+  const cl = chk.listings.find(l => l.posterVerified) || chk.listings[0];
+  Object.assign(cl, { posterVerified: true, verifiedBy: 'Kijiji verified poster', label: 'checked', flags: [], check: { at: new Date().toISOString(), hashed: 1, photos: 'clear', price: 'normal' } });
+  const u7 = runUi({ feed: chk }); await u7.settled;
+  ok(/class="lbl lbl-checked" title="Photos fingerprinted[^"]*Kijiji verified poster"/.test(u7.root.innerHTML), 'ui: "OpenRent checked" tooltip names the check and the attesting source');
+  // a feed whose sources block is missing a source: the page must not crash into the error state
+  const noSrc = JSON.parse(JSON.stringify(uiFeedBase)); delete noSrc.sources.rentalsca;
+  const u8 = runUi({ feed: noSrc }); await u8.settled;
+  knownBug(/role="alert"/.test(u8.root.innerHTML), 'ui: a feed missing one source status (feedProblems only warns) crashes sourceList → whole watch shows "could not be loaded" though listings are valid');
+})();
+
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
   await fetchCases2;
+  await uiCases;
   ok(P.available(), 'sharp decoder installed' + (P.available() ? '' : ': ' + P.missingReason()));
   ok(P.available() ? P.missingReason() === '' : /"sharp"/.test(P.missingReason()) && P.missingReason().includes('cd watch && npm ci'),
     'a missing decoder is reported with the dep name and the install command');
