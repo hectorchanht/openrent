@@ -337,7 +337,7 @@ const refire = C.newAlerts(fB, fC, []).some(l => l.id === 'kijiji-oldlegal');
 knownBug(refire, 'a source back from a >72 h outage re-alerts its whole backlog (old listing seen 2026-12-01 alerts as "new"; firstSeen also resets)');
 
 // sweep entrypoint (main): run the real script with fetch stubbed in a preload, no network
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const os = require('os');
 const sweepDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-sweep-'));
 const stubFile = path.join(sweepDir, 'stub.js');
@@ -402,7 +402,7 @@ function runUi(opts) {
     document: {
       documentElement: { lang: o.htmlLang || 'en' },
       getElementById: id => (id === 'watch' ? root : null),
-      querySelectorAll: () => [], querySelector: () => null
+      querySelectorAll: q => (q === '[data-lang]' ? o.langButtons || [] : []), querySelector: () => null
     },
     location: { search: o.search || '', pathname: '/', hash: '' },
     history: { replaceState: (a, b, url) => replaced.push(url) },
@@ -465,10 +465,129 @@ const uiCases = (async () => {
   knownBug(/role="alert"/.test(u8.root.innerHTML), 'ui: a feed missing one source status (feedProblems only warns) crashes sourceList → whole watch shows "could not be loaded" though listings are valid');
 })();
 
+// --- coverage burn 2026-12-21: residential runner, silent-empty sources, photo fetch, listing row --
+// a source that answers 200 with a shape we no longer understand must not read as "ok, 0 listings":
+// its last-good listings would vanish at once instead of going stale
+const silentCases = (async () => {
+  await fetchCases2;
+  const sweepOf = async (k, body) => { global.fetch = async () => ({ status: 200, ok: true, text: async () => body }); try { return await S.SWEEPERS[k](); } catch (e) { return e; } };
+  const rwX = await sweepOf('rew', '<html>redesigned page, no displaycard</html>');
+  const rfX = await sweepOf('rentfaster', '{"error":"maintenance"}');
+  const kjX = await sweepOf('kijiji', '<script id="__NEXT_DATA__" type="application/json">{"props":{}}</script>');
+  global.fetch = realFetch;
+  knownBug(!(rwX instanceof Error), 'rew: a 200 page with no recognisable cards sweeps as "ok, 0 scanned" → its listings vanish silently, not stale');
+  knownBug(!(rfX instanceof Error), 'rentfaster: a 200 JSON answer without "listings" sweeps as "ok, 0 scanned" → its listings vanish silently, not stale');
+  knownBug(!(kjX instanceof Error), 'kijiji: __NEXT_DATA__ without the Apollo state sweeps as "ok, 0 scanned" → its listings vanish silently, not stale');
+  // photo download (the default fetcher): only a 2xx answer that decodes becomes a fingerprint
+  if (P.available()) {
+    const seen = [], jpg = fs.readFileSync(path.join(__dirname, 'test/fixtures/photo-a.jpg'));
+    global.fetch = async u => { seen.push(u); return { ok: u !== 'x://404', status: u === 'x://404' ? 404 : 200, arrayBuffer: async () => (u === 'x://junk' ? Buffer.from('<html>') : jpg) }; };
+    const pl = [{ photoUrls: ['x://1', 'x://404', 'x://junk', 'x://4th'] }, { photoUrls: [] }, {}];
+    const ps = await P.hashAll(pl, null);
+    global.fetch = realFetch;
+    ok(ps.photos === 3 && !seen.includes('x://4th'), 'photos: at most 3 per listing are fetched');
+    ok(ps.hashed === 1 && ps.failed === 2 && ps.errors.includes('HTTP 404') && pl[0].photoHashes.map(p => p.url).join() === 'x://1', 'photos: HTTP errors and undecodable bytes are counted as failed, never fingerprinted');
+    ok(pl[1].photoHashes.length === 0 && pl[2].photoHashes.length === 0, 'photos: a listing without photos gets an empty hash list');
+  }
+})();
+
+// a stale source stays stale across repeated failures: okAt must not creep forward
+const day1 = 86400000, down = Object.assign({}, okAll, { kijiji: { error: 'HTTP 500' } });
+const g1 = buildFeed(f0, down, t0 + day1), g2 = buildFeed(g1, down, t0 + 2 * day1), g3 = buildFeed(g2, down, t0 + 3 * day1), g4 = buildFeed(g3, down, t0 + 3 * day1 + 1);
+ok(g3.sources.kijiji.state === 'stale' && g3.sources.kijiji.okAt === f0.sources.kijiji.okAt, 'repeated failures keep the original okAt; exactly 72 h is still shown');
+ok(g4.sources.kijiji.state === 'error' && g4.listings.every(l => l.source !== 'kijiji'), 'one ms past 72 h of repeated failures drops the listings');
+const g5 = buildFeed(g2, okAll, t0 + 2 * day1 + 1);
+ok(g5.sources.kijiji.state === 'ok' && g5.listings.every(l => l.firstSeen === new Date(t0).toISOString()), 'a source back inside 72 h keeps every firstSeen (nothing looks new)');
+
+const leaky = '403 - 555 - 1234';
+knownBug(C.redact(leaky) === leaky && lp({ title: 'Basement, call ' + leaky }).length === 0, 'a phone written "403 - 555 - 1234" is neither redacted nor caught at the seam → would be republished');
+
+// sweep entrypoint: a feed that breaks the rules is refused, the previous one survives
+const invDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-invalid-'));
+const rfInv = path.join(invDir, 'rf.json'), outI = path.join(invDir, 'feed.json');
+fs.writeFileSync(rfInv, JSON.stringify({ listings: [Object.assign({}, rfRaw.listings[1], { title: '', intro: '', address: '', type: 'Basement' })] }));
+fs.writeFileSync(outI, prevText);
+fs.writeFileSync(path.join(invDir, 'stub.js'), "global.fetch=async u=>{if(/rentfaster\\.ca\\/api/.test(u))return{status:200,ok:true,text:async()=>require('fs').readFileSync(process.env.RF_FIXTURE,'utf8')};throw new Error('offline');};");
+const rI = spawnSync(process.execPath, ['-r', path.join(invDir, 'stub.js'), path.join(__dirname, 'watch/sweep.js'), '--out', outI], { encoding: 'utf8', env: Object.assign({}, process.env, { RF_FIXTURE: rfInv }) });
+ok(rI.status === 1 && /feed invalid, not written/.test(rI.stderr) && /title missing/.test(rI.stderr), 'sweep: an invalid feed exits 1 and names the problem (' + rI.status + ')');
+ok(fs.readFileSync(outI, 'utf8') === prevText && !fs.existsSync(path.join(invDir, 'alerts.json')), 'sweep: an invalid feed leaves the previous feed untouched and writes no alerts');
+fs.rmSync(invDir, { recursive: true, force: true });
+
+// ui: listing row details and the language buttons
+const uiCases2 = (async () => {
+  await uiCases;
+  const f = JSON.parse(JSON.stringify(uiFeedBase));
+  const mkUi = (o) => Object.assign(C.classify(Object.assign({}, base, { firstSeen: '2020-01-01T00:00:00Z' }, o)));
+  f.listings = [
+    mkUi({ id: 'kijiji-u1', title: 'Row one suite', price: null, firstSeen: new Date().toISOString(), url: 'https://x.ca/"onmouseover="x' }),
+    Object.assign(mkUi({ id: 'kijiji-u2', title: 'Row two suite', price: 400 }), { crossLinks: [{ source: 'rew', url: 'https://www.rew.ca/rentals/7/x', price: 1250 }] })
+  ];
+  const click = {}, btn = l => ({ getAttribute: () => l, addEventListener: (t, fn) => { click[l] = fn; } });
+  const u = runUi({ feed: f, langButtons: [btn('en'), btn('zh')] }); await u.settled;
+  const rowsH = u.root.innerHTML.split('<li class="w-row"').slice(1);
+  ok(rowsH.length === 2 && rowsH[0].includes('Price on source') && !rowsH[0].includes('$0'), 'ui: an unpriced listing says "Price on source", never $0');
+  ok(rowsH[0].includes('class="new-tag"') && !rowsH[1].includes('class="new-tag"'), 'ui: only a listing first seen within 48 h wears the New tag');
+  ok(!rowsH[0].includes('"onmouseover="'), 'ui: a quote in a listing URL cannot break out of the href');
+  ok(/data-label="suspect"/.test(rowsH[1]) && /class="flag red">Price far below market</.test(rowsH[1]), 'ui: a red flag is shown in red next to the Suspect label');
+  ok(/Also on <a href="https:\/\/www\.rew\.ca\/rentals\/7\/x"[^>]*>REW \$1,250<\/a>/.test(rowsH[1]), 'ui: a cross-post links to the other copy with its price');
+  click.zh();
+  ok(/[?&]lang=zh/.test(u.replaced[u.replaced.length - 1]) && u.root.innerHTML.includes('價錢見來源'), 'ui: 繁中 button re-renders and puts lang=zh in the URL');
+  click.en();
+  ok(u.replaced[u.replaced.length - 1] === '/' && u.root.innerHTML.includes('Price on source'), 'ui: EN button switches back and drops lang from the URL');
+})();
+
+// residential runner (watch/run-local.sh): the real script against a throwaway local remote.
+// It pushes to main unattended, so the gate must hold. npm + sleep are stubbed; no network.
+const runnerCases = (async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-runner-'));
+  const env = {};
+  Object.keys(process.env).forEach(k => { if (!/^(GIT_|OPENRENT_)/.test(k)) env[k] = process.env[k]; });
+  Object.assign(env, { HOME: dir, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
+  const git = (cwd, ...a) => { const r = spawnSync('git', a, { cwd, env, encoding: 'utf8' }); if (r.status !== 0) throw new Error('git ' + a.join(' ') + ': ' + (r.stderr || r.error)); return r.stdout.trim(); };
+  try {
+    const seed = path.join(dir, 'seed');
+    fs.mkdirSync(path.join(seed, 'watch'), { recursive: true });
+    fs.writeFileSync(path.join(seed, 'watch/listings.json'), 'old\n');
+    fs.writeFileSync(path.join(seed, 'watch/alerts.json'), 'old\n');
+    fs.writeFileSync(path.join(seed, 'watch/sweep.js'), "const fs=require('fs');fs.appendFileSync(process.env.STUB_LOG,'sweep\\n');if(process.env.STUB_SWEEP==='fail')process.exit(2);if(process.env.STUB_SWEEP!=='same')fs.writeFileSync('watch/listings.json','new\\n');fs.writeFileSync('stray.txt','x');");
+    fs.writeFileSync(path.join(seed, 'test.js'), "require('fs').appendFileSync(process.env.STUB_LOG,'gate\\n');process.exit(process.env.STUB_GATE==='fail'?1:0);");
+    git(seed, 'init', '-q'); git(seed, 'checkout', '-q', '-b', 'main'); git(seed, 'add', '.');
+    git(seed, '-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-q', '-m', 'seed');
+    const scenario = (name, extra, hook) => new Promise(resolve => {
+      const remote = path.join(dir, name + '.git'), log = path.join(dir, name + '.log');
+      git(dir, 'clone', '-q', '--bare', seed, remote);
+      if (hook) { fs.mkdirSync(path.join(remote, 'hooks'), { recursive: true }); fs.writeFileSync(path.join(remote, 'hooks/pre-receive'), hook, { mode: 0o755 }); }
+      fs.writeFileSync(log, '');
+      const child = spawn('bash', ['-c', 'npm() { :; }; sleep() { :; }; export -f npm sleep; exec bash "$1"', 'bash', path.join(__dirname, 'watch/run-local.sh')],
+        { cwd: dir, env: Object.assign({}, env, { OPENRENT_RUNNER_DIR: path.join(dir, name + '-clone'), OPENRENT_REMOTE: remote, STUB_LOG: log }, extra) });
+      let text = ''; child.stdout.on('data', d => { text += d; }); child.stderr.on('data', d => { text += d; });
+      child.on('error', e => resolve({ status: -1, text: String(e), commits: -1, steps: '' }));
+      child.on('close', status => resolve({ status, text, remote, commits: +git(remote, 'rev-list', '--count', 'main'), steps: fs.readFileSync(log, 'utf8').trim().split('\n').join(',') }));
+    });
+    const once = '#!/bin/sh\n[ -f rejected ] && exit 0\ntouch rejected\nexit 1\n';
+    const [good, gate, down2, same, dry, race, never] = await Promise.all([
+      scenario('good', {}), scenario('gate', { STUB_GATE: 'fail' }), scenario('down', { STUB_SWEEP: 'fail' }), scenario('same', { STUB_SWEEP: 'same' }),
+      scenario('dry', { OPENRENT_DRY_RUN: '1' }), scenario('race', {}, once), scenario('never', {}, '#!/bin/sh\nexit 1\n')]);
+    const why = r => ' (' + r.status + ' ' + r.steps + ' ' + r.text.slice(-200) + ')';
+    ok(good.status === 0 && good.commits === 2 && good.steps === 'sweep,gate' && git(good.remote, 'show', 'main:watch/listings.json') === 'new', 'runner: a passing gate pushes the new feed' + why(good));
+    ok(git(good.remote, 'diff', '--name-only', 'main~1', 'main') === 'watch/listings.json', 'runner: only the feed files are committed, stray files are not');
+    ok(gate.status !== 0 && gate.commits === 1 && gate.steps === 'sweep,gate', 'runner: a failing gate pushes nothing' + why(gate));
+    ok(down2.status !== 0 && down2.commits === 1 && down2.steps === 'sweep', 'runner: a failed sweep stops before the gate and pushes nothing' + why(down2));
+    ok(same.status === 0 && same.commits === 1 && /no change/.test(same.text), 'runner: an unchanged feed makes no commit' + why(same));
+    ok(dry.status === 0 && dry.commits === 1 && /dry run/.test(dry.text), 'runner: OPENRENT_DRY_RUN=1 sweeps and gates but never pushes' + why(dry));
+    ok(race.status === 0 && race.commits === 2 && race.steps === 'sweep,gate,sweep,gate', 'runner: a rejected push re-sweeps AND re-gates, then lands one commit' + why(race));
+    ok(never.status === 1 && never.commits === 1 && never.steps.split(',').length === 6 && /gave up after 3/.test(never.text), 'runner: gives up loudly after 3 rejected pushes' + why(never));
+  } catch (e) { ok(false, 'runner cases crashed: ' + e.message); }
+  finally { fs.rmSync(dir, { recursive: true, force: true }); }
+})();
+
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
   await fetchCases2;
   await uiCases;
+  await silentCases;
+  await uiCases2;
+  await runnerCases;
   ok(P.available(), 'sharp decoder installed' + (P.available() ? '' : ': ' + P.missingReason()));
   ok(P.available() ? P.missingReason() === '' : /"sharp"/.test(P.missingReason()) && P.missingReason().includes('cd watch && npm ci'),
     'a missing decoder is reported with the dep name and the install command');
