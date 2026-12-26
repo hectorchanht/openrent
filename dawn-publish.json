@@ -1,0 +1,10 @@
+{
+  "host": "openrent.dawnstudio.app",
+  "functions": [],
+  "private": [
+    "watch/photos.js",
+    "watch/sources.js",
+    "watch/sweep.js"
+  ],
+  "public": {}
+}
