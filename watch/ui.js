@@ -111,7 +111,7 @@
       '<p class="w-criteria">' + esc(t.lead) + '</p>' + sourceList() + controls() +
       '<p class="w-count" aria-live="polite">' + esc(t.showing(shown.length, feed.listings.length)) + '</p>' +
       (shown.length ? '<ul class="w-list">' + shown.map(function (l) { return row(l, now); }).join('') + '</ul>'
-        : '<div class="w-empty"><p>' + esc(t.none) + '</p><button type="button" class="w-clear">' + esc(t.clear) + '</button></div>') +
+        : '<div class="w-empty"><p>' + esc(t.none) + '</p><button type="button" class="btn w-clear">' + esc(t.clear) + '</button></div>') +
       // T7 (conv-427): the explanation lives behind a disclosure, not standing beside the filters
       '<details class="w-sources w-about"><summary>' + esc(t.about) + '</summary>' +
       '<p class="w-legend">' + esc(t.criteria) + '</p>' +
