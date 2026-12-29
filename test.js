@@ -581,6 +581,114 @@ const runnerCases = (async () => {
   finally { fs.rmSync(dir, { recursive: true, force: true }); }
 })();
 
+// --- coverage burn 2026-12-28: publish gate, runner installer, shared-chrome wrapper, contact leaks --
+// The Pages middleware is what keeps repo-only files off the public site. It is ESM with JSON imports
+// (bundled by Pages), so the two imports are swapped for the same JSON, inlined; the rest runs verbatim.
+const publishCases = (async () => {
+  const read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+  const routes = JSON.parse(read('_routes.json'));
+  const src = read('functions/_middleware.js')
+    .replace("import routes from '../_routes.json';", 'const routes = ' + JSON.stringify(routes) + ';')
+    .replace("import config from '../dawn-publish.json';", 'const config = ' + read('dawn-publish.json') + ';');
+  const M = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+  const hitPath = async (p, method) => {
+    let passedOn = false; const asked = [];
+    const res = await M.onRequest({ request: new Request('https://openrent.test' + p, { method: method || 'GET' }), next: () => { passedOn = true; return new Response('site'); },
+      env: { ASSETS: { fetch: async u => { asked.push(new URL(u).pathname); return new Response('<h1>not found</h1>'); } } } });
+    return { res, passedOn, asked, body: await res.text() };
+  };
+  // every repo-only file on disk, not a hand list: a new one is covered the day it is added
+  const files = [];
+  (function walk(d) { fs.readdirSync(path.join(__dirname, d), { withFileTypes: true }).forEach(e => {
+    const r = d ? d + '/' + e.name : e.name;
+    if (e.name === 'node_modules' || r === '.git' || r === '.claude' || r === '.codegraph') return;
+    if (e.isDirectory()) walk(r); else files.push(r);
+  }); })('');
+  const repoOnly = files.filter(f => /^(\.|test\b|functions\/|scripts\/|watch\/launchd\/|_routes|dawn-publish)|\.(md|sh|ya?ml|py)$|package(-lock)?\.json$|^watch\/(sweep|sources|photos)\.js$/.test(f)).concat('.git/config', 'watch/node_modules/sharp/package.json');
+  const leaked = [];
+  for (const f of repoOnly) for (const p of ['/' + f, '/' + f + '/', '/' + f + '.html', '/' + f + '?x=/og.png', '/' + f.replace(/\./g, '%2E')]) {
+    const r = await hitPath(p); if (r.passedOn || r.res.status !== 404) leaked.push(p);
+  }
+  ok(repoOnly.length > 15 && ['test.js', 'watch/sweep.js', 'watch/run-local.sh'].every(f => repoOnly.includes(f)) && !leaked.length, 'publish gate: every repo-only file answers 404, in every spelling (' + repoOnly.length + ' files; leaked: ' + leaked.join(' ') + ')');
+  const d = await hitPath('/test.js');
+  ok(d.body === '<h1>not found</h1>' && d.asked.join() === '/404' && /no-store/.test(d.res.headers.get('cache-control')) && d.res.headers.get('x-content-type-options') === 'nosniff', 'publish gate: a blocked path shows the site\'s own 404 page, uncached');
+  const hd = await hitPath('/test.js', 'HEAD');
+  ok(hd.res.status === 404 && hd.body === '', 'publish gate: HEAD on a blocked path is a bodyless 404');
+  const pub = await Promise.all(['/', '/index.html', '/index', '/404.html', '/watch/listings.json'].map(p => hitPath(p)));
+  ok(pub.every(r => r.passedOn && r.res.status === 200), 'publish gate: the page and its redirecting spellings pass through');
+  // a file the page needs but the allowlist lacks would 404 in production only
+  const refs = [...html.matchAll(/(?:src|href)="(?!https?:|#|data:|mailto:)([^"]+)"/g)].map(m => m[1]).concat((manifest.icons || []).map(i => i.src),
+    [...ui.matchAll(/fetch\('([^']+)'/g)].map(m => m[1]), [...html.matchAll(/content="https:\/\/openrent\.dawnstudio\.app(\/[^"]*)"/g)].map(m => m[1]))
+    .map(r => '/' + r.replace(/^\//, '').replace(/[?#].*/, ''));
+  const missing = refs.filter(r => !routes.exclude.includes(r) || (r !== '/' && !fs.existsSync(path.join(__dirname, r))));
+  ok(refs.includes('/watch/ui.js') && refs.includes('/watch/listings.json') && refs.includes('/og.png') && !missing.length, 'publish gate: everything the page loads exists and is on the allowlist (missing: ' + missing.join(' ') + ')');
+})().catch(e => ok(false, 'publish gate cases crashed: ' + e.message));
+
+// page language table: a key missing in one language prints "undefined" on the live page
+const pageI = (function () { const m = html.match(/<script>const I=(\{.*\});?\s*$/m); try { return m && JSON.parse(m[1]); } catch (e) { return null; } })();
+ok(pageI && ['promise', 'tldrk', 'tldr', 'status', 'sections'].every(k => ['en', 'zh'].every(l => typeof pageI[l][k] === 'string' && pageI[l][k].length > 0)), 'page: every string the language swap writes exists in EN and 繁中');
+const swapIds = [...html.matchAll(/getElementById\('([^']+)'\)\.(?:textContent|innerHTML)=I\[l\]/g)].map(m => m[1]);
+ok(swapIds.length === 5 && swapIds.every(i => html.includes('id="' + i + '"')), 'page: every element the language swap writes to exists (' + swapIds.join() + ')');
+
+// runner installer + shared-chrome wrapper: real scripts, throwaway HOME, stubbed launchctl / git / fetch
+const toolDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-tools-'));
+try {
+  const bin = path.join(toolDir, 'bin'), log = path.join(toolDir, 'calls.log');
+  fs.mkdirSync(bin);
+  fs.writeFileSync(path.join(bin, 'launchctl'), '#!/bin/sh\necho "launchctl $*" >> "$CALLS"\n[ "$1" = bootout ] && exit 3\n[ "$1" = "$FAIL_ON" ] && exit 5\nexit 0\n', { mode: 0o755 });
+  fs.writeFileSync(path.join(bin, 'git'), '#!/bin/sh\necho "git $*" >> "$CALLS"\n', { mode: 0o755 });
+  const install = (name, extra, cloned) => {
+    const home = path.join(toolDir, name), runner = path.join(home, 'runner');
+    fs.mkdirSync(path.join(home, 'Library/LaunchAgents'), { recursive: true });
+    if (cloned) fs.mkdirSync(path.join(runner, '.git'), { recursive: true });
+    fs.writeFileSync(log, '');
+    const r = spawnSync('bash', [path.join(__dirname, 'watch/launchd/install.sh')], { cwd: toolDir, encoding: 'utf8', env: Object.assign({}, process.env, { PATH: bin + path.delimiter + process.env.PATH, HOME: home, OPENRENT_RUNNER_DIR: runner, CALLS: log }, extra) });
+    const pf = path.join(home, 'Library/LaunchAgents/app.dawnstudio.openrent-sweep.plist');
+    return { status: r.status, calls: fs.readFileSync(log, 'utf8').trim().split('\n'), plist: fs.existsSync(pf) ? fs.readFileSync(pf, 'utf8') : '', pf, runner, home };
+  };
+  const i1 = install('fresh', {}, false), i2 = install('again', {}, true), i3 = install('broken', { FAIL_ON: 'bootstrap' }, true);
+  ok(i1.status === 0 && /^git clone .*openrent\.git /.test(i1.calls[0]) && i1.calls[0].endsWith(' ' + i1.runner), 'installer: a fresh machine clones into the runner\'s own folder');
+  ok(i1.plist.includes('<string>/bin/bash</string><string>' + i1.runner + '/watch/run-local.sh</string>') && fs.existsSync(path.join(__dirname, 'watch/run-local.sh')) && /<key>StartInterval<\/key><integer>10800<\/integer>/.test(i1.plist) && i1.plist.includes(i1.home + '/Library/Logs/openrent-sweep.log'), 'installer: the LaunchAgent runs run-local.sh every 3 h and logs');
+  ok(i2.status === 0 && i2.calls.length === 2 && /^launchctl bootout /.test(i2.calls[0]) && /^launchctl bootstrap /.test(i2.calls[1]) && i2.calls[1].endsWith(i2.pf), 'installer: re-running replaces the agent without re-cloning, even if none was loaded');
+  ok(i3.status !== 0, 'installer: a refused LaunchAgent fails loudly');
+
+  const pre = path.join(toolDir, 'chrome-stub.js');
+  fs.writeFileSync(pre, 'global.fetch=async()=>({ok:process.env.ST==="200",status:+process.env.ST,text:async()=>process.env.BODY||""});');
+  const chrome = (cmd, st, body) => spawnSync(process.execPath, ['-r', pre, path.join(__dirname, 'scripts/dawn-chrome.mjs'), cmd], { encoding: 'utf8', env: Object.assign({}, process.env, { ST: String(st), BODY: body || '' }) });
+  ok(chrome('check', 200, 'console.log("dawn-chrome: OK",process.argv[2],process.argv[3])').stdout.trim() === 'dawn-chrome: OK check ' + __dirname, 'chrome check: runs the shared component on this repo and passes on OK');
+  ok(chrome('check', 503).status === 1, 'chrome check: component unreachable → red, never skipped');
+  ok(chrome('check', 200, '').status === 1, 'chrome check: a component that says nothing is not a pass');
+  ok(chrome('check', 200, 'console.log("drift");process.exit(4)').status === 4, 'chrome check: the component\'s own failure code is passed through');
+
+  // unreadable state files: today's sweep treats damage the same as "first run"
+  const stubS = path.join(toolDir, 'sweep-stub.js');
+  fs.writeFileSync(stubS, "global.fetch=async u=>{if(/rentfaster\\.ca\\/api/.test(u))return{status:200,ok:true,text:async()=>require('fs').readFileSync(process.env.RF_FIXTURE,'utf8')};throw new Error('offline');};");
+  const outD = path.join(toolDir, 'feed.json'), boxD = path.join(toolDir, 'alerts.json');
+  fs.writeFileSync(outD, '<<<<<<< HEAD\n' + prevText); fs.writeFileSync(boxD, '<<<<<<< HEAD\n{"alerts":[{"id":"kijiji-kept"}]}');
+  const rD = spawnSync(process.execPath, ['-r', stubS, path.join(__dirname, 'watch/sweep.js'), '--out', outD, '--alerts', boxD], { encoding: 'utf8', env: Object.assign({}, process.env, { RF_FIXTURE: path.join(__dirname, 'test/fixtures/rentfaster.json') }) });
+  knownBug(rD.status === 0 && !fs.readFileSync(outD, 'utf8').includes('<<<<'), 'sweep: an unreadable listings.json (e.g. conflict markers) is treated as a first sweep, exit 0 → every firstSeen resets and stale listings are lost without a word');
+  knownBug(rD.status === 0 && !fs.readFileSync(boxD, 'utf8').includes('kijiji-kept'), 'sweep: an unreadable alerts.json is overwritten with an empty outbox, exit 0 → alert history lost without a word');
+} catch (e) { ok(false, 'installer / chrome / damaged-state cases crashed: ' + e.message); }
+finally { fs.rmSync(toolDir, { recursive: true, force: true }); }
+
+// contact details: "never republished" must hold for every field the page prints, address included
+ok(!/@/.test(C.redact('mail jo.b+x@mail.example.com today')) && !/555|@/.test(JSON.stringify(rfOne({ title: 'Basement 403-555-1234 a@b.com', features: ['text 403 555 1234'] }))), 'redact: phone and email leave the title and features');
+const leakAddr = '12 Lucas Way, call 403-555-1234';
+const leakK = S.parseKijiji(kjPage([{ location: { address: leakAddr, neighbourhoodInfo: { __ref: 'Neighbourhood:1' } } }]))[0];
+knownBug([leakK, rfOne({ address: leakAddr, address_hidden: false })].some(l => /555-1234/.test(l.address)) && lp({ address: leakAddr }).length === 0, 'a phone in the ADDRESS field is neither redacted nor caught at the seam → the page prints it');
+knownBug(lp({ title: 'Basement, mail a@b.com' }).length === 0, 'seam: an unredacted email in a listing is accepted (only phones are checked)');
+
+// street types the live feed really uses
+knownBug(['58 Lewiston Wy NE', '35 Calhoun Vw NE', '207 Lucas Heights Northwest'].some(a => C.streetKey(a) === ''), 'streetKey does not know "Wy", "Vw", "Heights" (all in the shipped feed) → those addresses never match as cross-posts nor conflict in the photo check');
+knownBug(rfOne({ price: '$1,100 - $1,300' }).price > 10000 || rfOne({ bedrooms: '1-2' }).beds > 2, 'a range is glued into one number ("$1,100 - $1,300" → 11001300, "1-2" beds → 12)');
+
+const uiCases3 = (async () => {
+  await uiCases2;
+  const u = runUi({ feed: uiFeedBase, search: '?max=1100' }); await u.settled;
+  const sel = (u.root.innerHTML.match(/<select data-k="max">[^]*?<\/select>/) || [''])[0];
+  knownBug(sel && !/ selected/.test(sel), 'ui: ?max=1100 (not one of the menu amounts) filters the list while the menu reads "Any"');
+})();
+
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
   await fetchCases2;
@@ -588,6 +696,8 @@ const runnerCases = (async () => {
   await silentCases;
   await uiCases2;
   await runnerCases;
+  await publishCases;
+  await uiCases3;
   ok(P.available(), 'sharp decoder installed' + (P.available() ? '' : ': ' + P.missingReason()));
   ok(P.available() ? P.missingReason() === '' : /"sharp"/.test(P.missingReason()) && P.missingReason().includes('cd watch && npm ci'),
     'a missing decoder is reported with the dep name and the install command');
