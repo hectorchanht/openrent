@@ -9,7 +9,10 @@ const S = require('./watch/sources.js');
 const P = require('./watch/photos.js');
 const { buildFeed, writeAlerts } = require('./watch/sweep.js');
 
-let failed = 0, passed = 0;
+let failed = 0, passed = 0, finished = false;
+// A case that never settles would let node drain its queue and exit 0 with no summary: a green gate that
+// checked nothing. Only the summary line at the bottom may end this run green.
+process.on('exit', code => { if (!finished && !code) { console.error('FAIL test.js stopped before its summary (an async case never settled)'); process.exitCode = 1; } });
 function ok(cond, name) { if (cond) passed++; else { failed++; console.error('FAIL ' + name); } }
 const fx = f => fs.readFileSync(path.join(__dirname, 'test/fixtures', f), 'utf8');
 
@@ -393,7 +396,7 @@ knownBug(C.isLegalSuite({ title: 'Not-legal basement suite' }), '"not-legal" (hy
 const vm = require('vm');
 function runUi(opts) {
   const o = opts || {};
-  const listeners = {}, replaced = [];
+  const listeners = {}, replaced = [], asked = [];
   const root = { innerHTML: '', addEventListener: (t, f) => { listeners[t] = f; } };
   let resolveFetch;
   const fetched = new Promise(r => { resolveFetch = r; });
@@ -402,11 +405,11 @@ function runUi(opts) {
     document: {
       documentElement: { lang: o.htmlLang || 'en' },
       getElementById: id => (id === 'watch' ? root : null),
-      querySelectorAll: q => (q === '[data-lang]' ? o.langButtons || [] : []), querySelector: () => null
+      querySelectorAll: q => (q === '[data-lang]' ? o.langButtons || [] : []), querySelector: q => (o.langButtons || []).find(b => q === '[data-lang="' + b.getAttribute('data-lang') + '"]') || null
     },
     location: { search: o.search || '', pathname: '/', hash: '' },
     history: { replaceState: (a, b, url) => replaced.push(url) },
-    fetch: () => { const p = o.fetchFail ? Promise.reject(new Error('offline')) : Promise.resolve({ ok: o.status ? false : true, status: o.status || 200, json: async () => JSON.parse(JSON.stringify(o.feed)) }); p.then(resolveFetch, resolveFetch); return p; },
+    fetch: (...a) => { asked.push(a); const p = o.fetchFail ? Promise.reject(new Error('offline')) : Promise.resolve({ ok: o.status ? false : true, status: o.status || 200, json: async () => JSON.parse(JSON.stringify(o.feed)) }); p.then(resolveFetch, resolveFetch); return p; },
     Date, Number, String, JSON, Object, Array, Promise, Error, parseInt
   };
   win.window = win;
@@ -416,7 +419,7 @@ function runUi(opts) {
   try { vm.runInContext(fs.readFileSync(path.join(__dirname, 'watch/ui.js'), 'utf8'), ctx); } catch (e) { threw = e; }
   const firstHtml = root.innerHTML;
   const settled = fetched.then(() => new Promise(r => setImmediate(r)));
-  return { root, listeners, replaced, firstHtml, settled, threw };
+  return { root, listeners, replaced, asked, firstHtml, settled, threw };
 }
 const uiFeedBase = buildFeed(null, okAll, Date.now() - 3600 * 1000);
 const uiCases = (async () => {
@@ -667,7 +670,6 @@ try {
   fs.writeFileSync(outD, '<<<<<<< HEAD\n' + prevText); fs.writeFileSync(boxD, '<<<<<<< HEAD\n{"alerts":[{"id":"kijiji-kept"}]}');
   const rD = spawnSync(process.execPath, ['-r', stubS, path.join(__dirname, 'watch/sweep.js'), '--out', outD, '--alerts', boxD], { encoding: 'utf8', env: Object.assign({}, process.env, { RF_FIXTURE: path.join(__dirname, 'test/fixtures/rentfaster.json') }) });
   knownBug(rD.status === 0 && !fs.readFileSync(outD, 'utf8').includes('<<<<'), 'sweep: an unreadable listings.json (e.g. conflict markers) is treated as a first sweep, exit 0 → every firstSeen resets and stale listings are lost without a word');
-  knownBug(rD.status === 0 && !fs.readFileSync(boxD, 'utf8').includes('kijiji-kept'), 'sweep: an unreadable alerts.json is overwritten with an empty outbox, exit 0 → alert history lost without a word');
 } catch (e) { ok(false, 'installer / chrome / damaged-state cases crashed: ' + e.message); }
 finally { fs.rmSync(toolDir, { recursive: true, force: true }); }
 
@@ -689,6 +691,238 @@ const uiCases3 = (async () => {
   knownBug(sel && !/ selected/.test(sel), 'ui: ?max=1100 (not one of the menu amounts) filters the list while the menu reads "Any"');
 })();
 
+// --- coverage gap pass 2026-12-29: each block below was a seam that could be broken with the suite still
+// green (found by breaking it on purpose; list in .planning/audits/coverage-2026-12-29.md) ---------------
+
+// sweep entrypoint with a previous feed: history, alerts, photo cache and source states through main()
+const sweepOnce = (o) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-main-'));
+  try {
+    const at = n => path.join(dir, n);
+    fs.writeFileSync(at('rf.json'), JSON.stringify({ listings: o.rentfaster }));
+    fs.writeFileSync(at('feed.json'), o.feed); fs.writeFileSync(at('alerts.json'), o.alerts); fs.writeFileSync(at('calls'), '');
+    fs.writeFileSync(at('stub.js'), "const fs=require('fs');global.fetch=async(u,q)=>{fs.appendFileSync(process.env.D+'/calls',JSON.stringify([u,(q&&q.headers||{})['User-Agent']||''])+'\\n');"
+      + "if(/rentfaster\\.ca\\/api/.test(u))return{status:200,ok:true,text:async()=>fs.readFileSync(process.env.D+'/rf.json','utf8')};"
+      + "if(/^https:\\/\\/photo\\.test/.test(u))return{status:200,ok:true,arrayBuffer:async()=>fs.readFileSync(process.env.JPG)};return{status:403,ok:false,text:async()=>'no'};};");
+    const r = spawnSync(process.execPath, ['-r', at('stub.js'), path.join(__dirname, 'watch/sweep.js'), '--out', at('feed.json'), '--alerts', at('alerts.json')],
+      { encoding: 'utf8', env: Object.assign({}, process.env, { D: dir, JPG: path.join(__dirname, 'test/fixtures/photo-b.jpg') }) });
+    return { status: r.status, err: r.stderr, feed: fs.readFileSync(at('feed.json'), 'utf8'), alerts: fs.readFileSync(at('alerts.json'), 'utf8'),
+      calls: fs.readFileSync(at('calls'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) };
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+};
+const rfItem = (id, title, price) => Object.assign({}, rfRaw.listings[1], { id, title, price, link: '/p/' + id, thumb: 'https://photo.test/' + id + '.jpg', type: 'Basement', community: 'Livingston' });
+const seenRaw = rfItem(1, 'Basement suite, seen before', 1100), newRaw = rfItem(2, 'Brand new legal basement suite', 1200);
+const hourAgo = Date.now() - 3600 * 1000;
+const mainPrev = buildFeed(null, Object.assign({}, okAll, { rentfaster: { listings: S.parseRentFaster({ listings: [seenRaw] }).map(l => Object.assign(l, { photoHashes: [{ url: l.photoUrls[0], h: H1 }] })), scanned: 1 } }), hourAgo);
+const oldBox = { note: 'n', alerts: [{ id: 'kijiji-kept', text: 'old', delivered: null }] };
+const mainIn = { rentfaster: [seenRaw, newRaw], feed: JSON.stringify(mainPrev), alerts: JSON.stringify(oldBox) };
+const mOk = sweepOnce(mainIn);
+const mFeed = mOk.status === 0 ? JSON.parse(mOk.feed) : { listings: [], sources: { kijiji: {} } };
+const mSeen = mFeed.listings.find(l => l.id === 'rentfaster-1'), mNew = mFeed.listings.find(l => l.id === 'rentfaster-2');
+ok(mSeen && mNew && mSeen.firstSeen === new Date(hourAgo).toISOString() && mNew.firstSeen === mFeed.sweptAt, 'sweep run: a known listing keeps its firstSeen, a new one is dated now (' + mOk.status + ' ' + mOk.err.slice(0, 200) + ')');
+ok(mOk.status === 0 && JSON.parse(mOk.alerts).alerts.map(a => a.id).join() === 'kijiji-kept,rentfaster-2', 'sweep run: a new legal suite is added to the outbox and the older alerts stay');
+ok(mFeed.sources.kijiji.state === 'stale' && /answers automated requests with a bot challenge/.test(mFeed.sources.kijiji.note) && mFeed.listings.filter(l => l.source === 'kijiji').length === kj.length, 'sweep run: a source that turns us away keeps its last listings and names the bot challenge');
+if (P.available()) ok(mOk.calls.some(c => c[0] === newRaw.thumb) && !mOk.calls.some(c => c[0] === seenRaw.thumb) && mSeen && mSeen.photoHashes[0].h === H1, 'sweep run: a photo already fingerprinted is not downloaded again');
+ok(mOk.calls.filter(c => !/photo\.test/.test(c[0])).every(c => /^Mozilla\/5\.0 /.test(c[1])) && mOk.calls.some(c => /city_id=1&type%5B%5D=Basement&keywords=Livingston$/.test(c[0])), 'sweep run: asks RentFaster for Livingston basements, with a browser user agent');
+// same run, only the outbox damaged (the run above proves this input does write an alert)
+const mBad = sweepOnce(Object.assign({}, mainIn, { alerts: '<<<<<<< HEAD\n' + JSON.stringify(oldBox) }));
+knownBug(mBad.status === 0 && !mBad.alerts.includes('kijiji-kept'), 'sweep: an unreadable alerts.json is replaced by a fresh outbox on the next new alert, exit 0 → alert history lost without a word');
+
+// GitHub sweep workflow: the runner that feeds the live site. The commit step runs for real on local remotes.
+const wf = n => fs.readFileSync(path.join(__dirname, '.github/workflows', n), 'utf8');
+const stepsOf = y => y.split(/^ {6}- /m).slice(1).map(b => {
+  const m = /^(?: {8})?run: (\|\n[^]*|.*)/m.exec(b);
+  return { raw: b, run: !m ? '' : m[1].startsWith('|') ? m[1].slice(2).replace(/^ {10}/gm, '') : m[1] };
+});
+const sweepYml = wf('sweep.yml'), sw = stepsOf(sweepYml);
+const stepAt = re => sw.findIndex(x => re.test(x.run));
+const iSweep = stepAt(/^node watch\/sweep\.js$/), iGate = stepAt(/^node test\.js$/), iPush = stepAt(/git push/);
+ok(iSweep >= 0 && iGate > iSweep && iPush > iGate && sw.filter(x => /git push/.test(x.run)).length === 1, 'sweep.yml: sweep, then the test gate, then the only push (' + [iSweep, iGate, iPush] + ')');
+ok(!/continue-on-error/.test(sweepYml) && [iSweep, iGate, iPush].every(i => i >= 0 && !/^ *if:/m.test(sw[i].raw)), 'sweep.yml: no step can be skipped or fail without stopping the push');
+ok(/^ {4}- cron: '\d+ \*\/3 \* \* \*'$/m.test(sweepYml) && /^permissions:\n {2}contents: write$/m.test(sweepYml), 'sweep.yml: scheduled every 3 h and allowed to push');
+const smokeYml = wf('smoke.yml');
+ok(stepsOf(wf('test.yml')).some(x => x.run === 'node test.js') && /^on: \[push/m.test(wf('test.yml')), 'test.yml: every push runs this suite');
+ok(/^ {4}- cron: '\d+ \d+ \* \* \*'$/m.test(smokeYml) && stepsOf(smokeYml).some(x => x.run === 'python3 .smoke/check-site.py'), 'smoke.yml: the live site is checked daily, not only on push');
+const iDeps = stepAt(/^cd watch && npm ci\b/), pubYml = wf('dawn-publish.yml'), pub = stepsOf(pubYml);
+ok(iDeps >= 0 && iDeps < iSweep && /^concurrency:\n {2}group: sweep\n {2}cancel-in-progress: false$/m.test(sweepYml), 'sweep.yml: installs the locked photo decoder first, and two sweeps never overlap');
+ok(stepsOf(wf('test.yml')).some(x => x.run === 'node scripts/dawn-chrome.mjs check'), 'test.yml: the shared header and footer are checked on every push');
+ok(/^ {2}push:$/m.test(pubYml) && pub.some(x => /dawn-publish\.mjs" check \.$/.test(x.run) && !/^ *if:/m.test(x.raw)) && pub.some(x => /dawn-publish\.mjs" live \./.test(x.run) && /refs\/heads\/main/.test(x.raw)), 'dawn-publish.yml: the allowlist is checked on every push, and the live site after a push to main');
+// page head and the two pages a visitor can land on
+ok(/<link rel="canonical" href="https:\/\/openrent\.dawnstudio\.app\/"/.test(html) && /<title>[^<]*OpenRent/.test(html) && /<meta name="description" content="[^"]{40,}/.test(html), 'page: title, description and canonical address are set');
+ok(/^\s*DA\.init\(\{ game: 'openrent', type: 'site'/m.test(html), 'page: visits are counted under openrent');
+const html404 = fs.readFileSync(path.join(__dirname, '404.html'), 'utf8');
+ok(/<title>[^<]+<\/title>/.test(html404) && /href="\/"/.test(html404), 'the not-found page has a title and a way home');
+const ciDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-ci-'));
+try {
+  const env = {}; Object.keys(process.env).forEach(k => { if (!/^GIT_/.test(k)) env[k] = process.env[k]; });
+  Object.assign(env, { HOME: ciDir, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' });
+  const git = (cwd, ...a) => { const r = spawnSync('git', a, { cwd, env, encoding: 'utf8' }); if (r.status !== 0) throw new Error('git ' + a.join(' ') + ': ' + (r.stderr || r.error)); return r.stdout.trim(); };
+  const put = (d, f, t) => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t); };
+  const save = d => { git(d, 'add', '.'); git(d, '-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-q', '-m', 'x'); };
+  const seed = path.join(ciDir, 'seed'); fs.mkdirSync(seed);
+  ['watch/listings.json', 'watch/alerts.json', 'README.md'].forEach(f => put(seed, f, 'old\n'));
+  git(seed, 'init', '-q'); git(seed, 'checkout', '-q', '-b', 'main'); save(seed);
+  // ours: files the sweep left changed; theirs: a commit that reached main while it ran
+  const commitStep = (name, ours, theirs) => {
+    const remote = path.join(ciDir, name + '.git'), work = path.join(ciDir, name);
+    git(ciDir, 'clone', '-q', '--bare', seed, remote); git(ciDir, 'clone', '-q', remote, work);
+    if (theirs) { const o = work + '-other'; git(ciDir, 'clone', '-q', remote, o); Object.keys(theirs).forEach(f => put(o, f, theirs[f])); save(o); git(o, 'push', '-q', 'origin', 'HEAD:main'); }
+    Object.keys(ours).forEach(f => put(work, f, ours[f]));
+    const r = spawnSync('bash', ['-e', '-c', iPush >= 0 ? sw[iPush].run : 'exit 99'], { cwd: work, env, encoding: 'utf8' });
+    return { status: r.status, text: r.stdout + r.stderr, commits: +git(remote, 'rev-list', '--count', 'main'), files: git(remote, 'diff', '--name-only', seedSha, 'main').split('\n').join(), feed: git(remote, 'show', 'main:watch/listings.json') };
+  };
+  const seedSha = git(seed, 'rev-parse', 'HEAD');
+  const why = r => ' (' + r.status + ' ' + r.commits + ' ' + r.files + ' ' + r.text.slice(-200) + ')';
+  const c1 = commitStep('new-feed', { 'watch/listings.json': 'new\n', 'stray.txt': 'x' });
+  ok(c1.status === 0 && c1.commits === 2 && c1.files === 'watch/listings.json' && c1.feed === 'new', 'sweep.yml: a changed feed reaches main, stray files do not' + why(c1));
+  const c2 = commitStep('same-feed', {});
+  ok(c2.status === 0 && c2.commits === 1 && /no change/.test(c2.text), 'sweep.yml: an unchanged feed makes no commit' + why(c2));
+  const c3 = commitStep('race', { 'watch/listings.json': 'new\n' }, { 'README.md': 'theirs\n' });
+  ok(c3.status === 0 && c3.commits === 3 && c3.feed === 'new' && c3.files === 'README.md,watch/listings.json', 'sweep.yml: an unrelated push during the sweep is kept and the feed still lands' + why(c3));
+  const c4 = commitStep('conflict', { 'watch/listings.json': 'new\n' }, { 'watch/listings.json': 'theirs\n' });
+  ok(c4.status === 0 && c4.commits === 2 && c4.feed === 'theirs' && /kept theirs/.test(c4.text), 'sweep.yml: when the residential runner pushed a feed meanwhile, that feed wins' + why(c4));
+} catch (e) { ok(false, 'sweep.yml commit cases crashed: ' + e.message); }
+finally { fs.rmSync(ciDir, { recursive: true, force: true }); }
+
+// daily smoke check: it must go red on a broken page. Skipped without python3, so a runner that lacks it can still sweep.
+if (spawnSync('python3', ['--version']).status === 0) {
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'openrent-smoke-'));
+  try {
+    const put = () => ['index.html', 'og.png', 'favicon.ico', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'site.webmanifest', 'watch/core.js', 'watch/ui.js'].forEach(f => { fs.mkdirSync(path.dirname(path.join(site, f)), { recursive: true }); fs.copyFileSync(path.join(__dirname, f), path.join(site, f)); });
+    const smoke = breakIt => { put(); if (breakIt) breakIt(); const r = spawnSync('python3', [path.join(__dirname, '.smoke/check-site.py'), '--repo', site, '--no-live'], { encoding: 'utf8', env: Object.assign({}, process.env, { CHECK_SITE_CHROME: 'none' }) }); return r.status + ' ' + (r.stdout.match(/FAIL +\w+/g) || []).join().replace(/ +/g, ' '); };
+    const res = [smoke(), smoke(() => fs.unlinkSync(path.join(site, 'watch/ui.js'))), smoke(() => fs.copyFileSync(path.join(__dirname, 'icon-192.png'), path.join(site, 'og.png'))), smoke(() => fs.writeFileSync(path.join(site, 'index.html'), html.replace(/END GOAL/g, '')))];
+    ok(res[0].startsWith('0') && /^1 FAIL assets/.test(res[1]) && /^1 FAIL og/.test(res[2]) && /^1 FAIL goal/.test(res[3]), 'smoke check: passes this page; a missing script, a wrong-size preview card or a lost END GOAL each exit 1 (' + res.join(' | ') + ')');
+  } finally { fs.rmSync(site, { recursive: true, force: true }); }
+} else console.error('SKIP smoke check cases: python3 not found');
+
+// source adapters: contact details, attestation, photo list
+const kjOne = o => S.parseKijiji(kjPage([Object.assign({ location: { address: '12 Lucas Way NW', neighbourhoodInfo: { __ref: 'Neighbourhood:1' } } }, o)]))[0];
+const kjC = kjOne({ title: 'Basement suite 403-555-1234', description: 'text 403 555 1234 or a@b.com', posterInfo: { posterId: 9, verified: false }, imageUrls: ['1', '2', '3', '4'] });
+ok(!/555|@/.test(kjC.title + kjC.text), 'kijiji: phone and email leave the title and description');
+ok(kjC.posterVerified === false && kjC.verifiedBy === null && kjOne({ posterInfo: { posterId: 9, verified: true } }).posterVerified === true, 'kijiji: a poster is attested only when Kijiji says verified');
+ok(kjC.photoUrls.join() === '1,2,3', 'kijiji: at most 3 photos are carried');
+const rwC = S.parseRew(rewCard(1, 'Livingston', 'Basement, 5 Lucas Way, 403-555-1234', '<img itemprop="image" src="https://x.test/a.jpg?w=1&amp;h=2">')).listings[0];
+ok(!/555/.test(rwC.title) && rwC.photoUrls[0] === 'https://x.test/a.jpg?w=1&h=2', 'rew: a phone leaves the title; the photo URL is unescaped');
+knownBug(S.decode('a&nbsp;b') !== 'a b' || S.decode('it&#x27;s') !== "it's" || S.decode('&amp;lt;') !== '&lt;', 'decode: &nbsp; and &#x27; stay raw and "&amp;lt;" is decoded twice');
+
+// thresholds, at the edge and one step past it
+const flat = [1000, 1000, 1000, 1000];
+const priced = p => C.applyChecks([p].concat(flat).map((x, i) => mk({ id: 'kijiji-e' + i, url: 'https://www.kijiji.ca/v/e' + i, price: x })), now2)[0];
+ok(priced(700).check.price === 'normal' && priced(699).check.price === 'outlier', 'price outlier starts under 70% of the median');
+ok(!mk({ price: 650 }).flags.includes('price-too-low') && mk({ price: 649 }).flags.includes('price-too-low'), 'a whole suite is "too low" under $650, not at it');
+const shared = (hashes, o) => C.applyChecks(hashes.map((h, i) => mk(Object.assign({ id: 'kijiji-h' + i, url: 'https://www.kijiji.ca/v/h' + i, posterId: 'kijiji:h' + i, photoHashes: [{ url: 'h' + i, h }] }, o && o[i]))), now2).map(l => l.check.photos).join();
+const Z = '0000000000000000';
+ok(shared([Z, '000000000000003f']) === 'reused,reused' && shared([Z, '000000000000007f']) === 'clear,clear', 'photo match: 6 bits apart is the same photo, 7 is not');
+ok(shared([Z, Z, Z]) === 'reused,reused,reused' && /^(unchecked,?){5}$/.test(shared([Z, Z, Z, Z, Z])), 'a photo on 3 listings is reuse, on 5 a placeholder');
+knownBug(/reused/.test(shared([Z, Z, Z, Z])), 'a photo on exactly 4 listings is called reuse, though the README says 4 or more is a placeholder');
+const twoSites = p => shared([Z, Z], [{ price: 1000 }, { source: 'rew', id: 'rew-h', url: 'https://www.rew.ca/rentals/8/x', price: p }]);
+ok(twoSites(900) === 'clear,clear' && twoSites(899) === 'reused,reused', 'one photo on two sites is the same ad up to a 10% price gap');
+ok(xsrc[0].crossLinks.length === 1 && xsrc[0].crossLinks[0].url === xsrc[1].url && xsrc[1].crossLinks[0].url === xsrc[0].url, 'a cross-post found by photo links to the other copy, both ways');
+
+// wording lists: every phrase on its own, plus ordinary wording that must stay calm
+const flagged = (texts, f) => texts.filter(t => !mk({ title: 'Basement suite', text: t }).flags.includes(f));
+const scamMiss = flagged(['pay by Western Union', 'use MoneyGram', 'wire the deposit', 'wire money', 'I am out of the country', 'currently abroad', 'currently overseas', 'keys will be mailed', 'key shipped to you', 'keys couriered', 'deposit before viewing', 'WhatsApp only', 'send the deposit to hold', 'God fearing tenant'], 'scam-phrase');
+ok(!scamMiss.length, 'every scam phrase is caught on its own (missed: ' + scamMiss.join(' | ') + ')');
+const roomMiss = flagged(['room for rent', 'room available now', 'private room', 'shared basement', 'shared accommodation', 'looking for a roommate', 'single room'], 'room-only');
+ok(!roomMiss.length, 'every room-only phrase is caught on its own (missed: ' + roomMiss.join(' | ') + ')');
+ok(!mk({ text: 'Damage deposit $500 due at signing. Viewing any day. Living room and 2 bedrooms.' }).flags.some(f => f === 'scam-phrase' || f === 'room-only'), 'ordinary deposit, viewing and living-room wording raises no flag');
+const bsMiss = ['basement', 'bsmt', 'lower level', 'lower-level', 'lower suite', 'walkout', 'walk-out', 'legal suite', 'secondary suite'].filter(t => !C.isBasement('2 bed ' + t + ' for rent', null));
+ok(!bsMiss.length, 'every basement wording counts (missed: ' + bsMiss.join(' | ') + ')');
+
+// feed counters and stale listings
+const pairIn = Object.assign({}, okAll, { kijiji: { listings: [Object.assign({}, kj[0], { id: 'kijiji-pair', title: 'Suite A', address: '7 Lucas Way NW' })], scanned: 1 }, rew: { listings: [Object.assign({}, rw.listings[0], { id: 'rew-pair', title: 'Suite B', address: '7 Lucas Way NW' })], scanned: 1 } });
+const pr1 = buildFeed(null, pairIn, t0), pr2 = buildFeed(pr1, Object.assign({}, pairIn, { kijiji: { error: 'HTTP 500' }, rew: { listings: [], scanned: 0 } }), t1);
+const pairK = f => f.listings.find(l => l.id === 'kijiji-pair');
+ok(pairK(pr1).crossLinks.length === 1 && pairK(pr2) && !pairK(pr2).crossLinks && !pairK(pr2).flags.includes('cross-posted'), 'a stale listing drops its "also on" link once the other copy is gone');
+const chkIn = [1000, 1050, 1100, 1150, 1200].map((p, i) => Object.assign({}, base, { source: 'rentfaster', id: 'rentfaster-c' + i, url: 'https://www.rentfaster.ca/p/c' + i, title: 'Suite ' + i, address: '', price: p, posterVerified: i < 3, posterId: 'rentfaster:c' + i, photoHashes: i < 2 ? [{ url: 'c' + i, h: i ? H2 : H1 }] : [] }));
+const chkF = buildFeed(null, Object.assign({}, okAll, { rentfaster: { listings: chkIn, scanned: 5 }, kijiji: { listings: [], scanned: 0 }, rew: { listings: [], scanned: 0 } }), t0);
+ok(chkF.checks.listings === 5 && chkF.checks.hashedListings === 2 && chkF.checks.passed === 2 && chkF.listings.filter(l => l.label === 'verified').length === 1, 'feed counters: listings, fingerprinted and passed match the labels ' + JSON.stringify(chkF.checks));
+
+// adapters over the wire + photo edges (one user of global.fetch at a time)
+const photoEdgeCases = (async () => {
+  await silentCases;
+  const urls = [];
+  global.fetch = async u => { urls.push(u); return { status: 200, ok: true, text: async () => JSON.stringify({ listings: Array(urls.length < 3 ? 48 : 1).fill(rfRaw.listings[0]) }) }; };
+  await S.SWEEPERS.rentfaster();
+  ok(urls.length === 3 && !/cur_page/.test(urls[0]) && /&cur_page=1$/.test(urls[1]) && /&cur_page=2$/.test(urls[2]), 'rentfaster sweep: each request asks for the next page');
+  global.fetch = async u => ({ status: 200, ok: true, text: async () => rewCard(1, 'Livingston', 'Basement, 1 Lucas Way NE') + (/page/.test(u) ? '' : '<a href="/page/2">2</a>') });
+  const rd = await S.SWEEPERS.rew();
+  ok(rd.scanned === 2 && rd.listings.length === 1, 'rew sweep: a listing repeated on the next page is kept once');
+  if (P.available()) {
+    // a photo host that never answers: the 10 s abort must fire (timer shortened here)
+    const realTimeout = global.setTimeout, waits = [];
+    global.fetch = (u, q) => new Promise((res, rej) => { if (q && q.signal) q.signal.addEventListener('abort', () => rej(new Error('aborted'))); });
+    global.setTimeout = (f, ms) => { waits.push(ms); return realTimeout(f, 5); };
+    const job = P.hashAll([{ photoUrls: ['x://hangs'] }], null);
+    global.setTimeout = realTimeout;
+    const sum = await Promise.race([job, new Promise(r => realTimeout(() => r(null), 2000))]);
+    ok(sum && sum.failed === 1 && waits.join() === '10000', 'photos: a host that never answers is dropped after 10 s and counted, the sweep goes on');
+  }
+  global.fetch = realFetch;
+  const noSharp = spawnSync(process.execPath, ['-e', "const M=require('module'),l=M._load;M._load=function(n){if(n==='sharp')throw new Error('no binary');return l.apply(this,arguments);};const P=require(process.argv[1]),x=[{photoUrls:['x://1']}];P.hashAll(x,null,{fetch:async()=>Buffer.from('')}).then(s=>console.log(JSON.stringify([P.available(),s.decoder,s.failed,s.errors[0],x[0].photoHashes])));", path.join(__dirname, 'watch/photos.js')], { encoding: 'utf8' });
+  ok(/^\[false,null,1,"decoder missing: .*cd watch && npm ci.*no binary",\[\]\]/.test(noSharp.stdout), 'photos: without the decoder every photo is counted as failed, with the reason (' + (noSharp.stdout + noSharp.stderr).slice(0, 200) + ')');
+})();
+
+// the page's own script (language swap, "Read more") run for real on a small stub DOM, then the watch controls
+const pageCases = (async () => {
+  await uiCases3;
+  const all = [], byId = {};
+  const el = (tag, o) => {
+    const cls = new Set(), e = Object.assign({ tag, children: [], dataset: {}, attrs: {}, on: {}, hidden: false, textContent: '', scrollHeight: 100, clientHeight: 100,
+      setAttribute(k, x) { e.attrs[k] = x; }, addEventListener(t, f) { e.on[t] = f; }, click() { e.on.click(); },
+      appendChild(c) { if (c.parent) c.parent.children = c.parent.children.filter(x => x !== c); c.parent = e; e.children.push(c); return c; }, querySelector: q => e.children.find(c => c.tag === q) || null,
+      classList: { contains: c => cls.has(c), toggle: (c, on) => { const want = on === undefined ? !cls.has(c) : !!on; if (want) cls.add(c); else cls.delete(c); return want; } } }, o);
+    Object.defineProperty(e, 'className', { get: () => [...cls].join(' '), set: s => { cls.clear(); s.split(' ').forEach(c => cls.add(c)); } });
+    Object.defineProperty(e, 'nextElementSibling', { get: () => (e.parent ? e.parent.children[e.parent.children.indexOf(e) + 1] : null) || null });
+    all.push(e); return e;
+  };
+  ['promise', 'tldr-k', 'tldr', 'status'].forEach(id => { byId[id] = el('p'); });
+  const sections = byId.sections = el('div');
+  const fill = () => { sections.children = []; [500, 100].forEach(height => { const c = el('section'); c.appendChild(el('h2')); c.appendChild(el('p')); c.bodyHeight = height; sections.appendChild(c); }); };
+  let sectionHtml = ''; Object.defineProperty(sections, 'innerHTML', { get: () => sectionHtml, set: s => { sectionHtml = s; fill(); } }); fill();
+  const langs = ['en', 'zh'].map(l => el('button', { dataset: { lang: l } }));
+  const doc = { documentElement: { lang: 'en' }, getElementById: id => byId[id] || null, createElement: t => { const e = el(t); if (t === 'div') Object.defineProperty(e, 'scrollHeight', { get: () => e.parent.bodyHeight }); return e; },
+    querySelectorAll: q => (q === '[data-lang]' ? langs : q === '#sections > section.card' ? sections.children : q === '#sections .clamp' ? sections.children.flatMap(c => c.children).filter(c => c.classList.contains('clamp')) : []) };
+  const m = html.match(/<script>(const I=[^]*?)<\/script>/);
+  let err = null; try { vm.runInNewContext(m[1], { document: doc, addEventListener() {} }); } catch (e) { err = e; }
+  const card = i => ({ body: sections.children[i].children[1], more: sections.children[i].children[2] });
+  ok(!err, 'page script runs without an error: ' + (err && err.message));
+  if (!err) {
+    const c = card(0);
+    ok(!c.more.hidden && c.more.textContent === 'Read more' && card(1).more.hidden, 'page: a long card offers "Read more", a short one does not');
+    c.more.click();
+    const opened = c.body.classList.contains('open') && c.more.attrs['aria-expanded'] === 'true' && c.more.textContent === 'Show less';
+    c.more.click();
+    ok(opened && !c.body.classList.contains('open') && c.more.attrs['aria-expanded'] === 'false', 'page: "Read more" opens the card, a second tap closes it, and the button says which');
+    langs[1].click();
+    ok(doc.documentElement.lang === 'zh-Hant' && byId.tldr.textContent === pageI.zh.tldr && byId.status.textContent === pageI.zh.status && sectionHtml === pageI.zh.sections && langs.map(b => b.attrs['aria-pressed']).join() === 'false,true' && card(0).more.textContent === '顯示全文', 'page: 繁中 swaps the text, the page language, the pressed button and the card buttons');
+    langs[0].click();
+    ok(doc.documentElement.lang === 'en' && byId.promise.textContent === pageI.en.promise && langs.map(b => b.attrs['aria-pressed']).join() === 'true,false', 'page: EN swaps back');
+  }
+  // watch controls
+  let zhClicks = 0;
+  const zhBtn = { getAttribute: () => 'zh', addEventListener() {}, click: () => { zhClicks++; } };
+  await runUi({ feed: uiFeedBase, search: '?lang=zh', langButtons: [zhBtn] }).settled;
+  ok(zhClicks === 1, 'ui: ?lang=zh also switches the page around the watch');
+  const f = JSON.parse(JSON.stringify(uiFeedBase)), one = (p, i, o) => C.classify(Object.assign({}, base, { id: 'kijiji-b' + i, url: 'https://www.kijiji.ca/v/b' + i, title: 'Suite', price: p }, o));
+  f.listings = [one(949, 0, { beds: 1 }), one(950, 1, { beds: 2 }), one(1350, 2, { beds: 3 }), one(1351, 3, { beds: null })];
+  const u = runUi({ feed: f }); await u.settled;
+  const now = () => u.root.innerHTML, count = re => (now().match(re) || []).length, set = (k, o) => u.listeners.change({ target: Object.assign({ getAttribute: () => k }, o) });
+  ok(count(/w-price in-band/g) === 2 && /\$950–\$1,350/.test(uiT.en.band) && /\$950–\$1,350/.test(uiT.zh.band), 'ui: the market-band highlight covers $950 to $1,350 inclusive, as its tooltip says');
+  ok((/<time datetime="([^"]+)">[^<]{6,}<\/time>/.exec(now()) || [])[1] === f.sweptAt, 'ui: the last sweep time is shown');
+  ok(now().includes('photos of ' + f.checks.hashedListings + ' of ' + f.checks.listings + ' listings'), 'ui: says how many listings the photo check covered');
+  ok(u.asked.length === 1 && u.asked[0][0] === 'watch/listings.json' && u.asked[0][1].cache === 'no-cache', 'ui: a returning visitor gets the newest feed, not a cached one');
+  const blank = now().match(/<a [^>]*target="_blank"[^>]*>/g) || [];
+  ok(blank.length > 8 && blank.every(a => /rel="noopener"/.test(a)), 'ui: every link to a source opens without access to this page');
+  ok(['max', 'beds', 'label', 'pets', 'fresh'].every(k => now().includes('data-k="' + k + '"')), 'ui: all five filters are on the page');
+  set('beds', { type: 'select-one', value: '2' });
+  ok(u.replaced.at(-1) === '/?beds=2' && count(/<li class="w-row" data-label=/g) === 2 && /<option value="2" selected>/.test(now()), 'ui: the bedroom filter narrows the list, the URL and its own menu');
+  set('beds', { type: 'select-one', value: '' }); set('pets', { type: 'checkbox', checked: true }); set('pets', { type: 'checkbox', checked: false });
+  ok(u.replaced.at(-1) === '/' && count(/<li class="w-row" data-label=/g) === 4, 'ui: clearing a menu and unticking a box bring every listing back');
+  const down = runUi({ fetchFail: true }); await down.settled;
+  knownBug(/listed below/.test(down.root.innerHTML) && !/RentFaster/.test(down.root.innerHTML), 'ui: when the feed fails the message says the sources are listed below, but none are');
+})();
+
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
   await fetchCases2;
@@ -698,6 +932,8 @@ const uiCases3 = (async () => {
   await runnerCases;
   await publishCases;
   await uiCases3;
+  await photoEdgeCases;
+  await pageCases;
   ok(P.available(), 'sharp decoder installed' + (P.available() ? '' : ': ' + P.missingReason()));
   ok(P.available() ? P.missingReason() === '' : /"sharp"/.test(P.missingReason()) && P.missingReason().includes('cd watch && npm ci'),
     'a missing decoder is reported with the dep name and the install command');
@@ -712,5 +948,6 @@ const uiCases3 = (async () => {
     ok(sum.hashed === 2 && sum.cached === 1 && sum.failed === 1 && ls[0].photoHashes.length === 2, 'hashAll: cache reused, failure counted not hidden ' + JSON.stringify(sum));
   }
   console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs.length ? ', ' + knownBugs.length + ' known bug(s) reported' : ''));
+  finished = true;
   process.exit(failed ? 1 : 0);
 })();
