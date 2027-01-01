@@ -6,5 +6,6 @@
     "watch/sources.js",
     "watch/sweep.js"
   ],
-  "public": {}
+  "public": {},
+  "offline": true
 }

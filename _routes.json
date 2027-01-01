@@ -15,6 +15,7 @@
     "/icon-maskable-512.png",
     "/og.png",
     "/site.webmanifest",
+    "/sw.js",
     "/watch/alerts.json",
     "/watch/core.js",
     "/watch/listings.json",
