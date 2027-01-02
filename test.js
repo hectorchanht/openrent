@@ -625,6 +625,18 @@ const publishCases = (async () => {
     .map(r => '/' + r.replace(/^\//, '').replace(/[?#].*/, ''));
   const missing = refs.filter(r => !routes.exclude.includes(r) || (r !== '/' && !fs.existsSync(path.join(__dirname, r))));
   ok(refs.includes('/watch/ui.js') && refs.includes('/watch/listings.json') && refs.includes('/og.png') && !missing.length, 'publish gate: everything the page loads exists and is on the allowlist (missing: ' + missing.join(' ') + ')');
+  // offline: sw.js runs for real; the shared worker it imports reads the list at import time, so order matters
+  const worker = {}, imported = [];
+  worker.self = worker; worker.importScripts = u => imported.push([u, (worker.DAWN_OFFLINE || []).length]);
+  vm.runInNewContext(read('sw.js'), worker);
+  const saved = [...(worker.DAWN_OFFLINE || [])], own = saved.filter(x => x.startsWith('/')), far = saved.filter(x => !x.startsWith('/'));
+  ok(imported.length === 1 && imported[0][0] === 'https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline-sw.js' && imported[0][1] > 0, 'offline: the list is set before the shared worker loads');
+  const dead = own.filter(x => !routes.exclude.includes(x) || (x !== '/' && !fs.existsSync(path.join(__dirname, x))));
+  ok(own.includes('/') && !dead.length, 'offline: every saved file exists and is published, one 404 would spoil the save (bad: ' + dead.join(' ') + ')');
+  const scripts = [...html.matchAll(/<script[^>]* src="([^"]+)"/g)].map(x => x[1]).map(x => (/^https:/.test(x) ? x : '/' + x));
+  const unsaved = scripts.concat('/', '/watch/listings.json', '/site.webmanifest').filter(x => !saved.includes(x));
+  ok(scripts.length >= 4 && !unsaved.length, 'offline: the page, its scripts and the feed are all saved (not saved: ' + unsaved.join(' ') + ')');
+  ok(far.every(x => scripts.includes(x)) && routes.exclude.includes('/sw.js') && scripts.includes('https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline.js'), 'offline: the page loads the script that registers /sw.js, and /sw.js is published');
 })().catch(e => ok(false, 'publish gate cases crashed: ' + e.message));
 
 // page language table: a key missing in one language prints "undefined" on the live page
@@ -922,6 +934,85 @@ const pageCases = (async () => {
   const down = runUi({ fetchFail: true }); await down.settled;
   knownBug(/listed below/.test(down.root.innerHTML) && !/RentFaster/.test(down.root.innerHTML), 'ui: when the feed fails the message says the sources are listed below, but none are');
 })();
+
+// --- coverage burn 2027-01-01: theme switch, language carrier, analytics privacy (inline page scripts, run for real) --
+const memStore = (init, blocked) => {
+  const data = Object.assign({}, init), guard = f => (...a) => { if (blocked) throw new Error('storage blocked'); return f(...a); };
+  return { data, getItem: guard(k => (k in data ? data[k] : null)), setItem: guard((k, v) => { data[k] = String(v); }), removeItem: guard(k => { delete data[k]; }) };
+};
+const themeJs = (html.match(/<script data-dawn-theme[^>]*>([^]*?)<\/script>/) || [])[1];
+function runTheme(saved, blocked) {
+  const attrs = {}, meta = {}, on = {}, store = memStore(saved ? { 'dawn-theme': saved } : {}, blocked);
+  const rootEl = { style: {}, setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: k => (k in attrs ? attrs[k] : null) };
+  const ctx = { localStorage: store, document: { documentElement: rootEl, addEventListener: (t, f) => { on[t] = f; }, querySelector: q => (/theme-color/.test(q) ? { setAttribute: (k, v) => { meta[k] = v; } } : null) } };
+  ctx.window = ctx;
+  vm.runInNewContext(themeJs, ctx);
+  const look = () => [attrs['data-theme'], rootEl.style.colorScheme, meta.content].join();
+  return { look, store, tap: hit => on.click({ target: { closest: q => (hit && q === '[data-theme-toggle]' ? {} : null) } }) };
+}
+const DARK = 'dark,dark,#0a0a0b', LIGHT = 'light,light,#f6f1e6';
+ok(runTheme().look() === DARK && runTheme('light').look() === LIGHT && runTheme('sepia').look() === DARK, 'theme: first open is dark, a saved choice wins, a junk value falls back to dark');
+const th = runTheme(), thSeen = [];
+th.tap(false); thSeen.push(th.look()); th.tap(true); thSeen.push(th.look(), th.store.data['dawn-theme']); th.tap(true); thSeen.push(th.look(), th.store.data['dawn-theme']);
+ok(thSeen.join('|') === [DARK, LIGHT, 'light', DARK, 'dark'].join('|'), 'theme: the header button flips the page and saves it, other clicks do not (' + thSeen.join('|') + ')');
+const thB = runTheme(null, true); thB.tap(true);
+ok(/^light,light/.test(thB.look()), 'theme: with storage blocked the button still works for this visit');
+const tokens = re => [...((html.match(re) || [])[1] || '').matchAll(/(--[\w-]+):/g)].map(m => m[1]).sort();
+const darkT = tokens(/:root\{(--bg:[^}]*)\}/), lightT = tokens(/\[data-theme="light"\]\{([^}]*)\}/);
+ok(darkT.length > 20 && darkT.join() === lightT.join(), 'theme: every colour has a dark and a light value (one side only: ' + darkT.concat(lightT).filter(t => !darkT.includes(t) || !lightT.includes(t)).join(' ') + ')');
+ok(/<button class="btn-theme"[^>]*data-theme-toggle[^>]*aria-label="[^"]+"/.test(html), 'theme: the header has the switch, with a name for screen readers');
+
+// dawn-lang.js presses the page's own button; it must run before the page script and find a button per language
+const langTag = (html.match(/<script[^>]*dawn-lang\.js"[^>]*>/) || [''])[0], langAttr = k => (langTag.match(new RegExp(k + '="([^"]*)"')) || [])[1] || '';
+ok(langTag && !/\b(defer|async)\b/.test(langTag) && html.indexOf(langTag) < html.indexOf('<script>const I='), 'language carrier: loads before the page script, neither defer nor async');
+ok(pageI && langAttr('data-langs') === Object.keys(pageI).join() && langAttr('data-click') === "button[data-lang='{lang}']" && Object.keys(pageI).every(l => new RegExp('<button[^>]* data-lang="' + l + '"').test(html)), 'language carrier: its languages are the page\'s, each with a button to press');
+
+// analytics: what leaves the browser, and that opting out stops it
+const daJs = (html.match(/<script>\s*(\/\* Dawn Game Analytics[^]*?)<\/script>/) || [])[1];
+function runDa(opts) {
+  const o = opts || {}, sent = [], urls = [], on = {}, store = memStore(o.store, o.blocked);
+  const listen = (t, f) => { (on[t] = on[t] || []).push(f); };
+  let n = 0;
+  const win = {
+    localStorage: store, innerWidth: 320, crypto: { randomUUID: () => 'uuid-' + (++n) }, URL, addEventListener: listen, setInterval: () => 1, clearInterval() {},
+    location: { href: 'https://openrent.test/?max=1200#secret', origin: 'https://openrent.test', host: 'openrent.test', pathname: '/' },
+    navigator: { doNotTrack: o.dnt, sendBeacon: (u, b) => { if (o.beaconFails) return false; urls.push(u); sent.push(...JSON.parse(b.text).batch); return true; } },
+    Blob: function (parts) { this.text = parts.join(''); },
+    fetch: async (u, r) => { urls.push('fetch ' + u); sent.push(...JSON.parse(r.body).batch); }
+  };
+  win.document = { documentElement: { lang: 'en' }, visibilityState: 'visible', addEventListener: listen };
+  win.window = win;
+  vm.runInNewContext(daJs, win);
+  const fire = (t, e) => (on[t] || []).forEach(f => f(e));
+  return { DA: win.DA, sent, urls, store, fire, names: () => sent.map(e => e.event).join(), of: name => sent.filter(e => e.event === name) };
+}
+const dv = runDa({ store: { 'dawn-anon-id': 'old-id', 'dawn-last-visit': String(Date.now() - 3 * 86400000 - 1000) } });
+dv.DA.track('probe', { ok: 1, $ip: '1.2.3.4', $set: { email: 'a@b.com' } });
+dv.fire('pagehide');
+ok(dv.names() === 'session_start,return_visit,pageview,probe,session_end' && dv.urls.every(u => u === 'https://us.i.posthog.com/batch/') && dv.of('return_visit')[0].properties.days_since_last === 3 && dv.sent.every(e => e.distinct_id === 'old-id'), 'analytics: a visit is counted from start to end, a return visit as one (' + dv.names() + ')');
+ok(dv.sent.length && dv.sent.every(e => e.properties.$ip === '0.0.0.0' && e.properties.$geoip_disable === true && e.properties.$process_person_profile === false && !('$set' in e.properties)) && dv.of('probe')[0].properties.ok === 1, 'analytics: no event carries an IP, a location or a person, even when a caller passes one');
+ok(!/secret|max=1200/.test(JSON.stringify(dv.sent)), 'analytics: the address query and fragment never leave the page');
+const quiet = [{ store: { 'dawn-analytics-off': '1' } }, { dnt: '1' }].map(o => { const r = runDa(o); r.DA.track('probe'); r.fire('error', { message: 'x' }); r.DA.flush(); r.fire('pagehide'); return r; });
+ok(quiet.every(r => r.sent.length === 0 && !('dawn-anon-id' in r.store.data)), 'analytics: an opted-out or Do-Not-Track visitor sends nothing and gets no ID');
+const off = runDa(); off.DA.setOptOut(true); const atOff = off.names();
+off.DA.track('probe'); off.DA.flush(); off.fire('pagehide');
+ok(/analytics_optout$/.test(atOff) && off.names() === atOff && off.store.data['dawn-analytics-off'] === '1' && !('dawn-anon-id' in off.store.data), 'analytics: opting out mid-visit stops at once and forgets the ID');
+const rs = runDa(), id1 = rs.store.data['dawn-anon-id'], id2 = rs.DA.resetId(), before = rs.sent.length;
+rs.DA.track('probe'); rs.DA.flush();
+ok(id1 && id2 && id1 !== id2 && before > 0 && rs.sent.slice(0, before).every(e => e.distinct_id === id1) && rs.of('probe')[0].distinct_id === id2 && rs.store.data['dawn-anon-id'] === id2, 'analytics: a reset ID applies to later events only');
+const er = runDa(), boom = (message, extra) => er.fire('error', Object.assign({ message, filename: 'https://openrent.test/watch/ui.js?token=abc', lineno: 7, colno: 3 }, extra));
+boom('Uncaught Error: bad "my home address" for me@mail.com at https://x.test/a?key=s3cret id 4035551234'); boom('Uncaught Error: bad "my home address" for me@mail.com at https://x.test/a?key=s3cret id 4035551234');
+er.fire('unhandledrejection', { reason: new TypeError('no feed') }); er.fire('error', {});
+const e1 = (er.of('error')[0] || { properties: {} }).properties;
+ok(er.of('error').length === 2 && e1.message === 'Error: bad "..." for [email] at https://x.test/a id #' && e1.source === '/watch/ui.js' && e1.line === 7 && er.of('error')[1].properties.message === 'TypeError: no feed', 'analytics: a page error is reported once, without quoted text, e-mail, long numbers or URL queries (' + e1.message + ')');
+for (let i = 0; i < 9; i++) boom('err ' + i);
+ok(er.of('error').length === 5, 'analytics: at most 5 errors per page load (' + er.of('error').length + ')');
+const cl = runDa(), anchor = h => ({ target: { getAttribute: () => null, parentNode: null, closest: () => ({ href: h }) } });
+cl.fire('click', anchor('https://www.kijiji.ca/v/1?x=1')); cl.fire('click', anchor('https://openrent.test/#watch')); cl.DA.flush();
+ok(cl.of('outbound').length === 1 && cl.of('outbound')[0].properties.dest === 'www.kijiji.ca', 'analytics: a click through to a source counts its site only, a click inside the page does not');
+const fb = runDa({ beaconFails: true }), bl = runDa({ blocked: true }); fb.DA.flush(); bl.DA.flush();
+ok(fb.urls.join() === 'fetch https://us.i.posthog.com/batch/' && fb.of('pageview').length === 1 && bl.of('pageview').length === 1, 'analytics: a refused beacon falls back to fetch, and blocked storage does not break the page');
+knownBug(!/DA\.setOptOut\((?!true\/false)/.test(html), 'page: the analytics note promises an opt-out "in footer/settings", but no control on the page calls DA.setOptOut (the one on dawnstudio.app/privacy is another origin, so it does not reach this site)');
 
 // --- photo fingerprints on real image bytes (async) ------------------------------------
 (async () => {
